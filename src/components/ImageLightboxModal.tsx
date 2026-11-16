@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
@@ -89,7 +90,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
           </button>
         )}
 
-        <img
+        <OptimizedImage
           src={currentSrc}
           alt={`${title} full view`}
           referrerPolicy="no-referrer"

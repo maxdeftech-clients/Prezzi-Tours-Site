@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import React, { useState } from 'react';
 import {
   Calendar,
@@ -191,7 +192,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                   >
                     <div className="flex gap-4 p-5 items-center border-b border-[#00843d]/10">
                       {b.tourImage ? (
-                        <img
+                        <OptimizedImage
                           src={b.tourImage}
                           alt={b.tourTitle}
                           referrerPolicy="no-referrer"

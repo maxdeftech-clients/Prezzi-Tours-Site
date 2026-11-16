@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { Label } from "./ui/label";
 import { Input, Textarea } from "./ui/input";
 import React, { useMemo, useState } from 'react';
@@ -327,7 +328,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
               {/* Selection Summary Card */}
               <div className="p-4 rounded-2xl bg-white border border-[#00843d]/10 shadow-emerald-low flex gap-4 items-center">
                 {selection.tour.image ? (
-                  <img
+                  <OptimizedImage
                     src={selection.tour.image}
                     alt={selection.tour.title}
                     referrerPolicy="no-referrer"

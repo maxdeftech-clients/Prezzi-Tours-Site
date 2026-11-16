@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import React, { useState } from "react";
 import { ArrowUpRight, Menu, Palmtree } from "lucide-react";
 import { ScreenView } from "../types/tours";
@@ -70,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="island-wordmark"
           aria-label="Prezzi Tours home"
         >
-          <img className="official-nav-logo" src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" />
+          <OptimizedImage loading="eager" className="official-nav-logo" src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" />
         </button>
         <nav aria-label="Primary navigation" className="island-desktop-links">
           {links}

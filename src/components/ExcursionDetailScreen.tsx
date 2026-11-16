@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { Label } from "./ui/label";
 import { Input, Select } from "./ui/input";
 import React, { useMemo, useState } from 'react';
@@ -226,7 +227,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   onClick={() => setLightboxOpen(true)}
                   className="relative aspect-[4/3] max-h-[520px] w-full rounded-3xl overflow-hidden bg-[#edf5e8] shadow-emerald-mid border border-[#00843d]/10 cursor-zoom-in group"
                 >
-                  <img
+                  <OptimizedImage
                     src={activeImage}
                     alt={tour.title}
                     referrerPolicy="no-referrer"
@@ -282,7 +283,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                           : 'border-transparent opacity-75 hover:opacity-100'
                       }`}
                     >
-                      <img
+                      <OptimizedImage
                         src={imgUrl}
                         alt={`${tour.title} view ${idx + 1}`}
                         className="w-full h-full object-cover"

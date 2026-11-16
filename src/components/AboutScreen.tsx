@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { useState } from "react";
 import { Phone, MapPin, FileCheck2, MessageCircle } from "lucide-react";
 import {
@@ -67,7 +68,7 @@ export function AboutScreen({
           transition={{ duration: 0.65 }}
         >
           <span className="island-kicker">
-            <img
+            <OptimizedImage
               className="jamaica-flag"
               src="/assets/jamaica-flag.svg"
               alt="Jamaican flag"
@@ -97,7 +98,7 @@ export function AboutScreen({
           </Button>
         </motion.div>
         <div className="about-island-art">
-          <img
+          <OptimizedImage
             src="/assets/jamaica-island-cutout.png"
             alt="Jamaica island silhouette filled with the Jamaican flag"
           />

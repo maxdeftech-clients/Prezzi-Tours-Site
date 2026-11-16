@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 "use client";
 import React from "react";
 import {
@@ -98,7 +99,7 @@ export function AnimatedModalDemo() {
                   }}
                   className="rounded-xl -mr-4 mt-4 p-1 bg-white dark:bg-neutral-800 dark:border-neutral-700 border border-neutral-100 shrink-0 overflow-hidden"
                 >
-                  <img
+                  <OptimizedImage
                     src={image.src}
                     alt={image.alt}
                     width={500}

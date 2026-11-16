@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./components/OptimizedImage";
 import { AboutScreen } from "./components/AboutScreen";
 import { Label } from "./components/ui/label";
 import { Input, Select } from "./components/ui/input";
@@ -276,7 +277,7 @@ export default function App() {
                 {/* Left Hero Copy */}
                 <div className="lg:col-span-6 flex flex-col justify-center py-2 lg:pr-4 space-y-5">
                   <div className="flex items-center gap-3">
-                    <img
+                    <OptimizedImage
                       src={BRAND_LOGO_PATH}
                       alt="Prezzi Tours emblem"
                       className="h-11 w-auto object-contain shrink-0"
@@ -437,7 +438,7 @@ export default function App() {
                         onClick={() => handleOpenTourDetail(TOURS[0])}
                         className="relative rounded-2xl overflow-hidden shadow-emerald-mid border border-[#00843d]/10 cursor-pointer group"
                       >
-                        <img
+                        <OptimizedImage
                           src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.09_PM_6b4192a8.jpeg"
                           alt="Prezzitours guests at Dunn's River Falls"
                           className="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.03] transition-transform duration-300"
@@ -455,7 +456,7 @@ export default function App() {
                           onClick={() => handleOpenTourDetail(TOURS[6])}
                           className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#00843d]/10 cursor-pointer group"
                         >
-                          <img
+                          <OptimizedImage
                             src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.51.51_PM_407fb346.jpeg"
                             alt="Aqua Jet Car ocean experience in Jamaica"
                             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
@@ -473,7 +474,7 @@ export default function App() {
                             onClick={() => handleOpenTourDetail(TOURS[2])}
                             className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#00843d]/10 cursor-pointer group"
                           >
-                            <img
+                            <OptimizedImage
                               src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.54.45_PM_4af5991f.jpeg"
                               alt="Bamboo River Rafting in Jamaica"
                               className="w-full h-full object-cover object-[50%_22%] group-hover:scale-[1.03] transition-transform duration-300"
@@ -489,7 +490,7 @@ export default function App() {
                             onClick={() => handleOpenTourDetail(TOURS[1])}
                             className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#00843d]/10 cursor-pointer group"
                           >
-                            <img
+                            <OptimizedImage
                               src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.53.47_PM_f3027268.jpeg"
                               alt="ATV Off Road Adventure in Jamaica"
                               className="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.03] transition-transform duration-300"
@@ -935,7 +936,7 @@ export default function App() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <img
+            <OptimizedImage
               src={POSTER_IMAGE_PATH}
               alt="Prezzitours Jamaica Excursions and Activities Poster"
               className="w-full max-h-[80vh] object-contain bg-[#063b21]"

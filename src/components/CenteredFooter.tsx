@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import {
   IconBrandWhatsapp,
   IconBrandInstagram,
@@ -21,7 +22,7 @@ export function CenteredFooter({
           onClick={() => onNavigate("home")}
           aria-label="Prezzi Tours home"
         >
-          <img
+          <OptimizedImage
             src="/assets/prezzi-logo-transparent.png"
             alt="Prezzi Tours"
             width="180"

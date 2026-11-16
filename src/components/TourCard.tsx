@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import React, { useState } from 'react';
 import { Compass, Landmark, Maximize2, Moon, Star, Sun } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
@@ -92,7 +93,7 @@ export const TourCard: React.FC<TourCardProps> = ({
       >
         {tour.image && !imgError ? (
           <>
-            <img
+            <OptimizedImage sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px"
               src={tour.image}
               alt={tour.title}
               referrerPolicy="no-referrer"

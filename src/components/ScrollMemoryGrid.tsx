@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform, useReducedMotion, useMotionValueEvent, AnimatePresence, type MotionValue } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
@@ -31,7 +32,7 @@ function Tile({ tile, index, progress, onSelect, reduced, visible }: { tile: typ
   const rotate = useTransform(flight, [0, .65, 1], [tile.r, tile.r * .25, 0]);
   const scale = useTransform(flight, [0, 1], [.74, 1]);
   return <motion.button className="scroll-memory-tile" tabIndex={visible ? 0 : -1} aria-hidden={!visible} style={{ gridArea: tile.area, ...(reduced ? {} : { x, y, rotate, scale }) }} onClick={() => onSelect(tour)} aria-label={`Explore ${tour.title}`}>
-    <img src={tour.image} alt={tour.title} loading="lazy" />
+    <OptimizedImage src={tour.image} alt={tour.title} loading="lazy" />
     <span><strong>{tour.title}</strong><small>{stories[index].title}</small></span>
   </motion.button>;
 }
@@ -47,7 +48,7 @@ export function ScrollMemoryGrid({ onSelect }: { onSelect: (tour: Tour) => void 
   });
   return <section ref={ref} className="scroll-memory-section" aria-label="Your Jamaica memory board">
     <div className="scroll-memory-sticky"><div className="scroll-memory-board">
-      <div className="scroll-memory-heading"><img src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" /><div><span className="island-kicker">YOUR ISLAND. YOUR STORY.</span><h2>A day worth keeping.</h2><p>Scroll a little. Watch your Jamaica come together.</p></div><span className="memory-board-label">Made of good memories</span></div>
+      <div className="scroll-memory-heading"><OptimizedImage src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" /><div><span className="island-kicker">YOUR ISLAND. YOUR STORY.</span><h2>A day worth keeping.</h2><p>Scroll a little. Watch your Jamaica come together.</p></div><span className="memory-board-label">Made of good memories</span></div>
       <div className="memory-story" aria-live="polite"><span className="memory-chapter">CHAPTER {String(active + 1).padStart(2, '0')} / 06</span><AnimatePresence mode="wait"><motion.div key={active} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .18 }}><h3>{stories[active].title}</h3><p>{stories[active].text}</p></motion.div></AnimatePresence><div className="memory-progress" aria-hidden="true">{tiles.map((tile, i) => <i key={tile.id} className={i <= active ? 'complete' : ''} />)}</div></div>
       <div className="scroll-memory-grid"><div className="memory-grid-slots" aria-hidden="true">{tiles.map(tile => <div key={tile.id} style={{gridArea: tile.area}} />)}</div>{tiles.map((tile, index) => <Tile key={tile.id} tile={tile} index={index} visible={true} progress={fluidProgress} reduced={reduced} onSelect={onSelect} />)}</div>
     </div></div>

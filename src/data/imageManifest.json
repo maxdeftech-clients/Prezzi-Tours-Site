@@ -1,0 +1,652 @@
+{
+  "/assets/aistudio/PREZZI_TOURS_a1282ab4.png": {
+    "width": 1563,
+    "height": 1563,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/a1282ab48bbe-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/a1282ab48bbe-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/a1282ab48bbe-1280.webp"
+      },
+      {
+        "width": 1563,
+        "src": "/assets/optimized/a1282ab48bbe-1563.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/PREZZI_TOURS_transparent.png": {
+    "width": 1519,
+    "height": 1062,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/90ff25f532a6-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/90ff25f532a6-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/90ff25f532a6-1280.webp"
+      },
+      {
+        "width": 1519,
+        "src": "/assets/optimized/90ff25f532a6-1519.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/Screenshot_2026-11-16_at_4.28.59_AM_485b7ce4.png": {
+    "width": 1448,
+    "height": 278,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/485b7ce41a04-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/485b7ce41a04-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/485b7ce41a04-1280.webp"
+      },
+      {
+        "width": 1448,
+        "src": "/assets/optimized/485b7ce41a04-1448.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.04_PM_13969ad5.jpeg": {
+    "width": 1600,
+    "height": 1066,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/13969ad54e4c-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/13969ad54e4c-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/13969ad54e4c-1280.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/assets/optimized/13969ad54e4c-1600.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.05_PM_10571703.jpeg": {
+    "width": 899,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/105717030071-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/105717030071-640.webp"
+      },
+      {
+        "width": 899,
+        "src": "/assets/optimized/105717030071-899.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.09_PM_6b4192a8.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/6b4192a8392e-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/6b4192a8392e-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/6b4192a8392e-1200.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.10_PM_f7f10bda.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/f7f10bdab9e0-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/f7f10bdab9e0-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/f7f10bdab9e0-1200.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.44.14_PM_e8843d1a.jpeg": {
+    "width": 720,
+    "height": 480,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/e8843d1a46d8-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/e8843d1a46d8-640.webp"
+      },
+      {
+        "width": 720,
+        "src": "/assets/optimized/e8843d1a46d8-720.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.51.51_PM_407fb346.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/407fb346a791-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/407fb346a791-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/407fb346a791-1200.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.53.47_PM_f3027268.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/f30272684d73-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/f30272684d73-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/f30272684d73-1200.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.53.48_PM_a5e0b9cf.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/a5e0b9cf6338-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/a5e0b9cf6338-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/a5e0b9cf6338-1200.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.54.45_PM_4af5991f.jpeg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/4af5991fb03c-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/4af5991fb03c-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/4af5991fb03c-1200.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/image_22b430d5.png": {
+    "width": 853,
+    "height": 1280,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/22b430d56c5d-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/22b430d56c5d-640.webp"
+      },
+      {
+        "width": 853,
+        "src": "/assets/optimized/22b430d56c5d-853.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/image_268f562a.png": {
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/268f562a9fcd-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/268f562a9fcd-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/268f562a9fcd-1280.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/image_35ad20af.png": {
+    "width": 1500,
+    "height": 1125,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/35ad20af11c8-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/35ad20af11c8-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/35ad20af11c8-1280.webp"
+      },
+      {
+        "width": 1500,
+        "src": "/assets/optimized/35ad20af11c8-1500.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/image_6ae46f3a.png": {
+    "width": 900,
+    "height": 543,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/6ae46f3aa8f6-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/6ae46f3aa8f6-640.webp"
+      },
+      {
+        "width": 900,
+        "src": "/assets/optimized/6ae46f3aa8f6-900.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/image_7749bfbd.png": {
+    "width": 1400,
+    "height": 1050,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/7749bfbd1979-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/7749bfbd1979-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/7749bfbd1979-1280.webp"
+      },
+      {
+        "width": 1400,
+        "src": "/assets/optimized/7749bfbd1979-1400.webp"
+      }
+    ]
+  },
+  "/assets/aistudio/image_922db58d.png": {
+    "width": 2400,
+    "height": 1800,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/922db58d69fc-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/922db58d69fc-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/922db58d69fc-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/assets/optimized/922db58d69fc-1920.webp"
+      }
+    ]
+  },
+  "/assets/jamaica-island-cutout.png": {
+    "width": 2172,
+    "height": 724,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/39ef826a1f90-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/39ef826a1f90-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/39ef826a1f90-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/assets/optimized/39ef826a1f90-1920.webp"
+      }
+    ]
+  },
+  "/assets/prezzi-favicon.png": {
+    "width": 64,
+    "height": 46,
+    "variants": [
+      {
+        "width": 64,
+        "src": "/assets/optimized/f06426080fe7-64.webp"
+      }
+    ]
+  },
+  "/assets/prezzi-logo-transparent.png": {
+    "width": 1474,
+    "height": 1067,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/9fcc0104d436-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/9fcc0104d436-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/9fcc0104d436-1280.webp"
+      },
+      {
+        "width": 1474,
+        "src": "/assets/optimized/9fcc0104d436-1474.webp"
+      }
+    ]
+  },
+  "/assets/prezzi-official-logo.png": {
+    "width": 1563,
+    "height": 1563,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/a1282ab48bbe-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/a1282ab48bbe-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/a1282ab48bbe-1280.webp"
+      },
+      {
+        "width": 1563,
+        "src": "/assets/optimized/a1282ab48bbe-1563.webp"
+      }
+    ]
+  },
+  "/assets/prezzitours-registration.png": {
+    "width": 960,
+    "height": 1280,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/d91bbc05ff37-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/d91bbc05ff37-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/assets/optimized/d91bbc05ff37-960.webp"
+      }
+    ]
+  },
+  "/src/assets/images/hero_jamaica_waterfall_1794811645114.jpg": {
+    "width": 1376,
+    "height": 768,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/9267fdd42c3d-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/9267fdd42c3d-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/9267fdd42c3d-1280.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/assets/optimized/9267fdd42c3d-1376.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_bamboo_rafting_1794811647467.jpg": {
+    "width": 1376,
+    "height": 768,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/21a2061b6ab7-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/21a2061b6ab7-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/21a2061b6ab7-1280.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/assets/optimized/21a2061b6ab7-1376.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_blue_mountains_1794811646876.jpg": {
+    "width": 1376,
+    "height": 768,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/ab8207373af3-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/ab8207373af3-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/ab8207373af3-1280.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/assets/optimized/ab8207373af3-1376.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_bob_marley_museum_1794812833237.jpg": {
+    "width": 1200,
+    "height": 896,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/a63e1ed4cc89-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/a63e1ed4cc89-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/a63e1ed4cc89-1200.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_catamaran_negril_1794811646098.jpg": {
+    "width": 1376,
+    "height": 768,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/f4965e340e7d-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/f4965e340e7d-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/f4965e340e7d-1280.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/assets/optimized/f4965e340e7d-1376.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_jamaica_nightlife_1794812835195.jpg": {
+    "width": 1200,
+    "height": 896,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/4ee7ae5a661a-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/4ee7ae5a661a-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/4ee7ae5a661a-1200.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_jerk_culinary_1794811647975.jpg": {
+    "width": 1376,
+    "height": 768,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/a327bb67cae9-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/a327bb67cae9-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/a327bb67cae9-1280.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/assets/optimized/a327bb67cae9-1376.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_luminous_lagoon_1794811648006.jpg": {
+    "width": 1376,
+    "height": 768,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/99a0ea90609a-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/99a0ea90609a-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/99a0ea90609a-1280.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/assets/optimized/99a0ea90609a-1376.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_ricks_cafe_negril_1794812833533.jpg": {
+    "width": 1200,
+    "height": 896,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/e15bed4b6173-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/e15bed4b6173-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/e15bed4b6173-1200.webp"
+      }
+    ]
+  },
+  "/src/assets/images/tour_rose_hall_great_house_1794812834570.jpg": {
+    "width": 1200,
+    "height": 896,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/05e86e4229ad-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/05e86e4229ad-640.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/assets/optimized/05e86e4229ad-1200.webp"
+      }
+    ]
+  }
+}

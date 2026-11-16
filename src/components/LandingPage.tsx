@@ -1,3 +1,5 @@
+import { OptimizedImage } from "./OptimizedImage";
+import { TikTokShowcase } from "./TikTokShowcase";
 import ShinyText from "./ShinyText";
 import { RegistrationSummary } from "./AboutScreen";
 import StickyScrollRevealDemo from "./sticky-scroll-reveal-demo";
@@ -156,10 +158,12 @@ function MemoryPhoto({
       whileFocus={reduced ? undefined : { rotate: 0, y: -5 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      <img
+      <OptimizedImage
         src={src}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
+        sizes="(max-width: 600px) 160px, 280px"
+        fetchPriority={className === "memory-raft" ? "high" : "auto"}
         decoding="async"
       />
       <span>{caption}</span>
@@ -205,7 +209,7 @@ export function LandingPage({
           <div className="hero-copy">
             <Reveal>
               <span className="island-eyebrow hero eyebrow">
-                <img className="hero-island-mark" src="/assets/jamaica-island-cutout.png" alt="" aria-hidden="true" width="32" height="18" />{" "}
+                <OptimizedImage className="hero-island-mark" src="/assets/jamaica-island-cutout.png" alt="" aria-hidden="true" width="32" height="18" />{" "}
                 A small island. A whole lot of soul.
               </span>
             </Reveal>
@@ -287,7 +291,7 @@ export function LandingPage({
               </span>
             </div>
             <div className="hero-stamp" aria-hidden="true">
-              <img
+              <OptimizedImage
                 className="hero-stamp-logo"
                 src="/assets/prezzi-logo-transparent.png"
                 alt=""
@@ -409,7 +413,7 @@ export function LandingPage({
                         transition={{ duration: 0.3, delay: index * 0.06 }}
                       >
                         <div className="experience-image">
-                          <img
+                          <OptimizedImage
                             src={tour.image}
                             alt={tour.title}
                             loading="lazy"
@@ -472,14 +476,14 @@ export function LandingPage({
         >
           <ScrollStoryCollage>
             <div className="story-colour-paper" />
-            <img
+            <OptimizedImage
               className="story-main-photo"
               src={photos.guests}
               alt="A group of Prezzi Tours guests outside Dunn’s River Falls"
               loading="lazy"
             />
             <div className="story-small-photo">
-              <img
+              <OptimizedImage
                 src={photos.horse}
                 alt="Horseback riding in the warm Caribbean water"
                 loading="lazy"
@@ -497,7 +501,7 @@ export function LandingPage({
           </ScrollStoryCollage>
           <Reveal className="story-copy">
             <span className="island-kicker">
-              <img
+              <OptimizedImage
                 className="jamaica-flag"
                 src="/assets/jamaica-flag.svg"
                 alt="Jamaican flag"
@@ -606,7 +610,7 @@ export function LandingPage({
             </p>
           </Reveal>
           <div>
-            <img
+            <OptimizedImage
               className="region-island-cutout"
               src="/assets/jamaica-island-cutout.png"
               alt="Jamaica island in the national flag colours"
@@ -626,6 +630,8 @@ export function LandingPage({
             </div>
           </div>
         </section>
+
+        <TikTokShowcase />
 
         <section
           className="island-faq island-container"
