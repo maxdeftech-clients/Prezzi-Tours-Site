@@ -18,20 +18,10 @@ import {
   X,
 } from 'lucide-react';
 import { useCurrency } from './context/CurrencyContext';
-import { BookingsScreen } from './components/BookingsScreen';
-import { CheckoutDrawer } from './components/CheckoutDrawer';
-import { ConciergeModal } from './components/ConciergeModal';
-import { ExcursionDetailScreen } from './components/ExcursionDetailScreen';
 import { FaqSection } from './components/FaqSection';
 import { HeroMarketingVideo } from './components/HeroMarketingVideo';
 import { HeroWeatherWidget } from './components/HeroWeatherWidget';
-import { ImageLightboxModal } from './components/ImageLightboxModal';
-import { JamaicaPickupMap } from './components/JamaicaPickupMap';
 import { Navbar } from './components/Navbar';
-import { PoliciesScreen } from './components/PoliciesScreen';
-import { PortsHubScreen } from './components/PortsHubScreen';
-import { PrivateChartersScreen } from './components/PrivateChartersScreen';
-import { ProTravelerTipsDrawer } from './components/ProTravelerTipsDrawer';
 import { TourCard } from './components/TourCard';
 import {
   BRAND_LOGO_PATH,
@@ -55,6 +45,57 @@ import {
 
 const BOOKINGS_STORAGE_KEY = 'prezzi_tours_bookings_v2';
 const CHARTERS_STORAGE_KEY = 'prezzi_tours_charters_v2';
+
+const BookingsScreen = React.lazy(() =>
+  import('./components/BookingsScreen').then(({ BookingsScreen }) => ({
+    default: BookingsScreen,
+  }))
+);
+const CheckoutDrawer = React.lazy(() =>
+  import('./components/CheckoutDrawer').then(({ CheckoutDrawer }) => ({
+    default: CheckoutDrawer,
+  }))
+);
+const ConciergeModal = React.lazy(() =>
+  import('./components/ConciergeModal').then(({ ConciergeModal }) => ({
+    default: ConciergeModal,
+  }))
+);
+const ExcursionDetailScreen = React.lazy(() =>
+  import('./components/ExcursionDetailScreen').then(({ ExcursionDetailScreen }) => ({
+    default: ExcursionDetailScreen,
+  }))
+);
+const JamaicaPickupMap = React.lazy(() =>
+  import('./components/JamaicaPickupMap').then(({ JamaicaPickupMap }) => ({
+    default: JamaicaPickupMap,
+  }))
+);
+const ImageLightboxModal = React.lazy(() =>
+  import('./components/ImageLightboxModal').then(({ ImageLightboxModal }) => ({
+    default: ImageLightboxModal,
+  }))
+);
+const PoliciesScreen = React.lazy(() =>
+  import('./components/PoliciesScreen').then(({ PoliciesScreen }) => ({
+    default: PoliciesScreen,
+  }))
+);
+const PortsHubScreen = React.lazy(() =>
+  import('./components/PortsHubScreen').then(({ PortsHubScreen }) => ({
+    default: PortsHubScreen,
+  }))
+);
+const PrivateChartersScreen = React.lazy(() =>
+  import('./components/PrivateChartersScreen').then(({ PrivateChartersScreen }) => ({
+    default: PrivateChartersScreen,
+  }))
+);
+const ProTravelerTipsDrawer = React.lazy(() =>
+  import('./components/ProTravelerTipsDrawer').then(({ ProTravelerTipsDrawer }) => ({
+    default: ProTravelerTipsDrawer,
+  }))
+);
 
 export default function App() {
   const { currency, toggleCurrency, formatPrice, exchangeRate } = useCurrency();
@@ -694,22 +735,32 @@ export default function App() {
                 </button>
               </div>
 
-              <JamaicaPickupMap
-                selectedRegion={selectedPort !== 'all' ? selectedPort : mapRegion}
-                onSelectRegion={(regionId) => {
-                  setMapRegion(regionId);
-                  if (selectedPort !== 'all') {
-                    setSelectedPort(regionId);
-                  }
-                }}
-                onFilterByRegion={(regionId) => {
-                  setMapRegion(regionId);
-                  handleSelectPortTours(regionId);
-                }}
-                onSelectTour={handleOpenTourDetail}
-                onOpenPortsPage={() => handleNavigate('ports')}
-                compactMode
-              />
+              <React.Suspense
+                fallback={
+                  <div
+                    className="min-h-[320px] rounded-2xl bg-white"
+                    role="status"
+                    aria-label="Loading pickup map"
+                  />
+                }
+              >
+                <JamaicaPickupMap
+                  selectedRegion={selectedPort !== 'all' ? selectedPort : mapRegion}
+                  onSelectRegion={(regionId) => {
+                    setMapRegion(regionId);
+                    if (selectedPort !== 'all') {
+                      setSelectedPort(regionId);
+                    }
+                  }}
+                  onFilterByRegion={(regionId) => {
+                    setMapRegion(regionId);
+                    handleSelectPortTours(regionId);
+                  }}
+                  onSelectTour={handleOpenTourDetail}
+                  onOpenPortsPage={() => handleNavigate('ports')}
+                  compactMode
+                />
+              </React.Suspense>
             </section>
 
             {/* Custom Combos, Nightlife & Hospitality Band */}
@@ -783,50 +834,60 @@ export default function App() {
         )}
 
         {activeScreen === 'detail' && selectedTour && (
-          <ExcursionDetailScreen
-            key={selectedTour.id}
-            tour={selectedTour}
-            initialDate={selectedDate}
-            initialPort={selectedPort}
-            onBack={() => handleNavigate('excursions')}
-            onProceedToCheckout={(selection) => setCheckoutSelection(selection)}
-            onOpenConcierge={(tourTitle) => {
-              setConciergeTourPrefill(tourTitle);
-              setConciergeOpen(true);
-            }}
-          />
+          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading excursion...</div>}>
+            <ExcursionDetailScreen
+              key={selectedTour.id}
+              tour={selectedTour}
+              initialDate={selectedDate}
+              initialPort={selectedPort}
+              onBack={() => handleNavigate('excursions')}
+              onProceedToCheckout={(selection) => setCheckoutSelection(selection)}
+              onOpenConcierge={(tourTitle) => {
+                setConciergeTourPrefill(tourTitle);
+                setConciergeOpen(true);
+              }}
+            />
+          </React.Suspense>
         )}
 
         {activeScreen === 'ports' && (
-          <PortsHubScreen
-            onSelectPortTours={handleSelectPortTours}
-            onSelectTour={handleOpenTourDetail}
-          />
+          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading ports guide...</div>}>
+            <PortsHubScreen
+              onSelectPortTours={handleSelectPortTours}
+              onSelectTour={handleOpenTourDetail}
+            />
+          </React.Suspense>
         )}
 
         {activeScreen === 'charters' && (
-          <PrivateChartersScreen
-            onSubmitInquiry={(inquiry) => setCharters((prev) => [inquiry, ...prev])}
-          />
+          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading charters...</div>}>
+            <PrivateChartersScreen
+              onSubmitInquiry={(inquiry) => setCharters((prev) => [inquiry, ...prev])}
+            />
+          </React.Suspense>
         )}
 
         {activeScreen === 'bookings' && (
-          <BookingsScreen
-            bookings={bookings}
-            charters={charters}
-            onCancelBooking={(ref) =>
-              setBookings((prev) => prev.filter((item) => item.reference !== ref))
-            }
-            onExploreExcursions={() => handleNavigate('excursions')}
-          />
+          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading bookings...</div>}>
+            <BookingsScreen
+              bookings={bookings}
+              charters={charters}
+              onCancelBooking={(ref) =>
+                setBookings((prev) => prev.filter((item) => item.reference !== ref))
+              }
+              onExploreExcursions={() => handleNavigate('excursions')}
+            />
+          </React.Suspense>
         )}
 
         {activeScreen === 'policies' && (
-          <PoliciesScreen
-            key={activePolicySection}
-            initialSection={activePolicySection}
-            onBack={() => handleNavigate('excursions')}
-          />
+          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading policies...</div>}>
+            <PoliciesScreen
+              key={activePolicySection}
+              initialSection={activePolicySection}
+              onBack={() => handleNavigate('excursions')}
+            />
+          </React.Suspense>
         )}
       </main>
 
@@ -955,49 +1016,63 @@ export default function App() {
         </div>
       )}
 
-      <CheckoutDrawer
-        selection={checkoutSelection}
-        onClose={() => setCheckoutSelection(null)}
-        onConfirmBooking={(booking) => setBookings((prev) => [booking, ...prev])}
-        onViewBookings={() => handleNavigate('bookings')}
-      />
+      {checkoutSelection && (
+        <React.Suspense fallback={null}>
+          <CheckoutDrawer
+            selection={checkoutSelection}
+            onClose={() => setCheckoutSelection(null)}
+            onConfirmBooking={(booking) => setBookings((prev) => [booking, ...prev])}
+            onViewBookings={() => handleNavigate('bookings')}
+          />
+        </React.Suspense>
+      )}
 
-      <ConciergeModal
-        isOpen={conciergeOpen}
-        prefilledTour={conciergeTourPrefill}
-        onClose={() => setConciergeOpen(false)}
-      />
+      {conciergeOpen && (
+        <React.Suspense fallback={null}>
+          <ConciergeModal
+            isOpen={conciergeOpen}
+            prefilledTour={conciergeTourPrefill}
+            onClose={() => setConciergeOpen(false)}
+          />
+        </React.Suspense>
+      )}
 
-      <ProTravelerTipsDrawer
-        isOpen={tipsDrawerOpen}
-        selectedPort={selectedPort}
-        onSelectPort={(portId) => {
-          setSelectedPort(portId);
-          if (portId !== 'all') setMapRegion(portId);
-        }}
-        onClose={() => setTipsDrawerOpen(false)}
-        onSelectTour={handleOpenTourDetail}
-        onApplyPortFilter={(portId) => {
-          setSelectedPort(portId);
-          if (portId !== 'all') setMapRegion(portId);
-          document.getElementById('excursions-grid')?.scrollIntoView({ behavior: 'smooth' });
-        }}
-      />
+      {tipsDrawerOpen && (
+        <React.Suspense fallback={null}>
+          <ProTravelerTipsDrawer
+            isOpen={tipsDrawerOpen}
+            selectedPort={selectedPort}
+            onSelectPort={(portId) => {
+              setSelectedPort(portId);
+              if (portId !== 'all') setMapRegion(portId);
+            }}
+            onClose={() => setTipsDrawerOpen(false)}
+            onSelectTour={handleOpenTourDetail}
+            onApplyPortFilter={(portId) => {
+              setSelectedPort(portId);
+              if (portId !== 'all') setMapRegion(portId);
+              document.getElementById('excursions-grid')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          />
+        </React.Suspense>
+      )}
 
-      <ImageLightboxModal
-        isOpen={Boolean(fullImageTour)}
-        title={fullImageTour?.title || ''}
-        images={
-          fullImageTour
-            ? fullImageTour.gallery && fullImageTour.gallery.length > 0
-              ? fullImageTour.gallery
-              : fullImageTour.image
-              ? [fullImageTour.image]
-              : []
-            : []
-        }
-        onClose={() => setFullImageTour(null)}
-      />
+      {fullImageTour && (
+        <React.Suspense fallback={null}>
+          <ImageLightboxModal
+            isOpen
+            title={fullImageTour.title}
+            images={
+              fullImageTour.gallery && fullImageTour.gallery.length > 0
+                ? fullImageTour.gallery
+                : fullImageTour.image
+                  ? [fullImageTour.image]
+                  : []
+            }
+            onClose={() => setFullImageTour(null)}
+          />
+        </React.Suspense>
+      )}
     </div>
   );
 }
