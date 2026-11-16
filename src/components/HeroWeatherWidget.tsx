@@ -462,9 +462,9 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 {focusedWeather.daily.length > 0 && (
-                  <div className="flex items-center gap-3 text-xs text-[#3F4942] bg-[#F3F4F0] px-3 py-1.5 rounded-lg tabular-nums">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-full text-xs text-[#3F4942] bg-[#F3F4F0] px-3 py-1.5 rounded-lg tabular-nums">
                     {focusedWeather.daily.map((day, idx) => (
-                      <div key={day.date} className="inline-flex items-center gap-1.5">
+                      <div key={day.date} className="inline-flex items-center gap-1.5 whitespace-nowrap">
                         <span className="font-semibold text-[#111827]">
                           {formatShortDay(day.date, idx)}
                         </span>
