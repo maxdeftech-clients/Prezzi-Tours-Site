@@ -1,3 +1,5 @@
+import { Label } from "./ui/label";
+import { Input, Textarea } from "./ui/input";
 import React, { useMemo, useState } from 'react';
 import {
   Calendar,
@@ -360,10 +362,10 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
               {/* Traveler Form */}
               <form id="checkout-form" onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Lead Traveler Full Name
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     type="text"
                     required
                     placeholder="e.g., Simone Reynolds"
@@ -375,10 +377,10 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                    <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                       Email Address
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       type="email"
                       required
                       placeholder="name@email.com"
@@ -388,10 +390,10 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                    <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                       WhatsApp / Mobile
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       type="tel"
                       required
                       placeholder="+1 (876) 555-0194"
@@ -403,10 +405,10 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Cruise Ship Name or Resort Hotel
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     type="text"
                     required
                     placeholder="e.g., Carnival Horizon / Riu Montego Bay"
@@ -417,10 +419,10 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Combo Requests or Special Notes (Optional)
-                  </label>
-                  <textarea
+                  </Label>
+                  <Textarea
                     rows={2}
                     placeholder="Want to bundle another activity, add children, or request pickup time?"
                     value={notes}

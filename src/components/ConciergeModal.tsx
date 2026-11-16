@@ -1,3 +1,5 @@
+import { Label } from "./ui/label";
+import { Input, Textarea, Select } from "./ui/input";
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, MessageCircle, Phone, Send, X } from 'lucide-react';
 import {
@@ -128,9 +130,9 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
           ) : (
             <form onSubmit={handleSend} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#263e34] mb-1.5">
+                <Label className="block text-xs font-semibold text-[#263e34] mb-1.5">
                   What are you inquiring about?
-                </label>
+                </Label>
                 <div className="flex flex-wrap gap-1.5">
                   {TOPICS.map((t) => (
                     <button
@@ -151,10 +153,10 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Departure Port
-                  </label>
-                  <select
+                  </Label>
+                  <Select
                     value={port}
                     onChange={(e) => setPort(e.target.value)}
                     className="w-full px-2.5 py-2 text-xs bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
@@ -164,14 +166,14 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                         {h.name}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Activity
-                  </label>
-                  <select
+                  </Label>
+                  <Select
                     value={tourName}
                     onChange={(e) => setTourName(e.target.value)}
                     className="w-full px-2.5 py-2 text-xs bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
@@ -181,15 +183,15 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                         {t.title}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                   Your WhatsApp Number
-                </label>
-                <input
+                </Label>
+                <Input
                   type="tel"
                   required
                   placeholder="+1 (555) 819-4022"
@@ -200,10 +202,10 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                   Details (Combos, Dates, Group Size)
-                </label>
-                <textarea
+                </Label>
+                <Textarea
                   rows={3}
                   required
                   placeholder="Share preferred date, resort/ship name, or activities to combine..."

@@ -13,7 +13,7 @@ const points=[[57,65],[165,125],[85,215],[215,295],[335,355]];
 const route='M57 65 C220 25 250 100 165 125 S5 165 85 215 S310 205 215 295 S215 410 335 355';
 function JourneyScene({active}:{active:number}){
  const reduced=useReducedMotion();const step=steps[active];const Icon=step.icon;
- return <div className="journey-scene"><div className="journey-scene-top"><span><MapPin size={13}/> JAMAICA, ONE MEMORY AT A TIME</span><img src="/assets/prezzi-official-logo.png" alt="Prezzi Tours" /></div>
+ return <div className="journey-scene"><div className="journey-scene-top"><span><MapPin size={13}/> JAMAICA, ONE MEMORY AT A TIME</span><img src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" /></div>
  <svg viewBox="0 0 400 430" className="journey-route" role="img" aria-label={`Travel route, stage ${active+1} of 5: ${step.label}`}>
   <path d="M30 100 Q80 35 160 55 T370 130 Q320 210 360 285 T265 405 Q150 365 100 300 T30 100Z" fill="#e4ecd9" opacity=".6" />
   <path d={route} fill="none" stroke="#c5d2b6" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />

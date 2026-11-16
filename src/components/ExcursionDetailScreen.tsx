@@ -1,3 +1,5 @@
+import { Label } from "./ui/label";
+import { Input, Select } from "./ui/input";
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
@@ -523,33 +525,32 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
 
               {/* Date Field */}
               <div>
-                <label
+                <Label
                   htmlFor="detail-date"
                   className="block text-xs font-semibold text-[#263e34] mb-1.5"
                 >
                   Preferred Date
-                </label>
+                </Label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-[#496344] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
+                  <Input
                     id="detail-date"
                     type="date"
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344] tabular-nums"
+                    className="w-full px-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344] tabular-nums"
                   />
                 </div>
               </div>
 
               {/* Pickup Port */}
               <div>
-                <label
+                <Label
                   htmlFor="detail-port"
                   className="block text-xs font-semibold text-[#263e34] mb-1.5"
                 >
                   Pickup Port or Resort Zone
-                </label>
-                <select
+                </Label>
+                <Select
                   id="detail-port"
                   value={selectedPort}
                   onChange={(e) => setSelectedPort(e.target.value)}
@@ -560,7 +561,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                       {port.label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               {/* Guest Steppers */}

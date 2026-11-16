@@ -28,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navItems: { id: ScreenView; label: string }[] = [
     { id: "home", label: "Home" },
+    { id: "about", label: "About Us" },
     { id: "excursions", label: "Excursions" },
     { id: "charters", label: "Combos & Charters" },
     { id: "ports", label: "Ports & Pickups" },
@@ -69,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="island-wordmark"
           aria-label="Prezzi Tours home"
         >
-          <img className="official-nav-logo" src="/assets/prezzi-official-logo.png" alt="Prezzi Tours" />
+          <img className="official-nav-logo" src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" />
         </button>
         <nav aria-label="Primary navigation" className="island-desktop-links">
           {links}
@@ -79,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           variant="outline"
           className="island-button island-nav-cta"
         >
-          Let’s plan a trip <ArrowUpRight />
+          Let’s plan a trip
         </Button>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
@@ -115,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onOpenConcierge();
               }}
             >
-              Let’s plan a trip <ArrowUpRight />
+              Let’s plan a trip
             </Button>
           </SheetContent>
         </Sheet>

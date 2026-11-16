@@ -1,3 +1,4 @@
+import { RegistrationSummary } from "./AboutScreen";
 import StickyScrollRevealDemo from "./sticky-scroll-reveal-demo";
 import { CloudShader } from "./ui/cloud-shader";
 import { ScrollStoryCollage } from "./ScrollStoryCollage";
@@ -160,10 +161,7 @@ function MemoryPhoto({
         loading={eager ? "eager" : "lazy"}
         decoding="async"
       />
-      <span>
-        {caption}
-        <ArrowUpRight size={15} />
-      </span>
+      <span>{caption}</span>
     </motion.button>
   );
 }
@@ -181,20 +179,25 @@ export function LandingPage({
     if (tour) onSelectTour(tour);
   };
   const scrollToExperiences = () =>
-    document
-      .getElementById("island-experiences")
-      ?.scrollIntoView({
-        behavior: window.matchMedia("(prefers reduced motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
+    document.getElementById("island-experiences")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers reduced motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="island-landing">
         <section className="island-hero" aria-labelledby="island-hero-title">
           <div className="hero-paper" aria-hidden="true">
-            <CloudShader className="absolute inset-0 h-full min-h-0 w-full rounded-[32px] opacity-80" speed={0.45} count={6} cloudColor="#fffdf6" skyTopColor="#3876ba" skyBottomColor="#8cbfe8" />
+            <CloudShader
+              className="absolute inset-0 h-full min-h-0 w-full rounded-[32px] opacity-80"
+              speed={0.45}
+              count={6}
+              cloudColor="#fffdf6"
+              skyTopColor="#3876ba"
+              skyBottomColor="#8cbfe8"
+            />
             <div className="pointer-events-none absolute inset-0 rounded-[32px] bg-[radial-gradient(ellipse_at_50%_35%,#fbfaf6b8_0%,transparent_75%)]" />
           </div>
           <div className="hero-copy">
@@ -227,7 +230,7 @@ export function LandingPage({
                 variant="outline"
                 onClick={scrollToExperiences}
               >
-                Find your kind of Jamaica <ArrowUpRight size={18} />
+                Find your kind of Jamaica
               </Button>
               <button className="island-text-link" onClick={onOpenConcierge}>
                 Or, let’s dream up your day <ArrowRight size={14} />
@@ -286,7 +289,11 @@ export function LandingPage({
               </span>
             </div>
             <div className="hero-stamp" aria-hidden="true">
-              <img className="hero-stamp-logo" src="/assets/prezzi-official-logo.png" alt="" />
+              <img
+                className="hero-stamp-logo"
+                src="/assets/prezzi-logo-transparent.png"
+                alt=""
+              />
               <span>
                 GOOD TIMES
                 <br />
@@ -359,7 +366,7 @@ export function LandingPage({
               className="island-text-link"
               onClick={() => onNavigate("excursions")}
             >
-              Explore all {TOURS.length} experiences <ArrowUpRight size={17} />
+              Explore all {TOURS.length} experiences
             </button>
           </Reveal>
           <Tabs defaultValue="favourites" className="experience-tabs">
@@ -412,9 +419,6 @@ export function LandingPage({
                           />
                           <span className="experience-category">
                             {tour.categoryLabel}
-                          </span>
-                          <span className="experience-arrow">
-                            <ArrowUpRight size={20} />
                           </span>
                         </div>
                         <div className="experience-description">
@@ -494,7 +498,14 @@ export function LandingPage({
             </span>
           </ScrollStoryCollage>
           <Reveal className="story-copy">
-            <span className="island-kicker">YOUR PEOPLE ON THE ISLAND</span>
+            <span className="island-kicker">
+              <img
+                className="jamaica-flag"
+                src="/assets/jamaica-flag.svg"
+                alt="Jamaican flag"
+              />{" "}
+              YOUR PEOPLE ON THE ISLAND
+            </span>
             <h2 id="story-title">
               Arrive as a visitor.
               <br />
@@ -515,7 +526,7 @@ export function LandingPage({
               className="island-button"
               onClick={() => onNavigate("charters")}
             >
-              Make the day your own <ArrowUpRight />
+              Make the day your own
             </Button>
             <span className="handwritten story-signoff">
               Your journey, our priority.
@@ -596,19 +607,25 @@ export function LandingPage({
               doorstep.
             </p>
           </Reveal>
-          <div className="region-list">
-            {regions.map((region, index) => (
-              <Reveal key={region.id} delay={index * 0.05}>
-                <button onClick={() => onSelectPort(region.id)}>
-                  <span className="region-number">0{index + 1}</span>
-                  <span>
-                    <strong>{region.name}</strong>
-                    <small>{region.note}</small>
-                  </span>
-                  <ArrowUpRight size={22} />
-                </button>
-              </Reveal>
-            ))}
+          <div>
+            <img
+              className="region-island-cutout"
+              src="/assets/jamaica-island-cutout.png"
+              alt="Jamaica island in the national flag colours"
+            />
+            <div className="region-list">
+              {regions.map((region, index) => (
+                <Reveal key={region.id} delay={index * 0.05}>
+                  <button onClick={() => onSelectPort(region.id)}>
+                    <span className="region-number">0{index + 1}</span>
+                    <span>
+                      <strong>{region.name}</strong>
+                      <small>{region.note}</small>
+                    </span>
+                  </button>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -640,6 +657,9 @@ export function LandingPage({
           </Reveal>
         </section>
 
+        <section className="island-container landing-registration">
+          <RegistrationSummary onAbout={() => onNavigate("about")} />
+        </section>
         <section className="island-final" aria-labelledby="final-title">
           <Reveal>
             <span className="final-sun" aria-hidden="true">
@@ -663,61 +683,13 @@ export function LandingPage({
               className="island-button signature-button"
               onClick={onOpenConcierge}
             >
-              Let’s plan your island day <ArrowUpRight />
+              Let’s plan your island day
             </Button>
             <span className="handwritten">
               One love. A thousand little memories.
             </span>
           </Reveal>
         </section>
-
-        <footer className="island-footer island-container">
-          <div className="island-footer-top">
-            <button
-              className="island-wordmark"
-              onClick={() => {
-                onNavigate("home");
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              aria-label="Prezzi Tours home"
-            >
-              <img className="official-nav-logo" src="/assets/prezzi-official-logo.png" alt="Prezzi Tours" />
-            </button>
-            <p>
-              Good times. Great company.
-              <br />A little piece of Jamaica, just for you.
-            </p>
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle size={17} /> Say hello on WhatsApp{" "}
-              <ArrowUpRight size={15} />
-              <small>+{WHATSAPP_NUMBER_DISPLAY}</small>
-            </a>
-          </div>
-          <div className="island-footer-bottom">
-            <span>
-              © {new Date().getFullYear()} Prezzi Tours. Made of island
-              memories.
-            </span>
-            <nav aria-label="Footer navigation">
-              <button onClick={() => onNavigate("excursions")}>
-                Excursions
-              </button>
-              <button onClick={() => onNavigate("charters")}>Charters</button>
-              <button onClick={() => onNavigate("ports")}>Pickups</button>
-              <button onClick={() => onNavigate("bookings")}>
-                My Bookings
-              </button>
-              <button onClick={() => onOpenPolicy("refund")}>
-                Travel policies
-              </button>
-              <button onClick={() => onOpenPolicy("privacy")}>Privacy</button>
-            </nav>
-          </div>
-        </footer>
       </div>
     </MotionConfig>
   );

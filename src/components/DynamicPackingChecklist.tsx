@@ -1,3 +1,4 @@
+import { Input } from "./ui/input";
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Anchor,
@@ -644,7 +645,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
 
       {/* Add Custom Item Row */}
       <form onSubmit={handleAddCustomItem} className="flex flex-col sm:flex-row gap-2 pt-1">
-        <input
+        <Input
           type="text"
           value={newItemText}
           onChange={(e) => setNewItemText(e.target.value)}

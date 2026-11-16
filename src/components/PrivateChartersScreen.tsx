@@ -1,3 +1,5 @@
+import { Label } from "./ui/label";
+import { Input, Select } from "./ui/input";
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -488,10 +490,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
             {/* Date, Port & Party Steppers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <label className="block text-xs font-semibold text-[#263e34] mb-1.5">
+                <Label className="block text-xs font-semibold text-[#263e34] mb-1.5">
                   Preferred Date
-                </label>
-                <input
+                </Label>
+                <Input
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
@@ -500,10 +502,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#263e34] mb-1.5">
+                <Label className="block text-xs font-semibold text-[#263e34] mb-1.5">
                   Pickup Port / Resort
-                </label>
-                <select
+                </Label>
+                <Select
                   value={pickupHub}
                   onChange={(e) => setPickupHub(e.target.value)}
                   className="w-full px-3 py-2.5 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
@@ -513,7 +515,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                       {h.name}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             </div>
 
@@ -698,10 +700,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               <h3 className="text-base font-bold text-[#263e34]">2. Your Contact Info</h3>
 
               <div>
-                <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                   Full Name
-                </label>
-                <input
+                </Label>
+                <Input
                   type="text"
                   placeholder="e.g., Jordan Campbell"
                   value={guestName}
@@ -712,10 +714,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Email Address
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     type="email"
                     placeholder="you@example.com"
                     value={guestEmail}
@@ -724,10 +726,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
                     WhatsApp / Mobile
-                  </label>
-                  <input
+                  </Label>
+                  <Input
                     type="tel"
                     placeholder="+1 (876) 790-1243"
                     value={guestPhone}

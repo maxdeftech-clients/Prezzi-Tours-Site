@@ -9,7 +9,7 @@ import {
 
 export const WHATSAPP_NUMBER_DISPLAY = '1876-790-1243';
 export const WHATSAPP_NUMBER_E164 = '18767901243';
-export const BRAND_LOGO_PATH = '/assets/aistudio/PREZZI_TOURS_transparent.png';
+export const BRAND_LOGO_PATH = '/assets/prezzi-logo-transparent.png';
 export const POSTER_IMAGE_PATH = '/assets/aistudio/image_22b430d5.png';
 
 export const CATEGORY_FILTERS: { id: CategoryId; label: string }[] = [

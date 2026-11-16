@@ -1,3 +1,7 @@
+import { AboutScreen } from "./components/AboutScreen";
+import { Label } from "./components/ui/label";
+import { Input, Select } from "./components/ui/input";
+import { CenteredFooter } from "./components/CenteredFooter";
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
@@ -251,6 +255,7 @@ export default function App() {
       />
 
       <main id="main-content" className="flex-1">
+        {activeScreen === "about" && <AboutScreen onNavigate={handleNavigate} />}
         {activeScreen === 'home' && (
           <LandingPage
             onNavigate={handleNavigate}
@@ -515,15 +520,15 @@ export default function App() {
               <div className="mt-6 p-4 md:p-5 rounded-2xl glass-surface border border-[#496344]/15 shadow-emerald-mid">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                   <div className="md:col-span-4">
-                    <label
+                    <Label
                       htmlFor="hero-search"
                       className="block text-xs font-semibold text-[#263e34] mb-1.5"
                     >
                       Search Activity or Sight
-                    </label>
+                    </Label>
                     <div className="relative">
                       <Search className="w-4 h-4 text-[#496344] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
+                      <Input
                         id="hero-search"
                         type="text"
                         placeholder="ATV, Dunn's River, Jet Car, Bob Marley, Dolphin..."
@@ -535,15 +540,15 @@ export default function App() {
                   </div>
 
                   <div className="md:col-span-3">
-                    <label
+                    <Label
                       htmlFor="hero-port"
                       className="block text-xs font-semibold text-[#263e34] mb-1.5"
                     >
                       Cruise Port or Resort Zone
-                    </label>
+                    </Label>
                     <div className="relative">
                       <MapPin className="w-4 h-4 text-[#7c9870] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <select
+                      <Select
                         id="hero-port"
                         value={selectedPort}
                         onChange={(e) => {
@@ -561,25 +566,24 @@ export default function App() {
                             {p.label}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </div>
                   </div>
 
                   <div className="md:col-span-3">
-                    <label
+                    <Label
                       htmlFor="hero-date"
                       className="block text-xs font-semibold text-[#263e34] mb-1.5"
                     >
                       Preferred Date
-                    </label>
+                    </Label>
                     <div className="relative">
-                      <Calendar className="w-4 h-4 text-[#496344] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
+                      <Input
                         id="hero-date"
                         type="date"
                         value={selectedDate}
                         onChange={(e) => setSelectedDate(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344] tabular-nums"
+                        className="w-full px-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344] tabular-nums"
                       />
                     </div>
                   </div>
@@ -644,10 +648,10 @@ export default function App() {
                 {/* Sort Select */}
                 <div className="flex items-center gap-2 self-start md:self-auto">
                   <SlidersHorizontal className="w-4 h-4 text-[#647067]" />
-                  <label htmlFor="sort-select" className="text-xs font-semibold text-[#647067]">
+                  <Label htmlFor="sort-select" className="text-xs font-semibold text-[#647067]">
                     Sort:
-                  </label>
-                  <select
+                  </Label>
+                  <Select
                     id="sort-select"
                     value={sortBy}
                     onChange={(e) =>
@@ -658,7 +662,7 @@ export default function App() {
                     <option value="popular">Featured Order</option>
                     <option value="price-low">Fixed Price: Low to High</option>
                     <option value="duration-short">Shortest Duration</option>
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -905,96 +909,7 @@ export default function App() {
       </main>
 
       {/* Quiet Footer */}
-      {activeScreen !== 'home' && <footer className="border-t border-[#496344]/10 bg-white mt-12">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-8 space-y-5 text-xs text-[#647067]">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <img
-                src={BRAND_LOGO_PATH}
-                alt="Prezzi Tours logo"
-                className="h-9 w-auto object-contain shrink-0"
-              />
-              <div className="space-y-0.5">
-                <span className="text-sm font-extrabold text-[#344c35] block">Prezzi Tours</span>
-                <span>
-                  Montego Bay · Ocho Rios · Falmouth · Negril · WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-6">
-              <button
-                type="button"
-                onClick={() => handleNavigate('excursions')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Excursions
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigate('charters')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Combos & Charters
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigate('ports')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Ports & Pickups
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigate('bookings')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                My Bookings
-              </button>
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-[#496344]/10 flex flex-wrap items-center justify-between gap-4">
-            <span>© 2026 Prezzi Tours Jamaica · Licensed Ground Transport & Guided Excursions</span>
-            <div className="flex flex-wrap items-center gap-5 font-medium">
-              <button
-                type="button"
-                onClick={() => handleOpenPolicy('refund')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Refund Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOpenPolicy('terms')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Terms of Service
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOpenPolicy('safety')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Safety Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOpenPolicy('privacy')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Privacy Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => handleOpenPolicy('child')}
-                className="hover:text-[#496344] cursor-pointer"
-              >
-                Child & Accessibility
-              </button>
-            </div>
-          </div>
-        </div>
-      </footer>}
+      <CenteredFooter onNavigate={handleNavigate} onOpenPolicy={handleOpenPolicy} />
 
       {/* Official Poster Lightbox Modal */}
       {posterOpen && (
