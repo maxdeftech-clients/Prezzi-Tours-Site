@@ -307,13 +307,13 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
   return (
     <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-10 space-y-10">
       <div className="max-w-2xl space-y-3">
-        <span className="text-xs font-bold text-[#496344] tracking-wide">
+        <span className="text-xs font-bold text-[#00843d] tracking-wide">
           Custom Combos & Group Charters
         </span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-[#263e34] tracking-tight">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-[#151a16] tracking-tight">
           Combo Calculator & Private Charters
         </h1>
-        <p className="text-base text-[#647067] leading-relaxed">
+        <p className="text-base text-[#505b52] leading-relaxed">
           Combine any activities you want to do and calculate an instant estimated bill from our
           published rates. Inquiry-only activities are itemized separately for a custom quote.
         </p>
@@ -330,33 +330,33 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               onClick={() => setSelectedTierId(tier.id)}
               className={`text-left p-6 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-white border-2 border-[#496344] shadow-emerald-mid'
-                  : 'bg-white/85 border-[#496344]/10 shadow-emerald-low hover:border-[#496344]/35'
+                  ? 'bg-white border-2 border-[#00843d] shadow-emerald-mid'
+                  : 'bg-white/85 border-[#00843d]/10 shadow-emerald-low hover:border-[#00843d]/35'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-semibold text-[#7c9870]">{tier.capacityLabel}</span>
+                  <span className="text-xs font-semibold text-[#169447]">{tier.capacityLabel}</span>
                   {isSelected && (
-                    <span className="text-xs font-bold text-[#496344]">Selected</span>
+                    <span className="text-xs font-bold text-[#00843d]">Selected</span>
                   )}
                 </div>
-                <h2 className="text-xl font-bold text-[#263e34]">{tier.name}</h2>
-                <p className="text-xs text-[#647067] mt-1 mb-4">{tier.vehicleType}</p>
+                <h2 className="text-xl font-bold text-[#151a16]">{tier.name}</h2>
+                <p className="text-xs text-[#505b52] mt-1 mb-4">{tier.vehicleType}</p>
 
-                <ul className="space-y-2 text-sm text-[#596951] mb-6">
+                <ul className="space-y-2 text-sm text-[#3f5445] mb-6">
                   {tier.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-[#496344] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#00843d] shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-[#496344]/10 flex items-baseline justify-between">
-                <span className="text-xs text-[#647067]">{tier.durationLabel}</span>
-                <span className="text-sm font-extrabold text-[#496344]">
+              <div className="pt-4 border-t border-[#00843d]/10 flex items-baseline justify-between">
+                <span className="text-xs text-[#505b52]">{tier.durationLabel}</span>
+                <span className="text-sm font-extrabold text-[#00843d]">
                   {tier.id === 'custom-combo' ? 'Live Combo Calculator' : 'Inquire for Charter'}
                 </span>
               </div>
@@ -367,9 +367,9 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
       {/* Configurator & Estimated Bill Calculator */}
       {confirmedRef ? (
-        <div className="p-8 rounded-2xl bg-[#e7eddc] border border-[#496344]/20 shadow-emerald-mid max-w-2xl space-y-4">
-          <div className="flex items-center gap-3 text-[#344c35]">
-            <CheckCircle2 className="w-7 h-7 text-[#496344]" />
+        <div className="p-8 rounded-2xl bg-[#e0f2d9] border border-[#00843d]/20 shadow-emerald-mid max-w-2xl space-y-4">
+          <div className="flex items-center gap-3 text-[#063b21]">
+            <CheckCircle2 className="w-7 h-7 text-[#00843d]" />
             <div>
               <span className="text-xs font-mono font-bold uppercase tracking-wider">
                 Combo Request {confirmedRef.reference}
@@ -377,34 +377,34 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               <h3 className="text-xl font-extrabold">Custom Combo & Estimate Saved</h3>
             </div>
           </div>
-          <p className="text-sm text-[#596951] leading-relaxed">
-            Thank you, <span className="font-semibold text-[#263e34]">{confirmedRef.guestName}</span>.
+          <p className="text-sm text-[#3f5445] leading-relaxed">
+            Thank you, <span className="font-semibold text-[#151a16]">{confirmedRef.guestName}</span>.
             Send your itemized combo directly on WhatsApp ({WHATSAPP_NUMBER_DISPLAY}) to confirm
             pickup times and any inquiry-only pricing.
           </p>
-          <div className="p-4 rounded-xl bg-white border border-[#496344]/10 text-sm space-y-2 tabular-nums">
+          <div className="p-4 rounded-xl bg-white border border-[#00843d]/10 text-sm space-y-2 tabular-nums">
             <div className="flex justify-between">
-              <span className="text-[#647067]">Package Style</span>
+              <span className="text-[#505b52]">Package Style</span>
               <span className="font-semibold">{confirmedRef.tierName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#647067]">Date & Hub</span>
+              <span className="text-[#505b52]">Date & Hub</span>
               <span className="font-semibold">
                 {confirmedRef.date} · {confirmedRef.pickupHub}
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-[#647067] shrink-0">Selected Activities</span>
+              <span className="text-[#505b52] shrink-0">Selected Activities</span>
               <span className="font-semibold text-right">{confirmedRef.stops.join(', ')}</span>
             </div>
-            <div className="flex justify-between pt-2 border-t border-[#496344]/10">
-              <span className="font-bold text-[#263e34]">Estimated Bill (Fixed Price Items)</span>
-              <span className="font-mono font-extrabold text-[#496344]">
+            <div className="flex justify-between pt-2 border-t border-[#00843d]/10">
+              <span className="font-bold text-[#151a16]">Estimated Bill (Fixed Price Items)</span>
+              <span className="font-mono font-extrabold text-[#00843d]">
                 {formatPrice(confirmedRef.estimatedTotal, { includeCode: true })}
               </span>
             </div>
             {confirmedRef.inquiryStops && confirmedRef.inquiryStops.length > 0 && (
-              <p className="text-xs text-[#786538] bg-[#f5efd9] px-3 py-2 rounded-lg">
+              <p className="text-xs text-[#695200] bg-[#f5efd9] px-3 py-2 rounded-lg">
                 Not included in estimated total (require price inquiry):{' '}
                 {confirmedRef.inquiryStops.join(', ')}
               </p>
@@ -414,7 +414,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
             <button
               type="button"
               onClick={() => setPdfOpen(true)}
-              className="px-4 py-2.5 text-sm font-bold text-[#496344] bg-white hover:bg-[#eef1e7] border border-[#496344]/25 rounded-lg inline-flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 text-sm font-bold text-[#00843d] bg-white hover:bg-[#edf5e8] border border-[#00843d]/25 rounded-lg inline-flex items-center gap-2 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>Preview &amp; Download PDF</span>
@@ -423,7 +423,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               href={buildComboWhatsAppHref(confirmedRef)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 text-sm font-bold text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76] rounded-lg inline-flex items-center gap-2"
+              className="px-5 py-2.5 text-sm font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg inline-flex items-center gap-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Message on WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>
@@ -431,7 +431,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
             <button
               type="button"
               onClick={() => setConfirmedRef(null)}
-              className="px-4 py-2.5 text-sm font-semibold text-[#496344] bg-white border border-[#496344]/25 rounded-lg hover:bg-[#eef1e7] cursor-pointer"
+              className="px-4 py-2.5 text-sm font-semibold text-[#00843d] bg-white border border-[#00843d]/25 rounded-lg hover:bg-[#edf5e8] cursor-pointer"
             >
               Build Another Combo
             </button>
@@ -440,16 +440,16 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8 rounded-2xl bg-white border border-[#496344]/10 shadow-emerald-low"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8 rounded-2xl bg-white border border-[#00843d]/10 shadow-emerald-low"
         >
           {/* Left Side: Activity Picker + Party Steppers */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <h3 className="text-xl font-bold text-[#263e34] flex items-center gap-2">
-                <Compass className="w-5 h-5 text-[#496344]" />
+              <h3 className="text-xl font-bold text-[#151a16] flex items-center gap-2">
+                <Compass className="w-5 h-5 text-[#00843d]" />
                 <span>1. Select Activities to Combine</span>
               </h3>
-              <p className="text-xs text-[#647067] mt-1">
+              <p className="text-xs text-[#505b52] mt-1">
                 Fixed-rate tours calculate instantly in your estimated bill; inquiry-only tours are
                 flagged separately for a custom quote.
               </p>
@@ -467,8 +467,8 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     onClick={() => toggleTour(tour.id)}
                     className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                       active
-                        ? 'bg-[#496344] text-white'
-                        : 'bg-[#eef1e7] text-[#263e34] hover:bg-[#dfe3d9]'
+                        ? 'bg-[#00843d] text-white'
+                        : 'bg-[#edf5e8] text-[#151a16] hover:bg-[#cfe0ca]'
                     }`}
                   >
                     <span>
@@ -477,7 +477,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     </span>
                     <span
                       className={`font-mono text-[11px] ${
-                        active ? 'text-[#e6c76d]' : 'text-[#496344]'
+                        active ? 'text-[#f4cf24]' : 'text-[#00843d]'
                       }`}
                     >
                       · {priceTag}
@@ -490,25 +490,25 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
             {/* Date, Port & Party Steppers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <Label className="block text-xs font-semibold text-[#263e34] mb-1.5">
+                <Label className="block text-xs font-semibold text-[#151a16] mb-1.5">
                   Preferred Date
                 </Label>
                 <Input
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-3 py-2.5 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344] tabular-nums"
+                  className="w-full px-3 py-2.5 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d] tabular-nums"
                 />
               </div>
 
               <div>
-                <Label className="block text-xs font-semibold text-[#263e34] mb-1.5">
+                <Label className="block text-xs font-semibold text-[#151a16] mb-1.5">
                   Pickup Port / Resort
                 </Label>
                 <Select
                   value={pickupHub}
                   onChange={(e) => setPickupHub(e.target.value)}
-                  className="w-full px-3 py-2.5 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
+                  className="w-full px-3 py-2.5 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
                 >
                   {PORT_HUBS.map((h) => (
                     <option key={h.id} value={h.name}>
@@ -520,18 +520,18 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
             </div>
 
             {/* Guest Steppers for Exact Bill Math */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#eef1e7]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#edf5e8]">
               <div className="flex items-center justify-between sm:block space-y-1">
                 <div>
-                  <span className="text-xs font-bold text-[#263e34] block">Adults (13+)</span>
-                  <span className="text-[11px] text-[#647067]">Standard rate</span>
+                  <span className="text-xs font-bold text-[#151a16] block">Adults (13+)</span>
+                  <span className="text-[11px] text-[#505b52]">Standard rate</span>
                 </div>
                 <div className="flex items-center gap-2 pt-1">
                   <button
                     type="button"
                     aria-label="Decrease adults"
                     onClick={() => adjustCount(adults, -1, 1, setAdults)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#dfe3d9] flex items-center justify-center hover:bg-[#dfe3d9] cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -540,7 +540,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     type="button"
                     aria-label="Increase adults"
                     onClick={() => adjustCount(adults, 1, 1, setAdults)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#dfe3d9] flex items-center justify-center hover:bg-[#dfe3d9] cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -549,10 +549,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
               <div className="flex items-center justify-between sm:block space-y-1">
                 <div>
-                  <span className="text-xs font-bold text-[#263e34] block">
+                  <span className="text-xs font-bold text-[#151a16] block">
                     Children (4–12)
                   </span>
-                  <span className="text-[11px] text-[#647067] tabular-nums">
+                  <span className="text-[11px] text-[#505b52] tabular-nums">
                     {formatPrice(17)} Dunn’s River
                   </span>
                 </div>
@@ -561,7 +561,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     type="button"
                     aria-label="Decrease children"
                     onClick={() => adjustCount(children, -1, 0, setChildren)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#dfe3d9] flex items-center justify-center hover:bg-[#dfe3d9] cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -570,7 +570,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     type="button"
                     aria-label="Increase children"
                     onClick={() => adjustCount(children, 1, 0, setChildren)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#dfe3d9] flex items-center justify-center hover:bg-[#dfe3d9] cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -579,10 +579,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
               <div className="flex items-center justify-between sm:block space-y-1">
                 <div>
-                  <span className="text-xs font-bold text-[#263e34] block">
+                  <span className="text-xs font-bold text-[#151a16] block">
                     Kids Under 5
                   </span>
-                  <span className="text-[11px] text-[#496344] font-semibold">
+                  <span className="text-[11px] text-[#00843d] font-semibold">
                     Bird Sanctuary free
                   </span>
                 </div>
@@ -591,7 +591,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     type="button"
                     aria-label="Decrease kids under 5"
                     onClick={() => adjustCount(underFive, -1, 0, setUnderFive)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#dfe3d9] flex items-center justify-center hover:bg-[#dfe3d9] cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -602,7 +602,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     type="button"
                     aria-label="Increase kids under 5"
                     onClick={() => adjustCount(underFive, 1, 0, setUnderFive)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#dfe3d9] flex items-center justify-center hover:bg-[#dfe3d9] cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -612,21 +612,21 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
           </div>
 
           {/* Right Side: Live Estimated Bill Calculator + Traveler Details */}
-          <div className="lg:col-span-5 space-y-5 lg:border-l lg:border-[#496344]/10 lg:pl-8">
+          <div className="lg:col-span-5 space-y-5 lg:border-l lg:border-[#00843d]/10 lg:pl-8">
             {/* Estimated Bill Calculator */}
-            <div className="p-5 rounded-2xl bg-[#fbfaf6] border border-[#496344]/15 space-y-3">
-              <div className="flex items-center justify-between border-b border-[#496344]/10 pb-2.5">
-                <h3 className="text-base font-extrabold text-[#263e34] flex items-center gap-2">
-                  <Receipt className="w-4 h-4 text-[#496344]" />
+            <div className="p-5 rounded-2xl bg-[#fbfaf6] border border-[#00843d]/15 space-y-3">
+              <div className="flex items-center justify-between border-b border-[#00843d]/10 pb-2.5">
+                <h3 className="text-base font-extrabold text-[#151a16] flex items-center gap-2">
+                  <Receipt className="w-4 h-4 text-[#00843d]" />
                   <span>Estimated Combo Bill</span>
                 </h3>
-                <span className="text-xs font-semibold text-[#647067] tabular-nums">
+                <span className="text-xs font-semibold text-[#505b52] tabular-nums">
                   {totalPassengers} Guest{totalPassengers > 1 ? 's' : ''}
                 </span>
               </div>
 
               {selectedTourIds.length === 0 ? (
-                <p className="text-xs text-[#647067] py-2">
+                <p className="text-xs text-[#505b52] py-2">
                   Select one or more activities on the left to calculate your estimated bill.
                 </p>
               ) : (
@@ -639,10 +639,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                           className="flex items-start justify-between gap-3 text-xs"
                         >
                           <div>
-                            <span className="font-bold text-[#263e34] block">{tour.title}</span>
-                            <span className="text-[#647067] tabular-nums">{breakdownLabel}</span>
+                            <span className="font-bold text-[#151a16] block">{tour.title}</span>
+                            <span className="text-[#505b52] tabular-nums">{breakdownLabel}</span>
                           </div>
-                          <span className="font-mono font-bold text-[#263e34] tabular-nums shrink-0">
+                          <span className="font-mono font-bold text-[#151a16] tabular-nums shrink-0">
                             {formatPrice(subtotal)}
                           </span>
                         </div>
@@ -651,14 +651,14 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                   )}
 
                   {billCalculation.inquiryTours.length > 0 && (
-                    <div className="p-3 rounded-xl bg-[#f5efd9] border border-[#e6c76d]/50 space-y-1.5">
-                      <div className="flex items-start gap-2 text-xs font-bold text-[#786538]">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#786538]" />
+                    <div className="p-3 rounded-xl bg-[#f5efd9] border border-[#f4cf24]/50 space-y-1.5">
+                      <div className="flex items-start gap-2 text-xs font-bold text-[#695200]">
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#695200]" />
                         <span>
                           Inquiry Activities Not Included in Estimated Total
                         </span>
                       </div>
-                      <ul className="pl-6 space-y-0.5 text-xs text-[#786538]">
+                      <ul className="pl-6 space-y-0.5 text-xs text-[#695200]">
                         {billCalculation.inquiryTours.map((t) => (
                           <li key={t.id} className="flex justify-between gap-2">
                             <span>{t.title}</span>
@@ -666,7 +666,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                           </li>
                         ))}
                       </ul>
-                      <p className="pl-6 text-[11px] text-[#786538] leading-snug">
+                      <p className="pl-6 text-[11px] text-[#695200] leading-snug">
                         Prices for the inquiry-only activities above are not included in the{' '}
                         <span className="font-mono font-bold tabular-nums">
                           {formatPrice(billCalculation.estimatedTotal, { includeCode: true })}
@@ -676,18 +676,18 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-[#496344]/15 flex items-baseline justify-between">
+                  <div className="pt-3 border-t border-[#00843d]/15 flex items-baseline justify-between">
                     <div>
-                      <span className="text-sm font-extrabold text-[#263e34] block">
+                      <span className="text-sm font-extrabold text-[#151a16] block">
                         Estimated Total
                       </span>
-                      <span className="text-[11px] text-[#647067]">
+                      <span className="text-[11px] text-[#505b52]">
                         {billCalculation.inquiryTours.length > 0
                           ? 'Fixed price activities only (excludes inquiry items)'
                           : 'Based on published per person rates'}
                       </span>
                     </div>
-                    <span className="text-2xl font-extrabold font-mono text-[#496344] tabular-nums">
+                    <span className="text-2xl font-extrabold font-mono text-[#00843d] tabular-nums">
                       {formatPrice(billCalculation.estimatedTotal, { includeCode: true })}
                     </span>
                   </div>
@@ -697,10 +697,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
             {/* Contact Form */}
             <div className="space-y-3">
-              <h3 className="text-base font-bold text-[#263e34]">2. Your Contact Info</h3>
+              <h3 className="text-base font-bold text-[#151a16]">2. Your Contact Info</h3>
 
               <div>
-                <Label className="block text-xs font-semibold text-[#263e34] mb-1">
+                <Label className="block text-xs font-semibold text-[#151a16] mb-1">
                   Full Name
                 </Label>
                 <Input
@@ -708,13 +708,13 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                   placeholder="e.g., Jordan Campbell"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
+                  className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#151a16] mb-1">
                     Email Address
                   </Label>
                   <Input
@@ -722,11 +722,11 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     placeholder="you@example.com"
                     value={guestEmail}
                     onChange={(e) => setGuestEmail(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
+                    className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
                   />
                 </div>
                 <div>
-                  <Label className="block text-xs font-semibold text-[#263e34] mb-1">
+                  <Label className="block text-xs font-semibold text-[#151a16] mb-1">
                     WhatsApp / Mobile
                   </Label>
                   <Input
@@ -734,7 +734,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     placeholder="+1 (876) 790-1243"
                     value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
+                    className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
                   />
                 </div>
               </div>
@@ -747,7 +747,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-3 px-4 text-sm font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg transition-colors shadow-emerald-low cursor-pointer"
+                className="w-full py-3 px-4 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg transition-colors shadow-emerald-low cursor-pointer"
               >
                 {billCalculation.inquiryTours.length > 0
                   ? 'Submit Combo & Request Quote'
@@ -760,7 +760,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setPdfOpen(true)}
-                  className="w-full py-2.5 px-4 text-xs font-bold text-[#496344] bg-[#eef1e7] hover:bg-[#e7eddc] border border-[#496344]/20 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 text-xs font-bold text-[#00843d] bg-[#edf5e8] hover:bg-[#e0f2d9] border border-[#00843d]/20 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Preview &amp; Download Combo PDF</span>

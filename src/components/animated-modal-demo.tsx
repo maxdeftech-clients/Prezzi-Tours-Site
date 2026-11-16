@@ -52,7 +52,7 @@ function ModalActionFooter() {
       <button
         type="button"
         onClick={() => setOpen(false)}
-        className="bg-[#496344] text-white text-sm px-3 py-1.5 rounded-md border border-[#496344] w-28 font-semibold cursor-pointer"
+        className="bg-[#00843d] text-white text-sm px-3 py-1.5 rounded-md border border-[#00843d] w-28 font-semibold cursor-pointer"
       >
         Book Now
       </button>
@@ -64,7 +64,7 @@ export function AnimatedModalDemo() {
   return (
     <div className="py-12 flex items-center justify-center">
       <Modal>
-        <ModalTrigger className="bg-[#496344] text-white flex justify-center group/modal-btn px-5 py-2.5">
+        <ModalTrigger className="bg-[#00843d] text-white flex justify-center group/modal-btn px-5 py-2.5">
           <span className="group-hover/modal-btn:translate-x-40 text-center transition duration-500">
             Book your excursion
           </span>

@@ -47,16 +47,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Editorial Column */}
         <div className="lg:col-span-4 space-y-4">
-          <span className="text-xs font-bold text-[#496344] tracking-wide block">
+          <span className="text-xs font-bold text-[#00843d] tracking-wide block">
             Traveler Guide
           </span>
           <h2
             id="faq-heading"
-            className="text-2xl md:text-3xl font-extrabold text-[#263e34] tracking-tight"
+            className="text-2xl md:text-3xl font-extrabold text-[#151a16] tracking-tight"
           >
             Frequently Asked Questions
           </h2>
-          <p className="text-sm text-[#647067] leading-relaxed">
+          <p className="text-sm text-[#505b52] leading-relaxed">
             Clear answers on cruise-port and resort pickups, fixed vs. custom-quoted rates, child
             entry policies, and building your own combo itinerary.
           </p>
@@ -65,18 +65,18 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             <button
               type="button"
               onClick={onOpenConcierge}
-              className="px-4 py-2.5 text-sm font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] focus-visible:ring-offset-2"
+              className="px-4 py-2.5 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Ask Prezzitours Concierge</span>
             </button>
-            <p className="text-xs text-[#647067]">
+            <p className="text-xs text-[#505b52]">
               Or message directly on WhatsApp:{' '}
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono font-semibold text-[#496344] hover:underline"
+                className="font-mono font-semibold text-[#00843d] hover:underline"
               >
                 {WHATSAPP_NUMBER_DISPLAY}
               </a>
@@ -86,7 +86,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenPolicies('refund')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#496344] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00843d] hover:underline cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Read Full Refund, Terms & Safety Policies</span>
@@ -102,7 +102,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
           <div
             role="tablist"
             aria-label="FAQ categories"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#eef1e7] rounded-xl"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#edf5e8] rounded-xl"
           >
             {FAQ_TABS.map((tab) => {
               const active = activeCategory === tab.id;
@@ -113,10 +113,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   type="button"
                   aria-selected={active}
                   onClick={() => handleSelectCategory(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] ${
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
                     active
-                      ? 'bg-white text-[#263e34] shadow-emerald-low'
-                      : 'text-[#647067] hover:text-[#263e34]'
+                      ? 'bg-white text-[#151a16] shadow-emerald-low'
+                      : 'text-[#505b52] hover:text-[#151a16]'
                   }`}
                 >
                   {tab.label}
@@ -126,7 +126,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
           </div>
 
           {/* Single-Elevation Accordion Container */}
-          <div className="rounded-2xl bg-white border border-[#496344]/10 shadow-emerald-low divide-y divide-[#496344]/10">
+          <div className="rounded-2xl bg-white border border-[#00843d]/10 shadow-emerald-low divide-y divide-[#00843d]/10">
             {visibleFaqs.map((item) => {
               const isOpen = openId === item.id;
               return (
@@ -136,18 +136,18 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${item.id}`}
                     onClick={() => setOpenId(isOpen ? '' : item.id)}
-                    className="w-full px-6 py-5 text-left flex items-start justify-between gap-4 hover:bg-[#fbfaf6] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#496344]"
+                    className="w-full px-6 py-5 text-left flex items-start justify-between gap-4 hover:bg-[#fbfaf6] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00843d]"
                   >
                     <div className="space-y-1">
-                      <span className="text-xs font-semibold text-[#7c9870] block">
+                      <span className="text-xs font-semibold text-[#169447] block">
                         {item.categoryLabel}
                       </span>
-                      <h3 className="text-base font-bold text-[#263e34] leading-snug">
+                      <h3 className="text-base font-bold text-[#151a16] leading-snug">
                         {item.question}
                       </h3>
                     </div>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#496344] shrink-0 mt-1 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#00843d] shrink-0 mt-1 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -156,7 +156,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   {isOpen && (
                     <div
                       id={`faq-panel-${item.id}`}
-                      className="px-6 pb-5 pt-0 text-sm text-[#596951] leading-relaxed max-w-[70ch]"
+                      className="px-6 pb-5 pt-0 text-sm text-[#3f5445] leading-relaxed max-w-[70ch]"
                     >
                       {item.answer}
                     </div>

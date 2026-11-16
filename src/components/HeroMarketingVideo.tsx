@@ -252,7 +252,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
   return (
     <div
       ref={containerRef}
-      className="w-full rounded-2xl overflow-hidden bg-[#002617] border border-[#496344]/25 shadow-emerald-mid flex flex-col justify-between"
+      className="w-full rounded-2xl overflow-hidden bg-[#002617] border border-[#00843d]/25 shadow-emerald-mid flex flex-col justify-between"
     >
       {/* Uncropped 16:9 Video Stage — zero bottom overlay blocking baked-in lower-thirds */}
       <div className="relative w-full aspect-video bg-[#001F12] flex-1 min-h-0 flex items-center justify-center">
@@ -281,7 +281,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
           onClick={handleVoiceoverToggle}
           className={`absolute top-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer whitespace-nowrap ${
             !isMuted
-              ? 'bg-[#e6c76d] text-[#263e34]'
+              ? 'bg-[#f4cf24] text-[#151a16]'
               : 'bg-black/65 hover:bg-black/85 text-white border border-white/25'
           }`}
         >
@@ -304,7 +304,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
           className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer"
         >
           <div
-            className="h-full bg-[#e6c76d] transition-[width] duration-150 ease-linear"
+            className="h-full bg-[#f4cf24] transition-[width] duration-150 ease-linear"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -321,7 +321,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
           >
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2 py-0.5 rounded bg-[#00482B] border border-[#e6c76d]/50 text-[11px] font-bold text-[#e6c76d]">
+                <span className="px-2 py-0.5 rounded bg-[#00482B] border border-[#f4cf24]/50 text-[11px] font-bold text-[#f4cf24]">
                   {activeChapter.label}
                 </span>
               </div>
@@ -334,7 +334,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
               <button
                 type="button"
                 onClick={() => onSelectTour(linkedTour)}
-                className="self-start px-2.5 py-1.5 rounded-md bg-white/95 hover:bg-white text-[11px] font-bold text-[#344c35] inline-flex items-center gap-1 shadow-sm cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                className="self-start px-2.5 py-1.5 rounded-md bg-white/95 hover:bg-white text-[11px] font-bold text-[#063b21] inline-flex items-center gap-1 shadow-sm cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 <span>Explore</span>
                 <ArrowRight className="w-3 h-3" />

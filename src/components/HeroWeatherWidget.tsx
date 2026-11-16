@@ -107,25 +107,25 @@ const renderWeatherIcon = (code: number, isDay = true, className = 'w-5 h-5') =>
     return <CloudLightning className={`${className} text-[#B45309]`} />;
   }
   if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) {
-    return <CloudRain className={`${className} text-[#7c9870]`} />;
+    return <CloudRain className={`${className} text-[#169447]`} />;
   }
   if (code >= 51 && code <= 57) {
-    return <CloudDrizzle className={`${className} text-[#7c9870]`} />;
+    return <CloudDrizzle className={`${className} text-[#169447]`} />;
   }
   if (code === 3 || code === 45 || code === 48) {
-    return <Cloud className={`${className} text-[#647067]`} />;
+    return <Cloud className={`${className} text-[#505b52]`} />;
   }
   if (code === 1 || code === 2) {
     return isDay ? (
       <CloudSun className={`${className} text-[#D97706]`} />
     ) : (
-      <Moon className={`${className} text-[#496344]`} />
+      <Moon className={`${className} text-[#00843d]`} />
     );
   }
   return isDay ? (
     <Sun className={`${className} text-[#D97706]`} />
   ) : (
-    <Moon className={`${className} text-[#496344]`} />
+    <Moon className={`${className} text-[#00843d]`} />
   );
 };
 
@@ -290,16 +290,16 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
   return (
     <div
       aria-label="Live regional weather forecast across Jamaica's four main excursion regions"
-      className="mt-6 p-4 md:p-5 rounded-2xl bg-white/95 border border-[#496344]/12 shadow-emerald-low space-y-4"
+      className="mt-6 p-4 md:p-5 rounded-2xl bg-white/95 border border-[#00843d]/12 shadow-emerald-low space-y-4"
     >
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <h2 className="text-sm font-extrabold text-[#263e34] tracking-tight inline-flex items-center gap-2">
-            <CloudSun className="w-4 h-4 text-[#496344]" />
+          <h2 className="text-sm font-extrabold text-[#151a16] tracking-tight inline-flex items-center gap-2">
+            <CloudSun className="w-4 h-4 text-[#00843d]" />
             <span>Regional Excursion Weather</span>
           </h2>
-          <span className="text-xs text-[#647067] tabular-nums">
+          <span className="text-xs text-[#505b52] tabular-nums">
             Live Jamaica Coast Conditions{lastUpdated ? ` · Updated ${lastUpdated}` : ''}
           </span>
         </div>
@@ -309,7 +309,7 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
           <div
             role="group"
             aria-label="Temperature unit"
-            className="inline-flex items-center p-0.5 bg-[#eef1e7] rounded-lg border border-[#496344]/10"
+            className="inline-flex items-center p-0.5 bg-[#edf5e8] rounded-lg border border-[#00843d]/10"
           >
             <button
               type="button"
@@ -317,8 +317,8 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
               aria-pressed={unit === 'F'}
               className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 unit === 'F'
-                  ? 'bg-white text-[#496344] shadow-xs'
-                  : 'text-[#647067] hover:text-[#263e34]'
+                  ? 'bg-white text-[#00843d] shadow-xs'
+                  : 'text-[#505b52] hover:text-[#151a16]'
               }`}
             >
               °F
@@ -329,8 +329,8 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
               aria-pressed={unit === 'C'}
               className={`px-2.5 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 unit === 'C'
-                  ? 'bg-white text-[#496344] shadow-xs'
-                  : 'text-[#647067] hover:text-[#263e34]'
+                  ? 'bg-white text-[#00843d] shadow-xs'
+                  : 'text-[#505b52] hover:text-[#151a16]'
               }`}
             >
               °C
@@ -342,7 +342,7 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
             onClick={() => fetchRegionalWeather()}
             disabled={loading}
             aria-label="Refresh regional weather forecast"
-            className="px-2.5 py-1.5 text-xs font-semibold text-[#496344] bg-[#eef1e7] hover:bg-[#e7eddc] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344]"
+            className="px-2.5 py-1.5 text-xs font-semibold text-[#00843d] bg-[#edf5e8] hover:bg-[#e0f2d9] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
@@ -356,11 +356,11 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
           {REGIONS.map((region) => (
             <div
               key={region.id}
-              className="p-3.5 rounded-xl bg-[#eef1e7] border border-[#496344]/10 space-y-2.5"
+              className="p-3.5 rounded-xl bg-[#edf5e8] border border-[#00843d]/10 space-y-2.5"
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-[#263e34]">{region.name}</span>
-                <span className="text-xs text-[#76816f]">Loading...</span>
+                <span className="text-sm font-bold text-[#151a16]">{region.name}</span>
+                <span className="text-xs text-[#657567]">Loading...</span>
               </div>
               <div className="h-7 w-20 rounded bg-white/80" />
               <div className="h-3.5 w-32 rounded bg-white/70" />
@@ -368,12 +368,12 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
           ))}
         </div>
       ) : errorMsg && !weatherByRegion ? (
-        <div className="p-4 rounded-xl bg-[#eef1e7] flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs font-medium text-[#596951]">{errorMsg}</p>
+        <div className="p-4 rounded-xl bg-[#edf5e8] flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs font-medium text-[#3f5445]">{errorMsg}</p>
           <button
             type="button"
             onClick={() => fetchRegionalWeather()}
-            className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg cursor-pointer whitespace-nowrap shrink-0"
           >
             Retry Forecast
           </button>
@@ -393,18 +393,18 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
                   type="button"
                   onClick={() => setFocusedRegionId(region.id)}
                   aria-pressed={isFocused}
-                  className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] ${
+                  className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
                     isFocused
-                      ? 'bg-[#e7eddc]/70 border-[#496344] shadow-emerald-low'
-                      : 'bg-[#fbfaf6] border-[#496344]/10 hover:border-[#496344]/35 hover:bg-white'
+                      ? 'bg-[#e0f2d9]/70 border-[#00843d] shadow-emerald-low'
+                      : 'bg-[#fbfaf6] border-[#00843d]/10 hover:border-[#00843d]/35 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <span className="text-sm font-extrabold text-[#263e34] block truncate">
+                      <span className="text-sm font-extrabold text-[#151a16] block truncate">
                         {region.name}
                       </span>
-                      <span className="text-[11px] text-[#647067] block truncate">
+                      <span className="text-[11px] text-[#505b52] block truncate">
                         {region.zoneLabel}
                       </span>
                     </div>
@@ -415,27 +415,27 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
 
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-extrabold font-mono text-[#263e34] tabular-nums">
+                      <span className="text-2xl font-extrabold font-mono text-[#151a16] tabular-nums">
                         {formatTemp(data.tempC, unit)}°{unit}
                       </span>
-                      <span className="text-xs font-semibold text-[#596951] truncate">
+                      <span className="text-xs font-semibold text-[#3f5445] truncate">
                         {describeWeatherCode(data.weatherCode, data.isDay)}
                       </span>
                     </div>
                     {today && (
-                      <span className="text-[11px] font-mono text-[#647067] tabular-nums whitespace-nowrap shrink-0">
+                      <span className="text-[11px] font-mono text-[#505b52] tabular-nums whitespace-nowrap shrink-0">
                         {formatTemp(today.maxC, unit)}° / {formatTemp(today.minC, unit)}°
                       </span>
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-[#496344]/10 flex items-center justify-between gap-2 text-[11px] text-[#647067] tabular-nums">
+                  <div className="pt-2 border-t border-[#00843d]/10 flex items-center justify-between gap-2 text-[11px] text-[#505b52] tabular-nums">
                     <span className="inline-flex items-center gap-1">
-                      <Droplets className="w-3 h-3 text-[#7c9870]" />
+                      <Droplets className="w-3 h-3 text-[#169447]" />
                       Rain {data.rainChance}%
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Wind className="w-3 h-3 text-[#496344]" />
+                      <Wind className="w-3 h-3 text-[#00843d]" />
                       {formatWind(data.windKmh, unit)}
                     </span>
                   </div>
@@ -446,30 +446,30 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
 
           {/* Focused Region 3-Day Outlook & Excursion Planning Bar */}
           {focusedWeather && (
-            <div className="pt-3 border-t border-[#496344]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="pt-3 border-t border-[#00843d]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="space-y-0.5 min-w-0">
-                <p className="text-xs font-bold text-[#344c35]">
+                <p className="text-xs font-bold text-[#063b21]">
                   {focusedRegion.name} Excursion Outlook · Feels like{' '}
                   <span className="font-mono tabular-nums">
                     {formatTemp(focusedWeather.feelsLikeC, unit)}°{unit}
                   </span>{' '}
                   · Humidity {focusedWeather.humidity}%
                 </p>
-                <p className="text-xs text-[#596951] leading-relaxed">
+                <p className="text-xs text-[#3f5445] leading-relaxed">
                   {getExcursionPlanningTip(focusedRegion, focusedWeather)}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 {focusedWeather.daily.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-full text-xs text-[#596951] bg-[#eef1e7] px-3 py-1.5 rounded-lg tabular-nums">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-full text-xs text-[#3f5445] bg-[#edf5e8] px-3 py-1.5 rounded-lg tabular-nums">
                     {focusedWeather.daily.map((day, idx) => (
                       <div key={day.date} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <span className="font-semibold text-[#263e34]">
+                        <span className="font-semibold text-[#151a16]">
                           {formatShortDay(day.date, idx)}
                         </span>
                         {renderWeatherIcon(day.weatherCode, true, 'w-3.5 h-3.5')}
-                        <span className="font-mono text-[11px] text-[#647067]">
+                        <span className="font-mono text-[11px] text-[#505b52]">
                           {formatTemp(day.maxC, unit)}°/{formatTemp(day.minC, unit)}°
                         </span>
                       </div>
@@ -480,7 +480,7 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
                 <button
                   type="button"
                   onClick={() => onFilterByRegion(focusedRegion.id)}
-                  className="px-3.5 py-2 text-xs font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344]"
+                  className="px-3.5 py-2 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
                 >
                   <span>Filter {focusedRegion.name} Tours</span>
                   <ArrowRight className="w-3.5 h-3.5" />

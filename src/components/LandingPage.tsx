@@ -1,3 +1,4 @@
+import ShinyText from "./ShinyText";
 import { RegistrationSummary } from "./AboutScreen";
 import StickyScrollRevealDemo from "./sticky-scroll-reveal-demo";
 import { CloudShader } from "./ui/cloud-shader";
@@ -174,6 +175,7 @@ export function LandingPage({
   onOpenConcierge,
 }: LandingPageProps) {
   const { currency, toggleCurrency, formatPrice } = useCurrency();
+  const reduceHeroMotion = useReducedMotion();
   const openTour = (id: string) => {
     const tour = TOURS.find((t) => t.id === id);
     if (tour) onSelectTour(tour);
@@ -203,17 +205,13 @@ export function LandingPage({
           <div className="hero-copy">
             <Reveal>
               <span className="island-eyebrow hero eyebrow">
-                <span className="jamaica-colours" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>{" "}
+                <img className="hero-island-mark" src="/assets/jamaica-island-cutout.png" alt="" aria-hidden="true" width="32" height="18" />{" "}
                 A small island. A whole lot of soul.
               </span>
             </Reveal>
             <Reveal delay={0.08}>
               <h1 id="island-hero-title">
-                A little Jamaica.
+                A little <ShinyText text="Jamaica" color="#2faf2f" shineColor="#ffee42" speed={2} shineWidth={55} softness={0.8} trigger="loop" glow={1} yoyo followPointer disabled={!!reduceHeroMotion} className="hero-jamaica-shine" />.
                 <br />A lifetime of <em>memories.</em>
               </h1>
             </Reveal>

@@ -3,11 +3,11 @@
 .island-header,
 .island-mobile-sheet {
   --island-paper: #fbfaf6;
-  --island-ink: #263e34;
-  --island-muted: #647067;
-  --island-line: #dfe3d9;
-  --island-sage: #dce8d7;
-  --island-gold: #e6c76d;
+  --island-ink: #151a16;
+  --island-muted: #505b52;
+  --island-line: #cfe0ca;
+  --island-sage: #d4edcb;
+  --island-gold: #f4cf24;
   color: var(--island-ink);
   font-family: "DM Sans", "Plus Jakarta Sans", sans-serif;
 }
@@ -44,7 +44,7 @@
 .island-landing h2 em {
   font-family: "Lora", Georgia, serif;
   font-weight: 400;
-  color: #70876a;
+  color: #00843d;
 }
 .island-landing p {
   color: var(--island-muted);
@@ -83,8 +83,8 @@
   background: #fffffff0;
   backdrop-filter: blur(16px);
   box-shadow:
-    0 2px 3px #263e3403,
-    0 8px 12px -8px #263e3414;
+    0 2px 3px #151a1603,
+    0 8px 12px -8px #151a1614;
 }
 .island-wordmark {
   display: inline-flex;
@@ -166,7 +166,7 @@
   background: #eef1e6;
   border-color: #879e7c;
   transform: translateY(-2px);
-  color: #263e34;
+  color: #151a16;
 }
 .island-nav-cta {
   min-height: 44px;
@@ -178,7 +178,7 @@
   border: 1.5px solid transparent;
   background:
     linear-gradient(#fffefa, #fffefa) padding-box,
-    linear-gradient(115deg, #9cb39a, #c1cd98 35%, #e8cb75 66%, #8d9c7c)
+    linear-gradient(115deg, #9cb39a, #e0d75d 35%, #e8cb75 66%, #8d9c7c)
       border-box;
   padding: 16px 26px;
   font-size: 14px;
@@ -186,7 +186,7 @@
 .signature-button:hover {
   background:
     linear-gradient(#f1f3e9, #f1f3e9) padding-box,
-    linear-gradient(115deg, #7c9b78, #e8c46c, #7c9b78) border-box;
+    linear-gradient(115deg, #109b49, #e8c46c, #109b49) border-box;
 }
 .island-text-link {
   display: inline-flex;
@@ -199,7 +199,7 @@
   padding: 4px 0;
 }
 .island-text-link:hover {
-  color: #263e34;
+  color: #151a16;
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -220,7 +220,7 @@
 }
 .island-mobile-sheet {
   background: #fbfaf6;
-  border-color: #dfe3d9;
+  border-color: #cfe0ca;
   padding-top: 64px;
 }
 .island-mobile-sheet nav {
@@ -364,7 +364,7 @@
   padding: 0 6px;
   font-family: "Caveat", cursive;
   font-size: 20px;
-  color: #52604e;
+  color: #36523e;
 }
 .memory-photo > span svg {
   opacity: 0.6;
@@ -451,7 +451,7 @@
   left: calc(50% - 105px);
   top: 667px;
   width: 210px;
-  background: #f1e8bd;
+  background: #f7e789;
   padding: 18px 22px;
   transform: rotate(-5deg);
   border-radius: 2px;
@@ -586,7 +586,7 @@
   transition: background 0.2s;
 }
 .island-tab[data-state="active"] {
-  background: #e4ecd9;
+  background: #e2f3ce;
   color: #3a5538;
   border-color: #d6e1c9;
 }
@@ -617,14 +617,14 @@
   padding: 8px;
   border: 1px solid #e4e5dc;
   background: #fffefa;
-  box-shadow: 0 5px 12px -8px #263e3412;
+  box-shadow: 0 5px 12px -8px #151a1612;
   transition:
     transform 0.3s,
     box-shadow 0.3s;
 }
 .experience-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 14px 22px -15px #263e3433;
+  box-shadow: 0 14px 22px -15px #151a1633;
 }
 .experience-card-1 {
   margin-top: 23px;
@@ -746,7 +746,7 @@
   height: 75%;
   border-radius: 24px;
   transform: rotate(-7deg);
-  background: #e5ead8;
+  background: #ddefc8;
 }
 .story-main-photo {
   position: absolute;
@@ -759,7 +759,7 @@
   border-radius: 18px;
   transform: rotate(2deg);
   border: 9px solid #fffefa;
-  box-shadow: 0 7px 10px -8px #263e3440;
+  box-shadow: 0 7px 10px -8px #151a1640;
 }
 .story-small-photo {
   position: absolute;
@@ -771,7 +771,7 @@
   border-radius: 13px;
   background: #fffefa;
   transform: rotate(9deg);
-  box-shadow: 0 10px 16px -12px #263e3440;
+  box-shadow: 0 10px 16px -12px #151a1640;
 }
 .story-small-photo img {
   height: 176px;
@@ -802,7 +802,7 @@
   right: 12px;
   font-family: "Caveat", cursive;
   font-size: 70px;
-  color: #b4bd8d;
+  color: #a0c975;
   transform: rotate(18deg);
 }
 .story-copy h2 {
@@ -1033,7 +1033,7 @@
   gap: 19px;
 }
 .island-footer-bottom button:hover {
-  color: #263e34;
+  color: #151a16;
 }
 @media (min-width: 1440px) {
   .memory-raft {
@@ -1771,7 +1771,7 @@
 .memory-story p { font-size: 12px; line-height: 1.6; }
 .memory-progress { display: flex; gap: 5px; margin-top: 12px; }
 .memory-progress i { height: 3px; width: 28px; border-radius: 5px; background: #e4e8dc; transition: background .2s; }
-.memory-progress i.complete { background: #8b9c71; }
+.memory-progress i.complete { background: #119447; }
 .scroll-memory-grid { height: min(43vh, 390px); }
 .scroll-memory-tile > span { display: block; }
 .scroll-memory-tile strong { display: block; font-weight: 500; padding-right: 16px; }
@@ -1806,7 +1806,7 @@
   height: 48px;
   padding: 5px 6px;
   background: none;
-  color: #52604e;
+  color: #36523e;
 }
 .scroll-memory-tile strong {
   font-family: 'Caveat', cursive;
@@ -1859,14 +1859,14 @@
 .tour-journey-chapter h3 { font-size: 35px; letter-spacing: -1.3px; line-height: 1.2; margin-bottom: 20px; }
 .tour-journey-chapter p { font-size: 15px; max-width: 400px; }
 .tour-journey-stage { position: sticky; top: 120px; margin-top: 65px; }
-.journey-scene { position: relative; border-radius: 27px; border: 1px solid #dfe5d6; background: #f4f5ed; padding: 22px; overflow: hidden; box-shadow: 0 10px 25px -20px #263e3430; }
+.journey-scene { position: relative; border-radius: 27px; border: 1px solid #dfe5d6; background: #eff7e7; padding: 22px; overflow: hidden; box-shadow: 0 10px 25px -20px #151a1630; }
 .journey-scene-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.journey-scene-top > span { display: flex; align-items: center; gap: 5px; font-size: 8px; letter-spacing: 1px; color: #718360; }
+.journey-scene-top > span { display: flex; align-items: center; gap: 5px; font-size: 8px; letter-spacing: 1px; color: #357c45; }
 .journey-scene-top img { width: 55px; height: 45px; object-fit: contain; }
 .journey-route { width: 100%; max-height: 440px; }
-.journey-photo { position: absolute; top: 110px; right: 25px; width: 145px; padding: 6px; background: #fffefa; border: 1px solid #dfe3d9; border-radius: 12px; box-shadow: 0 8px 18px -12px #263e3440; }
+.journey-photo { position: absolute; top: 110px; right: 25px; width: 145px; padding: 6px; background: #fffefa; border: 1px solid #cfe0ca; border-radius: 12px; box-shadow: 0 8px 18px -12px #151a1640; }
 .journey-photo img { width: 100%; height: 140px; object-fit: cover; border-radius: 7px; }
-.journey-photo span { display: flex; align-items: center; gap: 6px; padding: 9px 2px 4px; font-family: Caveat,cursive; font-size: 18px; color: #52694a; }
+.journey-photo span { display: flex; align-items: center; gap: 6px; padding: 9px 2px 4px; font-family: Caveat,cursive; font-size: 18px; color: #007934; }
 .journey-scene-bottom { display: flex; align-items: center; justify-content: space-between; color: #8b987a; font-size: 10px; }
 .journey-scene-bottom > span:first-child { font-family: Caveat,cursive; font-size: 22px; }
 @media(max-width:900px){ .tour-journey-scroll { gap: 30px; } .tour-journey-chapter h3 { font-size: 28px; } .journey-scene { padding: 12px; } .journey-photo { width: 112px; right: 12px; top: 90px; } .journey-photo img { height: 100px; } .journey-photo span { font-size: 15px; } }
@@ -1874,7 +1874,7 @@
  .tour-journey { padding-bottom: 70px; } .tour-journey .center-heading h2 { font-size: 35px; } .tour-journey .center-heading .island-kicker { font-size: 7px; }
  .tour-journey-scroll { display: flex; flex-direction: column-reverse; gap: 0; }
  .tour-journey-stage { top: 85px; width: 100%; margin-top: 0; z-index: 2; }
- .journey-scene { border-radius: 20px; padding: 10px 16px; background: #f4f5edf5; backdrop-filter: blur(12px); }
+ .journey-scene { border-radius: 20px; padding: 10px 16px; background: #eff7e7f5; backdrop-filter: blur(12px); }
  .journey-scene-top { height: 28px; } .journey-scene-top img { width: 40px; height: 30px; } .journey-scene-top > span { font-size: 6px; }
  .journey-route { height: 205px; display: block; margin-left: -45px; width: 90%; }
  .journey-photo { top: 60px; right: 20px; width: 110px; } .journey-photo img { height: 100px; }
@@ -1883,12 +1883,12 @@
  .tour-journey-chapter { min-height: 65svh; padding: 35px 12px; justify-content: flex-end; padding-bottom: 50px; }
  .tour-journey-chapter h3 { font-size: 29px; } .tour-journey-chapter p { font-size: 14px; }
 }
-.jamaica-flag { width: 28px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px #263e3410; }
+.jamaica-flag { width: 28px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px #151a1610; }
 .region-island-cutout { width: 240px; max-height: 130px; object-fit: contain; margin: 0 auto 28px; }
 .about-page { padding-bottom: 70px; }
 .about-intro { padding-block: 85px 100px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 75px; align-items: center; }
 .about-intro h1 { font-size: clamp(40px,5vw,67px); line-height:1.1; letter-spacing:-3px; margin-bottom:28px; font-weight:500; }
-.about-intro h1 em { font-family:Lora,Georgia,serif; font-weight:400; color:#70876a; }
+.about-intro h1 em { font-family:Lora,Georgia,serif; font-weight:400; color:#00843d; }
 .about-intro p { font-size:15px; margin-bottom:18px; }
 .about-intro .island-button { margin-top:15px; }
 .about-island-art { text-align:center; }
@@ -1897,15 +1897,36 @@
 .about-contact { display:grid; grid-template-columns:1fr 1fr; gap:90px; padding-block:20px 90px; }
 .about-contact p { margin-top:20px; max-width:370px; font-size:14px; }
 .contact-links > :is(a,div) { display:flex; align-items:center; gap:20px; padding:18px 0; border-bottom:1px solid #d9e2d2; font-size:16px; }
-.contact-links svg { width:21px; color:#7d946d; flex-shrink:0; }
-.contact-links small { display:block; font-size:8px; letter-spacing:1.5px; color:#7d8a70; margin-bottom:6px; }
-.registration-summary { display:flex; align-items:center; gap:25px; padding:35px; border:1px solid #dce4d4; border-radius:25px; background:#fffef9a6; }
+.contact-links svg { width:21px; color:#00843d; flex-shrink:0; }
+.contact-links small { display:block; font-size:8px; letter-spacing:1.5px; color:#527049; margin-bottom:6px; }
+.registration-summary { display:flex; align-items:center; gap:25px; padding:35px; border:1px solid #d0e5c6; border-radius:25px; background:#fffef9a6; }
 .registration-summary .island-kicker { font-size:8px; margin-bottom:10px; }
 .registration-summary h3 { font-size:25px; letter-spacing:-.8px; margin-bottom:10px; }
 .registration-summary p { font-size:12px; line-height:1.8; }
-.registration-symbol { color:#8b9f77; }
+.registration-symbol { color:#169447; }
 .registration-actions { margin-left:auto; display:flex; flex-direction:column; gap:12px; align-items:center; flex-shrink:0; }
 .registration-note { margin:20px 10px 0; color:#7f8b73; font-size:11px!important; }
 .landing-registration { margin-bottom:55px; }
 @media(max-width:1000px){.island-desktop-links{gap:13px}.island-nav-link{font-size:10px}.registration-summary{flex-wrap:wrap}.registration-actions{margin-left:0}.about-intro,.about-contact{gap:40px}}
 @media(max-width:600px){.about-intro{grid-template-columns:1fr;padding-block:45px 60px;gap:45px}.about-intro h1{font-size:43px;letter-spacing:-2px}.about-island-art img{max-height:190px}.about-contact{grid-template-columns:1fr;gap:25px;padding-bottom:55px}.about-contact h2{font-size:37px}.registration-summary{padding:25px;gap:15px}.registration-summary h3{font-size:23px}.registration-actions{width:100%}.registration-actions .island-button{width:100%;font-size:11px}.region-island-cutout{width:190px}.registration-symbol{display:none}}
+.hero-island-mark { width: 32px; height: 18px; object-fit: contain; flex-shrink: 0; }
+@media(max-width:600px) { .hero-island-mark { width: 26px; height: 15px; } }
+.hero-copy .hero-jamaica-shine { pointer-events: auto; font: inherit; letter-spacing: inherit; }
+/* Jamaican green, sunshine gold and black unify the island identity. */
+.island-hero h1 em { background-image: linear-gradient(105deg,#00843d 5%,#159e42 42%,#c9a300 95%); }
+.island-button { border-color: #00843d; color: #006e32; }
+.island-button:hover { background: #e2f3ce; border-color: #006e32; color: #063b21; }
+.signature-button { color: #151a16; background: linear-gradient(#f4cf24,#f4cf24) padding-box,linear-gradient(110deg,#00843d,#f4cf24,#151a16) border-box; }
+.signature-button:hover { color: #151a16; background: linear-gradient(#ffe052,#ffe052) padding-box,linear-gradient(110deg,#00843d,#f4cf24,#151a16) border-box; }
+.island-nav-cta { background:#00843d; color:#fffefa; border-color:#00843d; }
+.island-nav-cta:hover { background:#006e32; color:#fffefa; }
+.island-tab[data-state=active] { background:#f4cf24; color:#151a16; border-color:#e0ba0c; }
+.island-tabs-list .island-tab:hover { background:#e2f3ce; color:#063b21; }
+.island-kicker { color:#006e32; }
+.island-nav-link[aria-current] { color:#007b35; }
+.island-nav-link[aria-current]::after { background:#e6bd08; }
+.how-step-top, .final-sun { color:#00843d; }
+.memory-note { background:#f7e789; }
+.memory-note p { color:#3d4d25; }
+.centered-footer-links button:hover { color:#007b35; }
+.registration-symbol, .region-list svg { color:#00843d; }

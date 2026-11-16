@@ -449,19 +449,19 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
   return (
     <section
       aria-labelledby="packing-checklist-heading"
-      className="p-6 rounded-2xl bg-[#eef1e7] border border-[#496344]/12 space-y-5"
+      className="p-6 rounded-2xl bg-[#edf5e8] border border-[#00843d]/12 space-y-5"
     >
       {/* Header & Progress */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#496344]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#00843d]">
             <Backpack className="w-4 h-4" />
             <span>Personalized Excursion Packing Checklist</span>
           </div>
-          <h3 id="packing-checklist-heading" className="text-xl font-bold text-[#263e34]">
+          <h3 id="packing-checklist-heading" className="text-xl font-bold text-[#151a16]">
             What to Pack for {tour.title}
           </h3>
-          <p className="text-xs text-[#647067] tabular-nums">
+          <p className="text-xs text-[#505b52] tabular-nums">
             Tailored for {adults} adult{adults > 1 ? 's' : ''}
             {childrenCount > 0
               ? `, ${childrenCount} child${childrenCount > 1 ? 'ren' : ''}`
@@ -476,7 +476,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="px-3 py-1.5 text-xs font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Preview &amp; Export PDF</span>
@@ -485,7 +485,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           <button
             type="button"
             onClick={handleCopyList}
-            className="px-3 py-1.5 text-xs font-semibold text-[#496344] bg-white hover:bg-[#e7eddc] border border-[#496344]/20 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3 py-1.5 text-xs font-semibold text-[#00843d] bg-white hover:bg-[#e0f2d9] border border-[#00843d]/20 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied' : 'Copy List'}</span>
@@ -494,7 +494,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             <button
               type="button"
               onClick={handleResetChecked}
-              className="px-3 py-1.5 text-xs font-semibold text-[#647067] bg-white hover:bg-[#dfe3d9]/60 border border-[#dfe3d9] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 text-xs font-semibold text-[#505b52] bg-white hover:bg-[#cfe0ca]/60 border border-[#cfe0ca] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Uncheck All</span>
@@ -508,7 +508,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
         <div
           role="group"
           aria-label="Arrival type for packing items"
-          className="inline-flex items-center p-1 bg-white rounded-xl border border-[#496344]/10"
+          className="inline-flex items-center p-1 bg-white rounded-xl border border-[#00843d]/10"
         >
           <button
             type="button"
@@ -516,8 +516,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             aria-pressed={savedState.arrivalMode === 'cruise'}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               savedState.arrivalMode === 'cruise'
-                ? 'bg-[#496344] text-white'
-                : 'text-[#647067] hover:text-[#263e34]'
+                ? 'bg-[#00843d] text-white'
+                : 'text-[#505b52] hover:text-[#151a16]'
             }`}
           >
             <Anchor className="w-3.5 h-3.5" />
@@ -529,8 +529,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             aria-pressed={savedState.arrivalMode === 'resort'}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               savedState.arrivalMode === 'resort'
-                ? 'bg-[#496344] text-white'
-                : 'text-[#647067] hover:text-[#263e34]'
+                ? 'bg-[#00843d] text-white'
+                : 'text-[#505b52] hover:text-[#151a16]'
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
@@ -544,8 +544,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           aria-pressed={savedState.extraSunCare}
           className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             savedState.extraSunCare
-              ? 'bg-[#f5efd9] border-[#e6c76d] text-[#786538]'
-              : 'bg-white border-[#496344]/10 text-[#596951] hover:bg-[#e7eddc]'
+              ? 'bg-[#f5efd9] border-[#f4cf24] text-[#695200]'
+              : 'bg-white border-[#00843d]/10 text-[#3f5445] hover:bg-[#e0f2d9]'
           }`}
         >
           <Sun className="w-3.5 h-3.5" />
@@ -558,8 +558,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           aria-pressed={savedState.photoGear}
           className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             savedState.photoGear
-              ? 'bg-[#e7eddc] border-[#496344] text-[#344c35]'
-              : 'bg-white border-[#496344]/10 text-[#596951] hover:bg-[#e7eddc]'
+              ? 'bg-[#e0f2d9] border-[#00843d] text-[#063b21]'
+              : 'bg-white border-[#00843d]/10 text-[#3f5445] hover:bg-[#e0f2d9]'
           }`}
         >
           <Camera className="w-3.5 h-3.5" />
@@ -570,14 +570,14 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
       {/* Packing Progress Bar */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
-          <span className="text-[#596951]">Packing Progress</span>
-          <span className="text-[#496344] font-mono">
+          <span className="text-[#3f5445]">Packing Progress</span>
+          <span className="text-[#00843d] font-mono">
             {packedCount} / {totalCount} packed ({progressPct}%)
           </span>
         </div>
-        <div className="w-full h-2 rounded-full bg-white overflow-hidden border border-[#496344]/10">
+        <div className="w-full h-2 rounded-full bg-white overflow-hidden border border-[#00843d]/10">
           <div
-            className="h-full bg-[#496344] transition-all duration-200"
+            className="h-full bg-[#00843d] transition-all duration-200"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -592,8 +592,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
               key={item.id}
               className={`p-3 rounded-xl border transition-colors flex items-start gap-3 ${
                 isChecked
-                  ? 'bg-[#e7eddc]/75 border-[#496344]/30'
-                  : 'bg-white border-[#496344]/10 hover:border-[#496344]/25'
+                  ? 'bg-[#e0f2d9]/75 border-[#00843d]/30'
+                  : 'bg-white border-[#00843d]/10 hover:border-[#00843d]/25'
               }`}
             >
               <button
@@ -601,10 +601,10 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
                 role="checkbox"
                 aria-checked={isChecked}
                 onClick={() => toggleItem(item.id)}
-                className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] ${
+                className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
                   isChecked
-                    ? 'bg-[#496344] border-[#496344] text-white'
-                    : 'bg-white border-[#929b88] hover:border-[#496344]'
+                    ? 'bg-[#00843d] border-[#00843d] text-white'
+                    : 'bg-white border-[#929b88] hover:border-[#00843d]'
                 }`}
               >
                 {isChecked && <Check className="w-3.5 h-3.5" />}
@@ -616,13 +616,13 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
               >
                 <p
                   className={`text-sm font-semibold leading-snug ${
-                    isChecked ? 'line-through text-[#647067]' : 'text-[#263e34]'
+                    isChecked ? 'line-through text-[#505b52]' : 'text-[#151a16]'
                   }`}
                 >
                   {item.label}
                 </p>
-                <p className="text-[11px] text-[#647067] leading-snug">
-                  <span className="font-semibold text-[#496344]">{item.sourceLabel}</span>
+                <p className="text-[11px] text-[#505b52] leading-snug">
+                  <span className="font-semibold text-[#00843d]">{item.sourceLabel}</span>
                   <span aria-hidden="true"> · </span>
                   <span>{item.reason}</span>
                 </p>
@@ -633,7 +633,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
                   type="button"
                   aria-label={`Remove ${item.label}`}
                   onClick={() => handleRemoveCustomItem(item.id)}
-                  className="p-1 text-[#76816f] hover:text-[#BA1A1A] rounded cursor-pointer shrink-0"
+                  className="p-1 text-[#657567] hover:text-[#BA1A1A] rounded cursor-pointer shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -651,11 +651,11 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           onChange={(e) => setNewItemText(e.target.value)}
           placeholder="Add a personal item (e.g., prescription snorkel mask, GoPro)..."
           aria-label="Add custom packing item"
-          className="flex-1 px-3.5 py-2 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
+          className="flex-1 px-3.5 py-2 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
         />
         <button
           type="submit"
-          className="px-4 py-2 text-xs font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="px-4 py-2 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Item</span>

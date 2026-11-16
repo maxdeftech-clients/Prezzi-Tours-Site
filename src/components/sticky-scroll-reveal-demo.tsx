@@ -15,10 +15,10 @@ function JourneyScene({active}:{active:number}){
  const reduced=useReducedMotion();const step=steps[active];const Icon=step.icon;
  return <div className="journey-scene"><div className="journey-scene-top"><span><MapPin size={13}/> JAMAICA, ONE MEMORY AT A TIME</span><img src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" /></div>
  <svg viewBox="0 0 400 430" className="journey-route" role="img" aria-label={`Travel route, stage ${active+1} of 5: ${step.label}`}>
-  <path d="M30 100 Q80 35 160 55 T370 130 Q320 210 360 285 T265 405 Q150 365 100 300 T30 100Z" fill="#e4ecd9" opacity=".6" />
-  <path d={route} fill="none" stroke="#c5d2b6" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />
-  <motion.path d={route} fill="none" stroke="#718a60" strokeWidth="2.5" strokeDasharray="3 7" strokeLinecap="round" initial={false} animate={{pathLength:active/4}} transition={{duration:reduced?0:.75,ease:'easeInOut'}} />
-  {points.map(([x,y],i)=>{const NodeIcon=steps[i].icon;return <g key={i} transform={`translate(${x},${y})`}><circle r="23" fill={i<=active?'#fffdf5':'#edf1e7'} stroke={i===active?'#c6ad60':'#cbd6bf'} strokeWidth={i===active?2:1}/><foreignObject x="-11" y="-11" width="22" height="22"><NodeIcon size={22} color={i<=active?'#496344':'#9da991'} strokeWidth={1.5}/></foreignObject><text x="0" y="39" textAnchor="middle" fill="#64755b" fontSize="9">{['ARRIVE','PICKUP','SAY HELLO','EXPLORE','RETURN'][i]}</text></g>;})}
+  <path d="M30 100 Q80 35 160 55 T370 130 Q320 210 360 285 T265 405 Q150 365 100 300 T30 100Z" fill="#e2f3ce" opacity=".6" />
+  <path d={route} fill="none" stroke="#a2cf99" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />
+  <motion.path d={route} fill="none" stroke="#00843d" strokeWidth="2.5" strokeDasharray="3 7" strokeLinecap="round" initial={false} animate={{pathLength:active/4}} transition={{duration:reduced?0:.75,ease:'easeInOut'}} />
+  {points.map(([x,y],i)=>{const NodeIcon=steps[i].icon;return <g key={i} transform={`translate(${x},${y})`}><circle r="23" fill={i<=active?'#fffdf5':'#edf1e7'} stroke={i===active?'#e1bd17':'#b5d9a9'} strokeWidth={i===active?2:1}/><foreignObject x="-11" y="-11" width="22" height="22"><NodeIcon size={22} color={i<=active?'#00843d':'#9da991'} strokeWidth={1.5}/></foreignObject><text x="0" y="39" textAnchor="middle" fill="#64755b" fontSize="9">{['ARRIVE','PICKUP','SAY HELLO','EXPLORE','RETURN'][i]}</text></g>;})}
  </svg>
  <motion.div key={active} className="journey-photo" initial={reduced?false:{opacity:0,y:12,rotate:-3}} animate={{opacity:1,y:0,rotate:2}} transition={{duration:.45}}><img src={step.photo} alt={step.label}/><span><Icon size={16}/>{step.label}</span></motion.div>
  <div className="journey-scene-bottom"><span>Follow the dotted line.</span><span>{active+1} / 5</span></div>
