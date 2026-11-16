@@ -1,7 +1,44 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-background: #fbfaf6;
+  --color-foreground: #263e34;
+  --color-primary: #496344;
+  --color-primary-foreground: #fffefa;
+  --color-secondary: #e7eddc;
+  --color-secondary-foreground: #344c35;
+  --color-muted: #eef1e7;
+  --color-muted-foreground: #6b7864;
+  --color-accent: #e7eddc;
+  --color-accent-foreground: #344c35;
+  --color-border: #dfe3d9;
+  --color-input: #dfe3d9;
+  --color-ring: #7c9870;
+  --color-destructive: #ae4641;
+  --color-destructive-foreground: #fff;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  --font-sans:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: #fbfbf9;
@@ -32,15 +69,21 @@
 }
 
 .shadow-emerald-low {
-  box-shadow: 0 2px 8px rgba(0, 90, 54, 0.04), 0 1px 2px rgba(17, 24, 39, 0.04);
+  box-shadow:
+    0 2px 8px rgba(0, 90, 54, 0.04),
+    0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .shadow-emerald-mid {
-  box-shadow: 0 12px 24px -4px rgba(0, 90, 54, 0.08), 0 4px 8px -2px rgba(17, 24, 39, 0.04);
+  box-shadow:
+    0 12px 24px -4px rgba(0, 90, 54, 0.08),
+    0 4px 8px -2px rgba(17, 24, 39, 0.04);
 }
 
 .shadow-emerald-high {
-  box-shadow: 0 20px 40px -8px rgba(0, 90, 54, 0.16), 0 8px 16px -4px rgba(17, 24, 39, 0.06);
+  box-shadow:
+    0 20px 40px -8px rgba(0, 90, 54, 0.16),
+    0 8px 16px -4px rgba(17, 24, 39, 0.06);
 }
 
 .glass-surface {
@@ -61,7 +104,9 @@
 
 .leaflet-popup-content-wrapper {
   border-radius: 0.75rem;
-  box-shadow: 0 12px 24px -4px rgba(0, 90, 54, 0.14), 0 4px 8px -2px rgba(17, 24, 39, 0.06);
+  box-shadow:
+    0 12px 24px -4px rgba(0, 90, 54, 0.14),
+    0 4px 8px -2px rgba(17, 24, 39, 0.06);
   border: 1px solid rgba(0, 90, 54, 0.12);
 }
 
@@ -69,4 +114,3 @@
   margin: 12px 14px;
   font-family: var(--font-sans);
 }
-

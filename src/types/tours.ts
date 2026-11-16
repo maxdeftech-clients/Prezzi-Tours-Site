@@ -1,4 +1,5 @@
 export type ScreenView =
+  | 'home'
   | 'excursions'
   | 'detail'
   | 'ports'

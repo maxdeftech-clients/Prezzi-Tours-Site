@@ -22,6 +22,7 @@ import { FaqSection } from './components/FaqSection';
 import { HeroMarketingVideo } from './components/HeroMarketingVideo';
 import { HeroWeatherWidget } from './components/HeroWeatherWidget';
 import { Navbar } from './components/Navbar';
+import { LandingPage } from './components/LandingPage';
 import { TourCard } from './components/TourCard';
 import {
   BRAND_LOGO_PATH,
@@ -99,7 +100,7 @@ const ProTravelerTipsDrawer = React.lazy(() =>
 
 export default function App() {
   const { currency, toggleCurrency, formatPrice, exchangeRate } = useCurrency();
-  const [activeScreen, setActiveScreen] = useState<ScreenView>('excursions');
+  const [activeScreen, setActiveScreen] = useState<ScreenView>('home');
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [posterOpen, setPosterOpen] = useState(false);
   const [heroMediaMode, setHeroMediaMode] = useState<'video' | 'mosaic'>('video');
@@ -249,7 +250,19 @@ export default function App() {
         }}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
+        {activeScreen === 'home' && (
+          <LandingPage
+            onNavigate={handleNavigate}
+            onSelectTour={handleOpenTourDetail}
+            onSelectPort={handleSelectPortTours}
+            onOpenPolicy={handleOpenPolicy}
+            onOpenConcierge={() => {
+              setConciergeTourPrefill(undefined);
+              setConciergeOpen(true);
+            }}
+          />
+        )}
         {activeScreen === 'excursions' && (
           <>
             {/* Hero Section — Balanced 2-column split */}
@@ -892,7 +905,7 @@ export default function App() {
       </main>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-[#005A36]/10 bg-white mt-12">
+      {activeScreen !== 'home' && <footer className="border-t border-[#005A36]/10 bg-white mt-12">
         <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-8 space-y-5 text-xs text-[#4B5563]">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -981,7 +994,7 @@ export default function App() {
             </div>
           </div>
         </div>
-      </footer>
+      </footer>}
 
       {/* Official Poster Lightbox Modal */}
       {posterOpen && (
