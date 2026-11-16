@@ -629,7 +629,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
               </button>
             </div>
             {/* Floating Map Legend Overlay (Bottom-Left) */}
-            <div className="absolute bottom-3 left-3 z-[450] max-w-[240px] rounded-xl bg-white/95 backdrop-blur-xs border border-[#005A36]/15 shadow-emerald-low text-[#111827]">
+            <div className="absolute bottom-8 left-3 z-[450] max-w-[240px] rounded-xl bg-white/95 backdrop-blur-xs border border-[#005A36]/15 shadow-emerald-low text-[#111827] sm:bottom-3">
               <button
                 type="button"
                 aria-expanded={legendExpanded}
