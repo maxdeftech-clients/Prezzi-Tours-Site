@@ -1,0 +1,488 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Calendar,
+  CheckCircle2,
+  FileText,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Users,
+  X,
+} from 'lucide-react';
+import { useCurrency } from '../context/CurrencyContext';
+import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164 } from '../data/toursData';
+import { BookingRecord, Tour } from '../types/tours';
+import { slugifyFilename, TripPdfDocumentData } from '../utils/pdfGenerator';
+import { PdfPreviewModal } from './PdfPreviewModal';
+
+interface CheckoutSelection {
+  tour: Tour;
+  date: string;
+  pickupHub: string;
+  adults: number;
+  children: number;
+  underFiveCount?: number;
+  totalPrice: number;
+}
+
+interface CheckoutDrawerProps {
+  selection: CheckoutSelection | null;
+  onClose: () => void;
+  onConfirmBooking: (booking: BookingRecord) => void;
+  onViewBookings: () => void;
+}
+
+export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
+  selection,
+  onClose,
+  onConfirmBooking,
+  onViewBookings,
+}) => {
+  const { formatPrice } = useCurrency();
+  const [guestName, setGuestName] = useState('');
+  const [guestEmail, setGuestEmail] = useState('');
+  const [guestPhone, setGuestPhone] = useState('');
+  const [resortOrShip, setResortOrShip] = useState('');
+  const [notes, setNotes] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [confirmed, setConfirmed] = useState<BookingRecord | null>(null);
+  const [pdfOpen, setPdfOpen] = useState(false);
+
+  const voucherPdfData = useMemo<TripPdfDocumentData | null>(() => {
+    if (!confirmed || !selection) return null;
+    const isInquireConfirmed = confirmed.pricingType === 'inquire';
+    const partySummary = `${confirmed.adults} Adult${confirmed.adults > 1 ? 's' : ''}${
+      confirmed.children > 0
+        ? `, ${confirmed.children} Child${confirmed.children > 1 ? 'ren' : ''}`
+        : ''
+    }${
+      confirmed.underFiveCount && confirmed.underFiveCount > 0
+        ? `, ${confirmed.underFiveCount} Under 5`
+        : ''
+    }`;
+
+    return {
+      kind: 'booking',
+      filename: `Prezzi-Tours-${confirmed.reference}-${slugifyFilename(confirmed.tourTitle)}.pdf`,
+      documentTitle: isInquireConfirmed
+        ? 'Excursion Price Inquiry Summary'
+        : 'Excursion Reservation Voucher',
+      referenceCode: confirmed.reference,
+      statusLabel: confirmed.status,
+      headline: confirmed.tourTitle,
+      subheadline: `Prepared for ${confirmed.guestName} (${confirmed.guestPhone})`,
+      generatedDate: `Issued ${confirmed.createdAt}`,
+      details: [
+        { label: 'Excursion Date', value: confirmed.date },
+        { label: 'Pickup Zone', value: confirmed.pickupHub },
+        { label: 'Cruise Ship / Resort', value: confirmed.resortOrShip },
+        { label: 'Traveler Party', value: partySummary },
+        { label: 'Lead Guest', value: `${confirmed.guestName} (${confirmed.guestEmail})` },
+        { label: 'Duration', value: selection.tour.durationLabel },
+      ],
+      pricing: {
+        label: isInquireConfirmed ? 'Pricing Status' : 'Total Due at Pickup',
+        totalLabel: isInquireConfirmed
+          ? 'Custom Quote Requested'
+          : formatPrice(confirmed.totalPrice, { includeCode: true }),
+        breakdownLines: isInquireConfirmed
+          ? [{ label: 'Reservation Hold Online', amount: formatPrice(0) }]
+          : [
+              { label: 'Reservation Hold Due Online', amount: formatPrice(0) },
+              {
+                label: 'Balance Payable at Check-In',
+                amount: formatPrice(confirmed.totalPrice, { includeCode: true }),
+              },
+            ],
+        note: confirmed.notes ? `Guest notes: ${confirmed.notes}` : undefined,
+      },
+      sections: [
+        {
+          title: 'Scheduled Itinerary',
+          items: selection.tour.itinerary.map((step) => ({
+            title: `${step.step}. ${step.title} (${step.time})`,
+            detail: step.description,
+          })),
+        },
+        {
+          title: "What's Included",
+          items: selection.tour.included.map((inc) => ({ title: inc })),
+        },
+        {
+          title: 'Recommended Packing Essentials',
+          items: selection.tour.whatToBring.map((w) => ({ title: w, checked: false })),
+        },
+      ],
+      whatsappSummary: `Hi Prezzitours! Reference ${confirmed.reference} — ${confirmed.tourTitle} on ${confirmed.date} from ${confirmed.pickupHub} (${confirmed.resortOrShip}) for ${partySummary}. Name: ${confirmed.guestName}.`,
+    };
+  }, [confirmed, selection, formatPrice]);
+
+  if (!selection) return null;
+
+  const isInquire = selection.tour.pricingType === 'inquire';
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!guestName.trim()) {
+      setErrorMsg('Please enter the lead traveler’s full name.');
+      return;
+    }
+    if (!guestEmail.includes('@') || !guestEmail.includes('.')) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (guestPhone.trim().length < 7) {
+      setErrorMsg('Please enter a valid phone or WhatsApp number for pickup updates.');
+      return;
+    }
+    if (!resortOrShip.trim()) {
+      setErrorMsg('Please specify your cruise ship name or resort hotel.');
+      return;
+    }
+
+    setErrorMsg('');
+    const record: BookingRecord = {
+      reference: `PT-${Math.floor(1000 + Math.random() * 9000)}`,
+      tourId: selection.tour.id,
+      tourTitle: selection.tour.title,
+      tourImage: selection.tour.image,
+      pricingType: selection.tour.pricingType,
+      date: selection.date,
+      pickupHub: selection.pickupHub,
+      resortOrShip: resortOrShip.trim(),
+      adults: selection.adults,
+      children: selection.children,
+      underFiveCount: selection.underFiveCount || 0,
+      totalPrice: selection.totalPrice,
+      guestName: guestName.trim(),
+      guestEmail: guestEmail.trim(),
+      guestPhone: guestPhone.trim(),
+      notes: notes.trim(),
+      createdAt: new Date().toLocaleDateString(),
+      status: isInquire ? 'Price Inquiry Sent' : 'Confirmed',
+    };
+
+    setConfirmed(record);
+    onConfirmBooking(record);
+  };
+
+  const handleResetAndClose = () => {
+    setConfirmed(null);
+    setErrorMsg('');
+    onClose();
+  };
+
+  const buildWhatsAppHref = (rec: BookingRecord) => {
+    const text = `Hi Prezzitours! Reference ${rec.reference} — ${rec.tourTitle} on ${rec.date} from ${rec.pickupHub} (${rec.resortOrShip}) for ${rec.adults} adults${
+      rec.children > 0 ? `, ${rec.children} children` : ''
+    }. Name: ${rec.guestName}. ${rec.notes ? `Notes: ${rec.notes}` : ''}`;
+    return `https://wa.me/${WHATSAPP_NUMBER_E164}?text=${encodeURIComponent(text)}`;
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Excursion Reservation Checkout"
+      className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
+    >
+      <div className="w-full max-w-lg bg-[#FBFBF9] h-full overflow-y-auto shadow-emerald-high border-l border-[#005A36]/15 flex flex-col">
+        {/* Drawer Header */}
+        <div className="sticky top-0 z-10 glass-surface border-b border-[#005A36]/10 px-6 py-4 flex items-center justify-between">
+          <div>
+            <span className="text-xs font-semibold text-[#005A36]">
+              {confirmed
+                ? isInquire
+                  ? 'Price Inquiry Saved'
+                  : 'Reservation Confirmed'
+                : isInquire
+                ? 'Inquire About Pricing'
+                : 'Complete Your Reservation'}
+            </span>
+            <h2 className="text-lg font-extrabold text-[#111827]">
+              {confirmed ? `Ref ${confirmed.reference}` : selection.tour.title}
+            </h2>
+          </div>
+          <button
+            type="button"
+            aria-label="Close checkout drawer"
+            onClick={handleResetAndClose}
+            className="w-9 h-9 rounded-lg border border-[#E5E7EB] bg-white flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Drawer Body */}
+        <div className="p-6 flex-1 space-y-6">
+          {confirmed ? (
+            <div className="space-y-6">
+              <div className="p-5 rounded-2xl bg-[#E6F5EE] border border-[#005A36]/20 flex items-start gap-3">
+                <CheckCircle2 className="w-6 h-6 text-[#005A36] shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-extrabold text-[#004025] text-base">
+                    {isInquire
+                      ? `Price Inquiry Logged for ${confirmed.guestName}`
+                      : `You’re booked for Jamaica, ${confirmed.guestName}!`}
+                  </h3>
+                  <p className="text-sm text-[#3F4942] mt-1">
+                    {isInquire
+                      ? `Tap WhatsApp below to send your exact request directly to Prezzitours (${WHATSAPP_NUMBER_DISPLAY}) for an instant quote.`
+                      : `Your excursion voucher and pickup details are saved under `}
+                    {!isInquire && (
+                      <span className="font-mono font-bold text-[#111827]">
+                        {confirmed.reference}
+                      </span>
+                    )}
+                    {!isInquire && '.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low space-y-3 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-[#4B5563]">Activity</span>
+                  <span className="font-bold text-[#111827] text-right">
+                    {confirmed.tourTitle}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#4B5563]">Date</span>
+                  <span className="font-semibold tabular-nums">{confirmed.date}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#4B5563]">Pickup Zone</span>
+                  <span className="font-semibold">{confirmed.pickupHub}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#4B5563]">Ship / Hotel</span>
+                  <span className="font-semibold">{confirmed.resortOrShip}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#4B5563]">Party</span>
+                  <span className="font-semibold tabular-nums">
+                    {confirmed.adults} Adult{confirmed.adults > 1 ? 's' : ''}
+                    {confirmed.children > 0
+                      ? `, ${confirmed.children} Child${confirmed.children > 1 ? 'ren' : ''}`
+                      : ''}
+                  </span>
+                </div>
+                <div className="pt-3 border-t border-[#005A36]/10 flex justify-between items-baseline">
+                  <span className="font-bold text-[#111827]">
+                    {isInquire ? 'Rate Status' : 'Total Due at Pickup'}
+                  </span>
+                  <span className="text-lg font-extrabold font-mono text-[#005A36] tabular-nums">
+                    {isInquire
+                      ? 'Quote Requested'
+                      : formatPrice(confirmed.totalPrice, { includeCode: true })}
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setPdfOpen(true)}
+                  className="w-full py-3 px-4 text-sm font-bold text-[#005A36] bg-white hover:bg-[#E6F5EE] border border-[#005A36]/25 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Preview &amp; Download PDF Voucher</span>
+                </button>
+
+                <a
+                  href={buildWhatsAppHref(confirmed)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 text-sm font-bold text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20] rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Send Details on WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>
+                </a>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleResetAndClose();
+                    onViewBookings();
+                  }}
+                  className="flex-1 py-3 px-4 text-sm font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg cursor-pointer"
+                >
+                  View in My Bookings
+                </button>
+                <button
+                  type="button"
+                  onClick={handleResetAndClose}
+                  className="flex-1 py-3 px-4 text-sm font-semibold text-[#111827] bg-white border border-[#E5E7EB] hover:bg-[#F3F4F0] rounded-lg cursor-pointer"
+                >
+                  Continue Browsing
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Selection Summary Card */}
+              <div className="p-4 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low flex gap-4 items-center">
+                {selection.tour.image ? (
+                  <img
+                    src={selection.tour.image}
+                    alt={selection.tour.title}
+                    referrerPolicy="no-referrer"
+                    className="w-24 h-18 object-cover rounded-xl shrink-0"
+                  />
+                ) : (
+                  <div className="w-24 h-18 rounded-xl bg-[#004025] text-[#FFB800] flex items-center justify-center shrink-0">
+                    <MapPin className="w-6 h-6" />
+                  </div>
+                )}
+                <div className="min-w-0 flex-1 space-y-1">
+                  <h3 className="font-bold text-sm text-[#111827] truncate">
+                    {selection.tour.title}
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#4B5563]">
+                    <span className="inline-flex items-center gap-1 tabular-nums">
+                      <Calendar className="w-3.5 h-3.5 text-[#005A36]" />
+                      {selection.date}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#00A3C4]" />
+                      {selection.pickupHub}
+                    </span>
+                    <span className="inline-flex items-center gap-1 tabular-nums">
+                      <Users className="w-3.5 h-3.5 text-[#005A36]" />
+                      {selection.adults + selection.children} Guests
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Traveler Form */}
+              <form id="checkout-form" onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                    Lead Traveler Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g., Simone Reynolds"
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#111827] mb-1">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="name@email.com"
+                      value={guestEmail}
+                      onChange={(e) => setGuestEmail(e.target.value)}
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#111827] mb-1">
+                      WhatsApp / Mobile
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      placeholder="+1 (876) 555-0194"
+                      value={guestPhone}
+                      onChange={(e) => setGuestPhone(e.target.value)}
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                    Cruise Ship Name or Resort Hotel
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g., Carnival Horizon / Riu Montego Bay"
+                    value={resortOrShip}
+                    onChange={(e) => setResortOrShip(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                    Combo Requests or Special Notes (Optional)
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="Want to bundle another activity, add children, or request pickup time?"
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    className="w-full px-3.5 py-2 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                  />
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#F3F4F0] space-y-2 text-sm">
+                  <div className="flex justify-between text-[#4B5563]">
+                    <span>Reservation Hold</span>
+                    <span className="font-semibold text-[#005A36] tabular-nums">
+                      {formatPrice(0)} Due Online
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-baseline font-extrabold text-[#111827] pt-1 border-t border-[#005A36]/10 tabular-nums">
+                    <span>{isInquire ? 'Pricing' : 'Total Payable at Check-In'}</span>
+                    <span className="text-lg font-mono text-[#005A36]">
+                      {isInquire
+                        ? 'Custom Quote'
+                        : formatPrice(selection.totalPrice, { includeCode: true })}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 text-xs text-[#4B5563]">
+                  <ShieldCheck className="w-4 h-4 text-[#005A36] shrink-0 mt-0.5" />
+                  <span>
+                    Direct dispatch support via WhatsApp at {WHATSAPP_NUMBER_DISPLAY}.
+                  </span>
+                </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-semibold text-[#BA1A1A] bg-[#FFDAD6] px-3 py-2 rounded-lg">
+                    {errorMsg}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className={`w-full py-3.5 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer ${
+                    isInquire
+                      ? 'text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20]'
+                      : 'text-white bg-[#005A36] hover:bg-[#00472A]'
+                  }`}
+                >
+                  {isInquire
+                    ? 'Submit Price Inquiry'
+                    : `Confirm Reservation · ${formatPrice(selection.totalPrice, {
+                        includeCode: true,
+                      })}`}
+                </button>
+              </form>
+            </>
+          )}
+        </div>
+      </div>
+      <PdfPreviewModal
+        isOpen={pdfOpen}
+        data={voucherPdfData}
+        onClose={() => setPdfOpen(false)}
+      />
+    </div>
+  );
+};

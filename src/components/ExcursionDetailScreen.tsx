@@ -1,0 +1,772 @@
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  Calendar,
+  Check,
+  Clock,
+  FileText,
+  MapPin,
+  Maximize2,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShieldCheck,
+  Star,
+  Users,
+} from 'lucide-react';
+import { useCurrency } from '../context/CurrencyContext';
+import {
+  getTourReviewSummary,
+  PORT_OPTIONS,
+  WHATSAPP_NUMBER_DISPLAY,
+} from '../data/toursData';
+import { Tour } from '../types/tours';
+import { slugifyFilename, TripPdfDocumentData } from '../utils/pdfGenerator';
+import { DynamicPackingChecklist, PackingSnapshotItem } from './DynamicPackingChecklist';
+import { ImageLightboxModal } from './ImageLightboxModal';
+import { PdfPreviewModal } from './PdfPreviewModal';
+
+interface ExcursionDetailScreenProps {
+  tour: Tour;
+  initialDate: string;
+  initialPort: string;
+  onBack: () => void;
+  onProceedToCheckout: (selection: {
+    tour: Tour;
+    date: string;
+    pickupHub: string;
+    adults: number;
+    children: number;
+    underFiveCount?: number;
+    totalPrice: number;
+  }) => void;
+  onOpenConcierge: (prefilledTourTitle?: string) => void;
+}
+
+export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
+  tour,
+  initialDate,
+  initialPort,
+  onBack,
+  onProceedToCheckout,
+  onOpenConcierge,
+}) => {
+  const defaultPort =
+    initialPort !== 'all' && tour.ports.includes(initialPort as Tour['ports'][number])
+      ? initialPort
+      : tour.ports[0];
+
+  const images =
+    tour.gallery && tour.gallery.length > 0
+      ? tour.gallery
+      : tour.image
+      ? [tour.image]
+      : [];
+  const [activeImage, setActiveImage] = useState<string | undefined>(images[0]);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(initialDate);
+  const [selectedPort, setSelectedPort] = useState(defaultPort);
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
+  const [underFive, setUnderFive] = useState(0);
+  const [pdfOpen, setPdfOpen] = useState(false);
+  const [packingSnapshot, setPackingSnapshot] = useState<PackingSnapshotItem[]>([]);
+
+  const { currency, formatPrice } = useCurrency();
+  const isBirdSanctuary = tour.id === 'bird-sanctuary-adventure';
+  const isDunnsRiver = tour.id === 'dunns-river-falls';
+  const { average: reviewAverage, count: reviewCount } = getTourReviewSummary(tour);
+
+  const availablePortLabels = useMemo(
+    () =>
+      tour.ports.map((pId) => ({
+        id: pId,
+        label: PORT_OPTIONS.find((p) => p.id === pId)?.label || pId,
+      })),
+    [tour.ports]
+  );
+
+  const totalPrice =
+    tour.pricingType === 'fixed'
+      ? adults * tour.priceAdult + children * tour.priceChild
+      : 0;
+  const totalGuests = adults + children + (isBirdSanctuary ? underFive : 0);
+
+  const handleReserve = () => {
+    const portLabel =
+      availablePortLabels.find((p) => p.id === selectedPort)?.label || selectedPort;
+    onProceedToCheckout({
+      tour,
+      date: selectedDate,
+      pickupHub: portLabel,
+      adults,
+      children,
+      underFiveCount: isBirdSanctuary ? underFive : 0,
+      totalPrice,
+    });
+  };
+
+  const excursionPdfData = useMemo<TripPdfDocumentData>(() => {
+    const portLabel =
+      availablePortLabels.find((p) => p.id === selectedPort)?.label || selectedPort;
+    const partySummary = `${adults} Adult${adults > 1 ? 's' : ''}${
+      children > 0 ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''
+    }${isBirdSanctuary && underFive > 0 ? `, ${underFive} Under 5 (Free)` : ''}`;
+
+    const breakdownLines =
+      tour.pricingType === 'fixed'
+        ? [
+            {
+              label: `${adults} Adult${adults > 1 ? 's' : ''} x ${formatPrice(tour.priceAdult)}`,
+              amount: formatPrice(adults * tour.priceAdult),
+            },
+            ...(children > 0
+              ? [
+                  {
+                    label: `${children} Child${children > 1 ? 'ren' : ''} x ${formatPrice(
+                      tour.priceChild
+                    )}`,
+                    amount: formatPrice(children * tour.priceChild),
+                  },
+                ]
+              : []),
+          ]
+        : [{ label: 'Custom Departure Pricing', amount: 'Quote on Request' }];
+
+    return {
+      kind: 'excursion',
+      filename: `Prezzi-Tours-${slugifyFilename(tour.title)}.pdf`,
+      documentTitle: 'Excursion Itinerary & Packing Guide',
+      statusLabel: tour.pricingType === 'fixed' ? 'Published Rate' : 'Quote Request',
+      headline: tour.title,
+      subheadline: tour.subtitle,
+      generatedDate: `Prepared ${new Date().toLocaleDateString('en-US')}`,
+      details: [
+        { label: 'Preferred Date', value: selectedDate },
+        { label: 'Pickup Hub', value: portLabel },
+        { label: 'Party Size', value: partySummary },
+        { label: 'Duration & Pace', value: `${tour.durationLabel} (${tour.difficulty})` },
+      ],
+      pricing: {
+        label: tour.pricingType === 'fixed' ? 'Estimated Excursion Total' : 'Pricing Status',
+        totalLabel:
+          tour.pricingType === 'fixed'
+            ? formatPrice(totalPrice, { includeCode: true })
+            : 'Inquire for Price',
+        breakdownLines,
+        note: tour.priceNote,
+      },
+      sections: [
+        {
+          title: 'Step-by-Step Itinerary',
+          items: tour.itinerary.map((step) => ({
+            title: `${step.step}. ${step.title} (${step.time})`,
+            detail: step.description,
+          })),
+        },
+        {
+          title: "What's Included",
+          items: tour.included.map((inc) => ({ title: inc })),
+        },
+        {
+          title: 'Personalized Packing Checklist',
+          items:
+            packingSnapshot.length > 0
+              ? packingSnapshot.map((item) => ({
+                  title: item.label,
+                  detail: `${item.sourceLabel} - ${item.reason}`,
+                  checked: item.checked,
+                }))
+              : tour.whatToBring.map((w) => ({ title: w, checked: false })),
+        },
+      ],
+      whatsappSummary: `Hi Prezzitours! Here is my excursion plan for ${tour.title} on ${selectedDate} from ${portLabel} (${partySummary}).${
+        tour.pricingType === 'fixed'
+          ? ` Estimated total: ${formatPrice(totalPrice, { includeCode: true })}.`
+          : ' Please send custom pricing.'
+      }`,
+    };
+  }, [
+    tour,
+    selectedDate,
+    selectedPort,
+    availablePortLabels,
+    adults,
+    children,
+    underFive,
+    isBirdSanctuary,
+    totalPrice,
+    formatPrice,
+    packingSnapshot,
+  ]);
+
+  return (
+    <div className="pb-24 lg:pb-16">
+      <div className="max-w-[1280px] mx-auto px-4 md:px-8 pt-6">
+        {/* Breadcrumb Back */}
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#005A36] hover:text-[#004025] mb-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36] rounded-md px-1 -ml-1"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to All Activities</span>
+        </button>
+
+        {/* Dual-Pane Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Content Column (8 cols) */}
+          <div className="lg:col-span-8 space-y-8">
+            {/* Hero Visual */}
+            <div className="space-y-3">
+              {activeImage ? (
+                <div
+                  onClick={() => setLightboxOpen(true)}
+                  className="relative aspect-[4/3] max-h-[520px] w-full rounded-3xl overflow-hidden bg-[#F3F4F0] shadow-emerald-mid border border-[#005A36]/10 cursor-zoom-in group"
+                >
+                  <img
+                    src={activeImage}
+                    alt={tour.title}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-cover ${
+                      tour.imagePosition || 'object-center'
+                    } group-hover:scale-[1.02] transition-transform duration-300`}
+                  />
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxOpen(true);
+                    }}
+                    className="absolute top-4 right-4 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white text-xs font-semibold inline-flex items-center gap-1.5 backdrop-blur-xs transition-colors cursor-pointer"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>View Full Photo</span>
+                  </button>
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4 text-white pointer-events-none">
+                    <div>
+                      <span className="text-xs font-semibold text-[#FFB800] tracking-wide">
+                        {tour.categoryLabel}
+                      </span>
+                      <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight mt-1">
+                        {tour.title}
+                      </h1>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#004025] via-[#005A36] to-[#003D4B] text-white shadow-emerald-mid">
+                  <span className="text-xs font-semibold text-[#FFB800] tracking-wide">
+                    {tour.categoryLabel}
+                  </span>
+                  <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mt-2">
+                    {tour.title}
+                  </h1>
+                  <p className="text-base text-[#D1FAE5] mt-2 max-w-2xl">{tour.subtitle}</p>
+                </div>
+              )}
+
+              {images.length > 1 && (
+                <div className="flex gap-3">
+                  {images.map((imgUrl, idx) => (
+                    <button
+                      key={imgUrl}
+                      type="button"
+                      onClick={() => setActiveImage(imgUrl)}
+                      className={`w-24 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                        activeImage === imgUrl
+                          ? 'border-[#005A36] shadow-emerald-low'
+                          : 'border-transparent opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt={`${tour.title} view ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Clean Metadata Strip */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4 border-y border-[#005A36]/10 text-sm text-[#3F4942]">
+              <div className="inline-flex items-center gap-2 font-semibold text-[#111827] tabular-nums">
+                <Clock className="w-4 h-4 text-[#005A36]" />
+                <span>{tour.durationLabel}</span>
+              </div>
+              <div className="inline-flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#00A3C4]" />
+                <span>Pickups: {tour.primaryPortLabel}</span>
+              </div>
+              <div className="inline-flex items-center gap-2 tabular-nums">
+                <Users className="w-4 h-4 text-[#005A36]" />
+                <span>Max {tour.maxGroupSize} guests</span>
+              </div>
+              {reviewCount > 0 && reviewAverage !== null && (
+                <div className="inline-flex items-center gap-1.5 font-semibold text-[#111827] tabular-nums">
+                  <Star className="w-4 h-4 fill-[#FFB800] text-[#FFB800]" />
+                  <span>
+                    {reviewAverage.toFixed(1)} ({reviewCount}{' '}
+                    {reviewCount === 1 ? 'review' : 'reviews'})
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Overview */}
+            <section className="space-y-3">
+              <h2 className="text-2xl font-bold text-[#111827] tracking-tight">
+                Activity Overview
+              </h2>
+              <p className="text-base text-[#3F4942] leading-relaxed">{tour.overview}</p>
+              {tour.shipReturnGuaranteed && (
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#E6F5EE] border border-[#005A36]/15 mt-4">
+                  <ShieldCheck className="w-5 h-5 text-[#005A36] shrink-0 mt-0.5" />
+                  <div className="text-sm">
+                    <p className="font-bold text-[#004025]">
+                      Back-to-Ship On-Time Guarantee
+                    </p>
+                    <p className="text-[#3F4942] mt-0.5">
+                      Every port itinerary builds a safe return buffer before your cruise ship’s
+                      all-aboard call. Need a combo? Message us at {WHATSAPP_NUMBER_DISPLAY}.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </section>
+
+            {/* Step-by-Step Itinerary */}
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[#111827] tracking-tight">
+                Itinerary Timeline
+              </h2>
+              <div className="space-y-4">
+                {tour.itinerary.map((item) => (
+                  <div
+                    key={item.step}
+                    className="flex gap-4 p-5 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-[#F3F4F0] text-[#005A36] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                      {item.step}
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-mono font-semibold text-[#00A3C4] tabular-nums">
+                          {item.time}
+                        </span>
+                        <span aria-hidden="true" className="text-[#9CA3AF]">
+                          ·
+                        </span>
+                        <h3 className="text-base font-bold text-[#111827]">{item.title}</h3>
+                      </div>
+                      <p className="text-sm text-[#4B5563] leading-relaxed">{item.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* What's Included */}
+            <section className="p-6 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low">
+              <h3 className="text-lg font-bold text-[#111827] mb-4">What’s Included</h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#3F4942]">
+                {tour.included.map((inc) => (
+                  <li key={inc} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#005A36] shrink-0 mt-0.5" />
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Personalized Dynamic Packing Checklist */}
+            <DynamicPackingChecklist
+              key={tour.id}
+              tour={tour}
+              selectedPort={selectedPort}
+              adults={adults}
+              childrenCount={children}
+              underFiveCount={underFive}
+              onSnapshotChange={setPackingSnapshot}
+              onOpenPdfPreview={() => setPdfOpen(true)}
+            />
+
+            {/* Traveler Feedback — Structure ready for real verified guest reviews */}
+            <section className="space-y-5 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-bold text-[#111827] tracking-tight">
+                    Traveler Feedback
+                  </h2>
+                  <p className="text-sm text-[#4B5563]">
+                    {tour.reviews.length > 0
+                      ? 'Verified guests who rode with Prezzi Tours'
+                      : 'Verified guest reviews for this excursion will appear here.'}
+                  </p>
+                </div>
+                {reviewCount > 0 && reviewAverage !== null && (
+                  <div className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-[#005A36]/10 shadow-emerald-low">
+                    <Star className="w-5 h-5 fill-[#FFB800] text-[#FFB800]" />
+                    <span className="text-xl font-extrabold text-[#111827] tabular-nums">
+                      {reviewAverage.toFixed(1)}
+                    </span>
+                    <span className="text-xs text-[#4B5563] tabular-nums">
+                      / 5.0 ({reviewCount})
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {tour.reviews.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {tour.reviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="p-5 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#4B5563]">
+                        <span className="font-semibold text-[#005A36]">{rev.verifiedPort}</span>
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="inline-flex items-center gap-0.5"
+                            aria-label={`${rev.rating} out of 5 stars`}
+                          >
+                            {Array.from({ length: 5 }).map((_, idx) => (
+                              <Star
+                                key={idx}
+                                className={`w-3.5 h-3.5 ${
+                                  idx < Math.round(rev.rating)
+                                    ? 'fill-[#FFB800] text-[#FFB800]'
+                                    : 'text-[#D1D5DB]'
+                                }`}
+                              />
+                            ))}
+                          </span>
+                          <span>{rev.date}</span>
+                        </div>
+                      </div>
+                      <h4 className="font-bold text-[#111827] text-base">{rev.title}</h4>
+                      <p className="text-sm text-[#3F4942] leading-relaxed">{rev.comment}</p>
+                      <div className="pt-2 text-xs text-[#4B5563] font-medium">
+                        {rev.author} · {rev.origin}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="p-6 rounded-2xl bg-[#F3F4F0] border border-[#005A36]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-[#111827]">
+                      No guest reviews added yet
+                    </p>
+                    <p className="text-xs text-[#4B5563]">
+                      Rode with Prezzitours recently? Send us your review so we can share your
+                      experience with future guests.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenConcierge(tour.title)}
+                    className="px-4 py-2 text-xs font-semibold text-[#005A36] bg-white hover:bg-[#E6F5EE] border border-[#005A36]/20 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Share Feedback</span>
+                  </button>
+                </div>
+              )}
+            </section>
+          </div>
+
+          {/* Right Sticky Booking Module (4 cols) */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            <div className="p-6 rounded-2xl bg-white border border-[#005A36]/15 shadow-emerald-mid space-y-5">
+              <div className="pb-4 border-b border-[#005A36]/10">
+                {tour.pricingType === 'fixed' ? (
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div>
+                      <span className="text-xs text-[#4B5563] font-medium block">
+                        {isDunnsRiver ? 'Adult (Entry + Transport)' : 'Rate Per Person'}
+                      </span>
+                      <div className="flex items-baseline gap-1.5 mt-0.5">
+                        <span className="text-3xl font-extrabold text-[#111827] font-mono tabular-nums">
+                          {formatPrice(tour.priceAdult)}
+                        </span>
+                        <span className="text-sm text-[#4B5563]">{currency} pp</span>
+                      </div>
+                    </div>
+                    {isDunnsRiver && (
+                      <span className="text-xs font-bold text-[#005A36] text-right tabular-nums">
+                        Child (4–12): {formatPrice(tour.priceChild)} entry
+                      </span>
+                    )}
+                    {isBirdSanctuary && (
+                      <span className="text-xs font-bold text-[#005A36] text-right">
+                        Kids &lt;5 Free
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div>
+                    <span className="text-xs font-semibold text-[#00A3C4] block">
+                      Custom Departure Pricing
+                    </span>
+                    <p className="text-2xl font-extrabold text-[#004025] mt-0.5">
+                      Inquire About Price
+                    </p>
+                    <p className="text-xs text-[#4B5563] mt-1">{tour.priceNote}</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Date Field */}
+              <div>
+                <label
+                  htmlFor="detail-date"
+                  className="block text-xs font-semibold text-[#111827] mb-1.5"
+                >
+                  Preferred Date
+                </label>
+                <div className="relative">
+                  <Calendar className="w-4 h-4 text-[#005A36] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    id="detail-date"
+                    type="date"
+                    value={selectedDate}
+                    onChange={(e) => setSelectedDate(e.target.value)}
+                    className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36] tabular-nums"
+                  />
+                </div>
+              </div>
+
+              {/* Pickup Port */}
+              <div>
+                <label
+                  htmlFor="detail-port"
+                  className="block text-xs font-semibold text-[#111827] mb-1.5"
+                >
+                  Pickup Port or Resort Zone
+                </label>
+                <select
+                  id="detail-port"
+                  value={selectedPort}
+                  onChange={(e) => setSelectedPort(e.target.value)}
+                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                >
+                  {availablePortLabels.map((port) => (
+                    <option key={port.id} value={port.id}>
+                      {port.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Guest Steppers */}
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-sm font-semibold text-[#111827] block">Adults</span>
+                    <span className="text-xs text-[#4B5563]">Ages 13+</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      aria-label="Decrease adults"
+                      onClick={() => setAdults((a) => Math.max(1, a - 1))}
+                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="w-6 text-center text-sm font-bold tabular-nums">
+                      {adults}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Increase adults"
+                      onClick={() =>
+                        setAdults((a) => (totalGuests < tour.maxGroupSize ? a + 1 : a))
+                      }
+                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-sm font-semibold text-[#111827] block">
+                      {isDunnsRiver ? 'Children (4–12 yrs)' : 'Children (5–12 yrs)'}
+                    </span>
+                    <span className="text-xs text-[#4B5563] tabular-nums">
+                      {isDunnsRiver
+                        ? `${formatPrice(tour.priceChild)} park entry fee`
+                        : tour.pricingType === 'fixed'
+                        ? `${formatPrice(tour.priceChild)} per child`
+                        : 'Included in inquiry quote'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      aria-label="Decrease children"
+                      onClick={() => setChildren((c) => Math.max(0, c - 1))}
+                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="w-6 text-center text-sm font-bold tabular-nums">
+                      {children}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Increase children"
+                      onClick={() =>
+                        setChildren((c) => (totalGuests < tour.maxGroupSize ? c + 1 : c))
+                      }
+                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {isBirdSanctuary && (
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm font-semibold text-[#111827] block">
+                        Kids Under 5
+                      </span>
+                      <span className="text-xs font-semibold text-[#005A36]">Free admission</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        aria-label="Decrease kids under 5"
+                        onClick={() => setUnderFive((u) => Math.max(0, u - 1))}
+                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </button>
+                      <span className="w-6 text-center text-sm font-bold tabular-nums">
+                        {underFive}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Increase kids under 5"
+                        onClick={() =>
+                          setUnderFive((u) => (totalGuests < tour.maxGroupSize ? u + 1 : u))
+                        }
+                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Price Summary */}
+              {tour.pricingType === 'fixed' && (
+                <div className="pt-4 border-t border-[#005A36]/10 space-y-2">
+                  <div className="flex justify-between text-xs text-[#4B5563] tabular-nums">
+                    <span>
+                      {adults} Adult{adults > 1 ? 's' : ''} × {formatPrice(tour.priceAdult)}
+                    </span>
+                    <span>{formatPrice(adults * tour.priceAdult)}</span>
+                  </div>
+                  {children > 0 && (
+                    <div className="flex justify-between text-xs text-[#4B5563] tabular-nums">
+                      <span>
+                        {children} Child{children > 1 ? 'ren' : ''} × {formatPrice(tour.priceChild)}
+                      </span>
+                      <span>{formatPrice(children * tour.priceChild)}</span>
+                    </div>
+                  )}
+                  {isBirdSanctuary && underFive > 0 && (
+                    <div className="flex justify-between text-xs text-[#005A36] tabular-nums">
+                      <span>{underFive} Child (Under 5)</span>
+                      <span>Free</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between items-baseline pt-2 text-base font-extrabold text-[#111827] tabular-nums">
+                    <span>Total Estimate</span>
+                    <span className="text-xl font-mono text-[#005A36]">
+                      {formatPrice(totalPrice, { includeCode: true })}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* CTAs */}
+              <div className="space-y-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleReserve}
+                  className={`w-full py-3 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36] focus-visible:ring-offset-2 ${
+                    tour.pricingType === 'fixed'
+                      ? 'text-white bg-[#005A36] hover:bg-[#00472A]'
+                      : 'text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20]'
+                  }`}
+                >
+                  {tour.pricingType === 'fixed' ? 'Reserve Excursion' : 'Request Price Quote'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenConcierge(tour.title)}
+                  className="w-full py-2.5 px-4 text-sm font-semibold text-[#005A36] bg-[#E6F5EE] hover:bg-[#D5EFE2] border border-[#005A36]/20 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp {WHATSAPP_NUMBER_DISPLAY}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPdfOpen(true)}
+                  className="w-full py-2.5 px-4 text-sm font-semibold text-[#111827] bg-[#F3F4F0] hover:bg-[#E5E7EB]/70 border border-[#005A36]/15 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <FileText className="w-4 h-4 text-[#005A36]" />
+                  <span>Preview &amp; Download PDF</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      {/* Mobile Sticky Bottom Bar (<= 15% viewport height) */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-surface border-t border-[#005A36]/15 px-4 py-3 flex items-center justify-between gap-4 shadow-emerald-high">
+        <div>
+          <span className="text-xs text-[#4B5563] block tabular-nums">
+            {totalGuests} guest{totalGuests > 1 ? 's' : ''} · {selectedDate}
+          </span>
+          <span className="text-lg font-extrabold font-mono text-[#111827] tabular-nums">
+            {tour.pricingType === 'fixed'
+              ? formatPrice(totalPrice, { includeCode: true })
+              : 'Inquire Price'}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={handleReserve}
+          className="px-5 py-2.5 text-sm font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          {tour.pricingType === 'fixed' ? 'Reserve Now' : 'Inquire Price'}
+        </button>
+      </div>
+      <ImageLightboxModal
+        isOpen={lightboxOpen}
+        title={tour.title}
+        images={images}
+        initialIndex={Math.max(0, images.indexOf(activeImage || ''))}
+        onClose={() => setLightboxOpen(false)}
+      />
+      <PdfPreviewModal
+        isOpen={pdfOpen}
+        data={excursionPdfData}
+        onClose={() => setPdfOpen(false)}
+      />
+    </div>
+  );
+};

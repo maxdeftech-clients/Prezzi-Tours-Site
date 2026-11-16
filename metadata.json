@@ -1,0 +1,6 @@
+{
+  "name": "Prezzi Tours",
+  "description": "Curated Jamaican excursions, cruise-port pickups, and bespoke island charters across Montego Bay, Ocho Rios, Falmouth, and Negril.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
