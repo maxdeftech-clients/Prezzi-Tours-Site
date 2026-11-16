@@ -23,7 +23,7 @@ const GALLERY_IMAGES = [
   },
   {
     src: "/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.53.47_PM_f3027268.jpeg",
-    alt: "ATV off-road rainforest trails",
+    alt: "ATV off road rainforest trails",
     rotate: -3,
   },
   {
@@ -52,7 +52,7 @@ function ModalActionFooter() {
       <button
         type="button"
         onClick={() => setOpen(false)}
-        className="bg-[#005A36] text-white text-sm px-3 py-1.5 rounded-md border border-[#005A36] w-28 font-semibold cursor-pointer"
+        className="bg-[#496344] text-white text-sm px-3 py-1.5 rounded-md border border-[#496344] w-28 font-semibold cursor-pointer"
       >
         Book Now
       </button>
@@ -64,7 +64,7 @@ export function AnimatedModalDemo() {
   return (
     <div className="py-12 flex items-center justify-center">
       <Modal>
-        <ModalTrigger className="bg-[#005A36] text-white flex justify-center group/modal-btn px-5 py-2.5">
+        <ModalTrigger className="bg-[#496344] text-white flex justify-center group/modal-btn px-5 py-2.5">
           <span className="group-hover/modal-btn:translate-x-40 text-center transition duration-500">
             Book your excursion
           </span>

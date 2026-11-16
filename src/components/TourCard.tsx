@@ -14,8 +14,8 @@ interface TourCardProps {
 const renderEditorialHeader = (tour: Tour) => {
   if (tour.id === 'ricks-cafe-seven-mile') {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#005669] via-[#003D4B] to-[#7C5800] flex flex-col justify-end p-5 text-white relative">
-        <Sun className="w-9 h-9 text-[#FFB800] mb-2" />
+      <div className="w-full h-full bg-gradient-to-br from-[#496344] via-[#344c35] to-[#786538] flex flex-col justify-end p-5 text-white relative">
+        <Sun className="w-9 h-9 text-[#e6c76d] mb-2" />
         <span className="text-xs font-semibold text-[#FFDEA8]">
           Negril West End · Seven Mile Beach
         </span>
@@ -27,9 +27,9 @@ const renderEditorialHeader = (tour: Tour) => {
   }
   if (tour.id === 'rose-hall-great-house') {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#004025] via-[#005A36] to-[#141B2B] flex flex-col justify-end p-5 text-white relative">
-        <Landmark className="w-9 h-9 text-[#FFB800] mb-2" />
-        <span className="text-xs font-semibold text-[#A7F3C3]">
+      <div className="w-full h-full bg-gradient-to-br from-[#344c35] via-[#496344] to-[#263e34] flex flex-col justify-end p-5 text-white relative">
+        <Landmark className="w-9 h-9 text-[#e6c76d] mb-2" />
+        <span className="text-xs font-semibold text-[#c9d8ba]">
           Montego Bay Heritage Estate
         </span>
         <span className="text-base font-extrabold leading-snug">
@@ -40,8 +40,8 @@ const renderEditorialHeader = (tour: Tour) => {
   }
   if (tour.id === 'jamaica-nightlife') {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#141B2B] via-[#003D4B] to-[#004025] flex flex-col justify-end p-5 text-white relative">
-        <Moon className="w-9 h-9 text-[#54CEF1] mb-2" />
+      <div className="w-full h-full bg-gradient-to-br from-[#263e34] via-[#344c35] to-[#344c35] flex flex-col justify-end p-5 text-white relative">
+        <Moon className="w-9 h-9 text-[#c1cd98] mb-2" />
         <span className="text-xs font-semibold text-[#B3EBFF]">
           Hip Strip · Pier 1 · Live Reggae
         </span>
@@ -52,8 +52,8 @@ const renderEditorialHeader = (tour: Tour) => {
     );
   }
   return (
-    <div className="w-full h-full bg-gradient-to-br from-[#004025] via-[#005A36] to-[#005669] flex flex-col items-center justify-center p-6 text-center text-white">
-      <Compass className="w-8 h-8 text-[#FFB800] mb-2" />
+    <div className="w-full h-full bg-gradient-to-br from-[#344c35] via-[#496344] to-[#496344] flex flex-col items-center justify-center p-6 text-center text-white">
+      <Compass className="w-8 h-8 text-[#e6c76d] mb-2" />
       <span className="text-sm font-semibold">{tour.title}</span>
     </div>
   );
@@ -84,11 +84,11 @@ export const TourCard: React.FC<TourCardProps> = ({
       : tour.childPolicyNote;
 
   return (
-    <article className="group flex flex-col bg-white/90 rounded-2xl border border-[#005A36]/10 shadow-emerald-low hover:shadow-emerald-mid hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+    <article className="group flex flex-col bg-white/90 rounded-2xl border border-[#496344]/10 shadow-emerald-low hover:shadow-emerald-mid hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
       {/* 4:3 Media Viewport */}
       <div
         onClick={() => onSelectTour(tour)}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3F4F0] cursor-pointer"
+        className="relative aspect-[4/3] w-full overflow-hidden bg-[#eef1e7] cursor-pointer"
       >
         {tour.image && !imgError ? (
           <>
@@ -111,8 +111,8 @@ export const TourCard: React.FC<TourCardProps> = ({
           <span
             className={`absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-bold tracking-tight shadow-sm tabular-nums ${
               tour.pricingType === 'fixed'
-                ? 'bg-[#FFB800] text-[#111827]'
-                : 'bg-[#004025] text-white'
+                ? 'bg-[#e6c76d] text-[#263e34]'
+                : 'bg-[#344c35] text-white'
             }`}
           >
             {highlightText}
@@ -137,62 +137,62 @@ export const TourCard: React.FC<TourCardProps> = ({
 
       {/* Card Body */}
       <div className="flex flex-col flex-1 p-5">
-        <div className="flex items-center justify-between gap-2 text-xs text-[#3F4942] mb-2">
-          <span className="font-semibold text-[#00A3C4]">{tour.categoryLabel}</span>
+        <div className="flex items-center justify-between gap-2 text-xs text-[#596951] mb-2">
+          <span className="font-semibold text-[#7c9870]">{tour.categoryLabel}</span>
           {reviewCount > 0 && reviewAverage !== null ? (
-            <span className="inline-flex items-center gap-1 font-semibold text-[#111827] tabular-nums">
-              <Star className="w-3.5 h-3.5 fill-[#FFB800] text-[#FFB800]" />
+            <span className="inline-flex items-center gap-1 font-semibold text-[#263e34] tabular-nums">
+              <Star className="w-3.5 h-3.5 fill-[#e6c76d] text-[#e6c76d]" />
               {reviewAverage.toFixed(1)}
-              <span className="text-[#6B7280] font-normal">({reviewCount})</span>
+              <span className="text-[#76816f] font-normal">({reviewCount})</span>
             </span>
           ) : (
-            <span className="text-xs font-medium text-[#4B5563]">{tour.difficulty}</span>
+            <span className="text-xs font-medium text-[#647067]">{tour.difficulty}</span>
           )}
         </div>
 
         <h3
           onClick={() => onSelectTour(tour)}
-          className="text-lg font-bold text-[#111827] leading-snug mb-1.5 group-hover:text-[#005A36] transition-colors cursor-pointer"
+          className="text-lg font-bold text-[#263e34] leading-snug mb-1.5 group-hover:text-[#496344] transition-colors cursor-pointer"
         >
           {tour.title}
         </h3>
 
-        <p className="text-sm text-[#4B5563] leading-relaxed line-clamp-2 mb-3">
+        <p className="text-sm text-[#647067] leading-relaxed line-clamp-2 mb-3">
           {tour.subtitle}
         </p>
 
         {/* Clean Unboxed Metadata */}
-        <div className="text-xs text-[#4B5563] flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 mt-auto">
-          <span className="font-medium text-[#111827] tabular-nums">{tour.durationLabel}</span>
+        <div className="text-xs text-[#647067] flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 mt-auto">
+          <span className="font-medium text-[#263e34] tabular-nums">{tour.durationLabel}</span>
           <span aria-hidden="true">·</span>
           <span>{tour.primaryPortLabel}</span>
           {childPolicyText && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="text-[#005A36] font-semibold tabular-nums">{childPolicyText}</span>
+              <span className="text-[#496344] font-semibold tabular-nums">{childPolicyText}</span>
             </>
           )}
         </div>
 
         {/* Footer Price + Dual CTAs */}
-        <div className="pt-4 border-t border-[#005A36]/10 flex items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#496344]/10 flex items-center justify-between gap-3">
           <div>
             {tour.pricingType === 'fixed' ? (
               <>
-                <span className="text-xs text-[#4B5563] block">
+                <span className="text-xs text-[#647067] block">
                   {tour.id === 'dunns-river-falls' ? 'Adult (Entry + Ride)' : 'Per Person'}
                 </span>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-xl font-extrabold text-[#111827] font-mono tabular-nums">
+                  <span className="text-xl font-extrabold text-[#263e34] font-mono tabular-nums">
                     {formatPrice(tour.priceAdult)}
                   </span>
-                  <span className="text-xs text-[#4B5563]">{currency}</span>
+                  <span className="text-xs text-[#647067]">{currency}</span>
                 </div>
               </>
             ) : (
               <>
-                <span className="text-xs text-[#4B5563] block">Custom Rate</span>
-                <span className="text-sm font-extrabold text-[#005A36]">
+                <span className="text-xs text-[#647067] block">Custom Rate</span>
+                <span className="text-sm font-extrabold text-[#496344]">
                   Inquire for Price
                 </span>
               </>
@@ -203,17 +203,17 @@ export const TourCard: React.FC<TourCardProps> = ({
             <button
               type="button"
               onClick={() => onSelectTour(tour)}
-              className="px-3.5 py-2 text-xs font-semibold text-[#005A36] border border-[#005A36]/25 hover:bg-[#E6F5EE] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36]"
+              className="px-3.5 py-2 text-xs font-semibold text-[#496344] border border-[#496344]/25 hover:bg-[#e7eddc] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344]"
             >
               Details
             </button>
             <button
               type="button"
               onClick={() => onQuickBook(tour)}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors shadow-emerald-low whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36] ${
+              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors shadow-emerald-low whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] ${
                 tour.pricingType === 'fixed'
-                  ? 'text-white bg-[#005A36] hover:bg-[#00472A]'
-                  : 'text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20]'
+                  ? 'text-white bg-[#496344] hover:bg-[#3d5638]'
+                  : 'text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76]'
               }`}
             >
               {tour.pricingType === 'fixed' ? 'Book Now' : 'Inquire Price'}

@@ -90,7 +90,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
           : [
               { label: 'Reservation Hold Due Online', amount: formatPrice(0) },
               {
-                label: 'Balance Payable at Check-In',
+                label: 'Balance Payable at Check In',
                 amount: formatPrice(confirmed.totalPrice, { includeCode: true }),
               },
             ],
@@ -186,11 +186,11 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
       aria-label="Excursion Reservation Checkout"
       className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
     >
-      <div className="w-full max-w-lg bg-[#FBFBF9] h-full overflow-y-auto shadow-emerald-high border-l border-[#005A36]/15 flex flex-col">
+      <div className="w-full max-w-lg bg-[#fbfaf6] h-full overflow-y-auto shadow-emerald-high border-l border-[#496344]/15 flex flex-col">
         {/* Drawer Header */}
-        <div className="sticky top-0 z-10 glass-surface border-b border-[#005A36]/10 px-6 py-4 flex items-center justify-between">
+        <div className="sticky top-0 z-10 glass-surface border-b border-[#496344]/10 px-6 py-4 flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-[#005A36]">
+            <span className="text-xs font-semibold text-[#496344]">
               {confirmed
                 ? isInquire
                   ? 'Price Inquiry Saved'
@@ -199,7 +199,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                 ? 'Inquire About Pricing'
                 : 'Complete Your Reservation'}
             </span>
-            <h2 className="text-lg font-extrabold text-[#111827]">
+            <h2 className="text-lg font-extrabold text-[#263e34]">
               {confirmed ? `Ref ${confirmed.reference}` : selection.tour.title}
             </h2>
           </div>
@@ -207,7 +207,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
             type="button"
             aria-label="Close checkout drawer"
             onClick={handleResetAndClose}
-            className="w-9 h-9 rounded-lg border border-[#E5E7EB] bg-white flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+            className="w-9 h-9 rounded-lg border border-[#dfe3d9] bg-white flex items-center justify-center hover:bg-[#eef1e7] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -217,20 +217,20 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
         <div className="p-6 flex-1 space-y-6">
           {confirmed ? (
             <div className="space-y-6">
-              <div className="p-5 rounded-2xl bg-[#E6F5EE] border border-[#005A36]/20 flex items-start gap-3">
-                <CheckCircle2 className="w-6 h-6 text-[#005A36] shrink-0 mt-0.5" />
+              <div className="p-5 rounded-2xl bg-[#e7eddc] border border-[#496344]/20 flex items-start gap-3">
+                <CheckCircle2 className="w-6 h-6 text-[#496344] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-extrabold text-[#004025] text-base">
+                  <h3 className="font-extrabold text-[#344c35] text-base">
                     {isInquire
                       ? `Price Inquiry Logged for ${confirmed.guestName}`
                       : `You’re booked for Jamaica, ${confirmed.guestName}!`}
                   </h3>
-                  <p className="text-sm text-[#3F4942] mt-1">
+                  <p className="text-sm text-[#596951] mt-1">
                     {isInquire
                       ? `Tap WhatsApp below to send your exact request directly to Prezzitours (${WHATSAPP_NUMBER_DISPLAY}) for an instant quote.`
                       : `Your excursion voucher and pickup details are saved under `}
                     {!isInquire && (
-                      <span className="font-mono font-bold text-[#111827]">
+                      <span className="font-mono font-bold text-[#263e34]">
                         {confirmed.reference}
                       </span>
                     )}
@@ -239,27 +239,27 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low space-y-3 text-sm">
+              <div className="p-5 rounded-2xl bg-white border border-[#496344]/10 shadow-emerald-low space-y-3 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Activity</span>
-                  <span className="font-bold text-[#111827] text-right">
+                  <span className="text-[#647067]">Activity</span>
+                  <span className="font-bold text-[#263e34] text-right">
                     {confirmed.tourTitle}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Date</span>
+                  <span className="text-[#647067]">Date</span>
                   <span className="font-semibold tabular-nums">{confirmed.date}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Pickup Zone</span>
+                  <span className="text-[#647067]">Pickup Zone</span>
                   <span className="font-semibold">{confirmed.pickupHub}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Ship / Hotel</span>
+                  <span className="text-[#647067]">Ship / Hotel</span>
                   <span className="font-semibold">{confirmed.resortOrShip}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Party</span>
+                  <span className="text-[#647067]">Party</span>
                   <span className="font-semibold tabular-nums">
                     {confirmed.adults} Adult{confirmed.adults > 1 ? 's' : ''}
                     {confirmed.children > 0
@@ -267,11 +267,11 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                       : ''}
                   </span>
                 </div>
-                <div className="pt-3 border-t border-[#005A36]/10 flex justify-between items-baseline">
-                  <span className="font-bold text-[#111827]">
+                <div className="pt-3 border-t border-[#496344]/10 flex justify-between items-baseline">
+                  <span className="font-bold text-[#263e34]">
                     {isInquire ? 'Rate Status' : 'Total Due at Pickup'}
                   </span>
-                  <span className="text-lg font-extrabold font-mono text-[#005A36] tabular-nums">
+                  <span className="text-lg font-extrabold font-mono text-[#496344] tabular-nums">
                     {isInquire
                       ? 'Quote Requested'
                       : formatPrice(confirmed.totalPrice, { includeCode: true })}
@@ -283,7 +283,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setPdfOpen(true)}
-                  className="w-full py-3 px-4 text-sm font-bold text-[#005A36] bg-white hover:bg-[#E6F5EE] border border-[#005A36]/25 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 px-4 text-sm font-bold text-[#496344] bg-white hover:bg-[#e7eddc] border border-[#496344]/25 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Preview &amp; Download PDF Voucher</span>
@@ -293,7 +293,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                   href={buildWhatsAppHref(confirmed)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 text-sm font-bold text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20] rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 px-4 text-sm font-bold text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76] rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Details on WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>
@@ -307,14 +307,14 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     handleResetAndClose();
                     onViewBookings();
                   }}
-                  className="flex-1 py-3 px-4 text-sm font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg cursor-pointer"
+                  className="flex-1 py-3 px-4 text-sm font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg cursor-pointer"
                 >
                   View in My Bookings
                 </button>
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="flex-1 py-3 px-4 text-sm font-semibold text-[#111827] bg-white border border-[#E5E7EB] hover:bg-[#F3F4F0] rounded-lg cursor-pointer"
+                  className="flex-1 py-3 px-4 text-sm font-semibold text-[#263e34] bg-white border border-[#dfe3d9] hover:bg-[#eef1e7] rounded-lg cursor-pointer"
                 >
                   Continue Browsing
                 </button>
@@ -323,7 +323,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
           ) : (
             <>
               {/* Selection Summary Card */}
-              <div className="p-4 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low flex gap-4 items-center">
+              <div className="p-4 rounded-2xl bg-white border border-[#496344]/10 shadow-emerald-low flex gap-4 items-center">
                 {selection.tour.image ? (
                   <img
                     src={selection.tour.image}
@@ -332,25 +332,25 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     className="w-24 h-18 object-cover rounded-xl shrink-0"
                   />
                 ) : (
-                  <div className="w-24 h-18 rounded-xl bg-[#004025] text-[#FFB800] flex items-center justify-center shrink-0">
+                  <div className="w-24 h-18 rounded-xl bg-[#344c35] text-[#e6c76d] flex items-center justify-center shrink-0">
                     <MapPin className="w-6 h-6" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1 space-y-1">
-                  <h3 className="font-bold text-sm text-[#111827] truncate">
+                  <h3 className="font-bold text-sm text-[#263e34] truncate">
                     {selection.tour.title}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#4B5563]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#647067]">
                     <span className="inline-flex items-center gap-1 tabular-nums">
-                      <Calendar className="w-3.5 h-3.5 text-[#005A36]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#496344]" />
                       {selection.date}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#00A3C4]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#7c9870]" />
                       {selection.pickupHub}
                     </span>
                     <span className="inline-flex items-center gap-1 tabular-nums">
-                      <Users className="w-3.5 h-3.5 text-[#005A36]" />
+                      <Users className="w-3.5 h-3.5 text-[#496344]" />
                       {selection.adults + selection.children} Guests
                     </span>
                   </div>
@@ -360,7 +360,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
               {/* Traveler Form */}
               <form id="checkout-form" onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Lead Traveler Full Name
                   </label>
                   <input
@@ -369,13 +369,13 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     placeholder="e.g., Simone Reynolds"
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] mb-1">
+                    <label className="block text-xs font-semibold text-[#263e34] mb-1">
                       Email Address
                     </label>
                     <input
@@ -384,11 +384,11 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                       placeholder="name@email.com"
                       value={guestEmail}
                       onChange={(e) => setGuestEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] mb-1">
+                    <label className="block text-xs font-semibold text-[#263e34] mb-1">
                       WhatsApp / Mobile
                     </label>
                     <input
@@ -397,13 +397,13 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                       placeholder="+1 (876) 555-0194"
                       value={guestPhone}
                       onChange={(e) => setGuestPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Cruise Ship Name or Resort Hotel
                   </label>
                   <input
@@ -412,12 +412,12 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     placeholder="e.g., Carnival Horizon / Riu Montego Bay"
                     value={resortOrShip}
                     onChange={(e) => setResortOrShip(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Combo Requests or Special Notes (Optional)
                   </label>
                   <textarea
@@ -425,20 +425,20 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     placeholder="Want to bundle another activity, add children, or request pickup time?"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    className="w-full px-3.5 py-2 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                   />
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#F3F4F0] space-y-2 text-sm">
-                  <div className="flex justify-between text-[#4B5563]">
+                <div className="p-4 rounded-xl bg-[#eef1e7] space-y-2 text-sm">
+                  <div className="flex justify-between text-[#647067]">
                     <span>Reservation Hold</span>
-                    <span className="font-semibold text-[#005A36] tabular-nums">
+                    <span className="font-semibold text-[#496344] tabular-nums">
                       {formatPrice(0)} Due Online
                     </span>
                   </div>
-                  <div className="flex justify-between items-baseline font-extrabold text-[#111827] pt-1 border-t border-[#005A36]/10 tabular-nums">
-                    <span>{isInquire ? 'Pricing' : 'Total Payable at Check-In'}</span>
-                    <span className="text-lg font-mono text-[#005A36]">
+                  <div className="flex justify-between items-baseline font-extrabold text-[#263e34] pt-1 border-t border-[#496344]/10 tabular-nums">
+                    <span>{isInquire ? 'Pricing' : 'Total Payable at Check In'}</span>
+                    <span className="text-lg font-mono text-[#496344]">
                       {isInquire
                         ? 'Custom Quote'
                         : formatPrice(selection.totalPrice, { includeCode: true })}
@@ -446,8 +446,8 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 text-xs text-[#4B5563]">
-                  <ShieldCheck className="w-4 h-4 text-[#005A36] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2.5 text-xs text-[#647067]">
+                  <ShieldCheck className="w-4 h-4 text-[#496344] shrink-0 mt-0.5" />
                   <span>
                     Direct dispatch support via WhatsApp at {WHATSAPP_NUMBER_DISPLAY}.
                   </span>
@@ -463,8 +463,8 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                   type="submit"
                   className={`w-full py-3.5 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer ${
                     isInquire
-                      ? 'text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20]'
-                      : 'text-white bg-[#005A36] hover:bg-[#00472A]'
+                      ? 'text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76]'
+                      : 'text-white bg-[#496344] hover:bg-[#3d5638]'
                   }`}
                 >
                   {isInquire

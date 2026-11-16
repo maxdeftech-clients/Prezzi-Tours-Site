@@ -37,27 +37,27 @@
   }
 
   --font-sans:
-    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --color-canvas: #fbfbf9;
+  --color-canvas: #fbfaf6;
   --color-surface: #ffffff;
-  --color-surface-muted: #f3f4f0;
-  --color-emerald-primary: #005a36;
-  --color-emerald-deep: #004025;
-  --color-emerald-hover: #00472a;
-  --color-gold-accent: #ffb800;
-  --color-turquoise-accent: #00a3c4;
-  --color-ink: #111827;
-  --color-ink-muted: #4b5563;
+  --color-surface-muted: #eef1e7;
+  --color-emerald-primary: #496344;
+  --color-emerald-deep: #344c35;
+  --color-emerald-hover: #3d5638;
+  --color-gold-accent: #e6c76d;
+  --color-turquoise-accent: #7c9870;
+  --color-ink: #263e34;
+  --color-ink-muted: #647067;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #fbfbf9;
-    color: #111827;
+    background-color: #fbfaf6;
+    color: #263e34;
     scroll-behavior: smooth;
   }
 
@@ -70,20 +70,20 @@
 
 .shadow-emerald-low {
   box-shadow:
-    0 2px 8px rgba(0, 90, 54, 0.04),
-    0 1px 2px rgba(17, 24, 39, 0.04);
+    0 2px 8px rgba(73, 99, 68, 0.04),
+    0 1px 2px rgba(38, 62, 52, 0.04);
 }
 
 .shadow-emerald-mid {
   box-shadow:
-    0 12px 24px -4px rgba(0, 90, 54, 0.08),
-    0 4px 8px -2px rgba(17, 24, 39, 0.04);
+    0 12px 24px -4px rgba(73, 99, 68, 0.08),
+    0 4px 8px -2px rgba(38, 62, 52, 0.04);
 }
 
 .shadow-emerald-high {
   box-shadow:
-    0 20px 40px -8px rgba(0, 90, 54, 0.16),
-    0 8px 16px -4px rgba(17, 24, 39, 0.06);
+    0 20px 40px -8px rgba(73, 99, 68, 0.16),
+    0 8px 16px -4px rgba(38, 62, 52, 0.06);
 }
 
 .glass-surface {
@@ -105,12 +105,34 @@
 .leaflet-popup-content-wrapper {
   border-radius: 0.75rem;
   box-shadow:
-    0 12px 24px -4px rgba(0, 90, 54, 0.14),
-    0 4px 8px -2px rgba(17, 24, 39, 0.06);
-  border: 1px solid rgba(0, 90, 54, 0.12);
+    0 12px 24px -4px rgba(73, 99, 68, 0.14),
+    0 4px 8px -2px rgba(38, 62, 52, 0.06);
+  border: 1px solid rgba(73, 99, 68, 0.12);
 }
 
 .leaflet-popup-content {
   margin: 12px 14px;
   font-family: var(--font-sans);
+}
+
+/* A quiet island atmosphere shared by every screen. Static gradients avoid
+   continuous painting and stay light on mobile GPUs. */
+.island-site-canvas {
+  background-color: #f7f7ee;
+  background-image:
+    radial-gradient(ellipse 85% 420px at 0% 260px, #cde9e4a6 0%, transparent 80%),
+    radial-gradient(ellipse 75% 480px at 100% 760px, #dce9cba6 0%, transparent 80%),
+    radial-gradient(ellipse 80% 440px at 5% 1250px, #e1eaf2a6 0%, transparent 80%),
+    radial-gradient(ellipse 70% 420px at 100% 1650px, #f1dfb980 0%, transparent 80%);
+  background-size: 100% 2000px;
+  background-repeat: repeat-y;
+}
+@media (max-width: 600px) {
+  .island-site-canvas {
+    background-image:
+      radial-gradient(ellipse 125% 350px at 0% 260px, #d1e9e3a6 0%, transparent 80%),
+      radial-gradient(ellipse 110% 400px at 100% 800px, #e0e9cda6 0%, transparent 80%),
+      radial-gradient(ellipse 120% 380px at 0% 1300px, #e0eaf2a6 0%, transparent 80%),
+      radial-gradient(ellipse 110% 360px at 100% 1700px, #f1e2c580 0%, transparent 80%);
+  }
 }

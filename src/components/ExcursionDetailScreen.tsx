@@ -158,7 +158,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
       },
       sections: [
         {
-          title: 'Step-by-Step Itinerary',
+          title: 'Step by Step Itinerary',
           items: tour.itinerary.map((step) => ({
             title: `${step.step}. ${step.title} (${step.time})`,
             detail: step.description,
@@ -207,7 +207,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#005A36] hover:text-[#004025] mb-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36] rounded-md px-1 -ml-1"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#496344] hover:text-[#344c35] mb-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] rounded-md px-1 -ml-1"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Activities</span>
@@ -222,7 +222,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
               {activeImage ? (
                 <div
                   onClick={() => setLightboxOpen(true)}
-                  className="relative aspect-[4/3] max-h-[520px] w-full rounded-3xl overflow-hidden bg-[#F3F4F0] shadow-emerald-mid border border-[#005A36]/10 cursor-zoom-in group"
+                  className="relative aspect-[4/3] max-h-[520px] w-full rounded-3xl overflow-hidden bg-[#eef1e7] shadow-emerald-mid border border-[#496344]/10 cursor-zoom-in group"
                 >
                   <img
                     src={activeImage}
@@ -246,7 +246,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none" />
                   <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4 text-white pointer-events-none">
                     <div>
-                      <span className="text-xs font-semibold text-[#FFB800] tracking-wide">
+                      <span className="text-xs font-semibold text-[#e6c76d] tracking-wide">
                         {tour.categoryLabel}
                       </span>
                       <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight mt-1">
@@ -256,14 +256,14 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#004025] via-[#005A36] to-[#003D4B] text-white shadow-emerald-mid">
-                  <span className="text-xs font-semibold text-[#FFB800] tracking-wide">
+                <div className="p-8 md:p-10 rounded-3xl bg-gradient-to-br from-[#344c35] via-[#496344] to-[#344c35] text-white shadow-emerald-mid">
+                  <span className="text-xs font-semibold text-[#e6c76d] tracking-wide">
                     {tour.categoryLabel}
                   </span>
                   <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mt-2">
                     {tour.title}
                   </h1>
-                  <p className="text-base text-[#D1FAE5] mt-2 max-w-2xl">{tour.subtitle}</p>
+                  <p className="text-base text-[#e4ecd9] mt-2 max-w-2xl">{tour.subtitle}</p>
                 </div>
               )}
 
@@ -276,7 +276,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                       onClick={() => setActiveImage(imgUrl)}
                       className={`w-24 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                         activeImage === imgUrl
-                          ? 'border-[#005A36] shadow-emerald-low'
+                          ? 'border-[#496344] shadow-emerald-low'
                           : 'border-transparent opacity-75 hover:opacity-100'
                       }`}
                     >
@@ -292,22 +292,22 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
             </div>
 
             {/* Clean Metadata Strip */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4 border-y border-[#005A36]/10 text-sm text-[#3F4942]">
-              <div className="inline-flex items-center gap-2 font-semibold text-[#111827] tabular-nums">
-                <Clock className="w-4 h-4 text-[#005A36]" />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4 border-y border-[#496344]/10 text-sm text-[#596951]">
+              <div className="inline-flex items-center gap-2 font-semibold text-[#263e34] tabular-nums">
+                <Clock className="w-4 h-4 text-[#496344]" />
                 <span>{tour.durationLabel}</span>
               </div>
               <div className="inline-flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#00A3C4]" />
+                <MapPin className="w-4 h-4 text-[#7c9870]" />
                 <span>Pickups: {tour.primaryPortLabel}</span>
               </div>
               <div className="inline-flex items-center gap-2 tabular-nums">
-                <Users className="w-4 h-4 text-[#005A36]" />
+                <Users className="w-4 h-4 text-[#496344]" />
                 <span>Max {tour.maxGroupSize} guests</span>
               </div>
               {reviewCount > 0 && reviewAverage !== null && (
-                <div className="inline-flex items-center gap-1.5 font-semibold text-[#111827] tabular-nums">
-                  <Star className="w-4 h-4 fill-[#FFB800] text-[#FFB800]" />
+                <div className="inline-flex items-center gap-1.5 font-semibold text-[#263e34] tabular-nums">
+                  <Star className="w-4 h-4 fill-[#e6c76d] text-[#e6c76d]" />
                   <span>
                     {reviewAverage.toFixed(1)} ({reviewCount}{' '}
                     {reviewCount === 1 ? 'review' : 'reviews'})
@@ -318,18 +318,18 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
 
             {/* Overview */}
             <section className="space-y-3">
-              <h2 className="text-2xl font-bold text-[#111827] tracking-tight">
+              <h2 className="text-2xl font-bold text-[#263e34] tracking-tight">
                 Activity Overview
               </h2>
-              <p className="text-base text-[#3F4942] leading-relaxed">{tour.overview}</p>
+              <p className="text-base text-[#596951] leading-relaxed">{tour.overview}</p>
               {tour.shipReturnGuaranteed && (
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#E6F5EE] border border-[#005A36]/15 mt-4">
-                  <ShieldCheck className="w-5 h-5 text-[#005A36] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-[#e7eddc] border border-[#496344]/15 mt-4">
+                  <ShieldCheck className="w-5 h-5 text-[#496344] shrink-0 mt-0.5" />
                   <div className="text-sm">
-                    <p className="font-bold text-[#004025]">
+                    <p className="font-bold text-[#344c35]">
                       Back-to-Ship On-Time Guarantee
                     </p>
-                    <p className="text-[#3F4942] mt-0.5">
+                    <p className="text-[#596951] mt-0.5">
                       Every port itinerary builds a safe return buffer before your cruise ship’s
                       all-aboard call. Need a combo? Message us at {WHATSAPP_NUMBER_DISPLAY}.
                     </p>
@@ -340,29 +340,29 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
 
             {/* Step-by-Step Itinerary */}
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[#111827] tracking-tight">
+              <h2 className="text-2xl font-bold text-[#263e34] tracking-tight">
                 Itinerary Timeline
               </h2>
               <div className="space-y-4">
                 {tour.itinerary.map((item) => (
                   <div
                     key={item.step}
-                    className="flex gap-4 p-5 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low"
+                    className="flex gap-4 p-5 rounded-2xl bg-white border border-[#496344]/10 shadow-emerald-low"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[#F3F4F0] text-[#005A36] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                    <div className="w-11 h-11 rounded-xl bg-[#eef1e7] text-[#496344] font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
                       {item.step}
                     </div>
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-mono font-semibold text-[#00A3C4] tabular-nums">
+                        <span className="text-xs font-mono font-semibold text-[#7c9870] tabular-nums">
                           {item.time}
                         </span>
-                        <span aria-hidden="true" className="text-[#9CA3AF]">
+                        <span aria-hidden="true" className="text-[#929b88]">
                           ·
                         </span>
-                        <h3 className="text-base font-bold text-[#111827]">{item.title}</h3>
+                        <h3 className="text-base font-bold text-[#263e34]">{item.title}</h3>
                       </div>
-                      <p className="text-sm text-[#4B5563] leading-relaxed">{item.description}</p>
+                      <p className="text-sm text-[#647067] leading-relaxed">{item.description}</p>
                     </div>
                   </div>
                 ))}
@@ -370,12 +370,12 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
             </section>
 
             {/* What's Included */}
-            <section className="p-6 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low">
-              <h3 className="text-lg font-bold text-[#111827] mb-4">What’s Included</h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#3F4942]">
+            <section className="p-6 rounded-2xl bg-white border border-[#496344]/10 shadow-emerald-low">
+              <h3 className="text-lg font-bold text-[#263e34] mb-4">What’s Included</h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#596951]">
                 {tour.included.map((inc) => (
                   <li key={inc} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#005A36] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#496344] shrink-0 mt-0.5" />
                     <span>{inc}</span>
                   </li>
                 ))}
@@ -398,22 +398,22 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
             <section className="space-y-5 pt-2">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold text-[#111827] tracking-tight">
+                  <h2 className="text-2xl font-bold text-[#263e34] tracking-tight">
                     Traveler Feedback
                   </h2>
-                  <p className="text-sm text-[#4B5563]">
+                  <p className="text-sm text-[#647067]">
                     {tour.reviews.length > 0
                       ? 'Verified guests who rode with Prezzi Tours'
                       : 'Verified guest reviews for this excursion will appear here.'}
                   </p>
                 </div>
                 {reviewCount > 0 && reviewAverage !== null && (
-                  <div className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-[#005A36]/10 shadow-emerald-low">
-                    <Star className="w-5 h-5 fill-[#FFB800] text-[#FFB800]" />
-                    <span className="text-xl font-extrabold text-[#111827] tabular-nums">
+                  <div className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-[#496344]/10 shadow-emerald-low">
+                    <Star className="w-5 h-5 fill-[#e6c76d] text-[#e6c76d]" />
+                    <span className="text-xl font-extrabold text-[#263e34] tabular-nums">
                       {reviewAverage.toFixed(1)}
                     </span>
-                    <span className="text-xs text-[#4B5563] tabular-nums">
+                    <span className="text-xs text-[#647067] tabular-nums">
                       / 5.0 ({reviewCount})
                     </span>
                   </div>
@@ -425,10 +425,10 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   {tour.reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="p-5 rounded-2xl bg-white border border-[#005A36]/10 shadow-emerald-low space-y-2.5"
+                      className="p-5 rounded-2xl bg-white border border-[#496344]/10 shadow-emerald-low space-y-2.5"
                     >
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#4B5563]">
-                        <span className="font-semibold text-[#005A36]">{rev.verifiedPort}</span>
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#647067]">
+                        <span className="font-semibold text-[#496344]">{rev.verifiedPort}</span>
                         <div className="flex items-center gap-2">
                           <span
                             className="inline-flex items-center gap-0.5"
@@ -439,7 +439,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                                 key={idx}
                                 className={`w-3.5 h-3.5 ${
                                   idx < Math.round(rev.rating)
-                                    ? 'fill-[#FFB800] text-[#FFB800]'
+                                    ? 'fill-[#e6c76d] text-[#e6c76d]'
                                     : 'text-[#D1D5DB]'
                                 }`}
                               />
@@ -448,21 +448,21 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                           <span>{rev.date}</span>
                         </div>
                       </div>
-                      <h4 className="font-bold text-[#111827] text-base">{rev.title}</h4>
-                      <p className="text-sm text-[#3F4942] leading-relaxed">{rev.comment}</p>
-                      <div className="pt-2 text-xs text-[#4B5563] font-medium">
+                      <h4 className="font-bold text-[#263e34] text-base">{rev.title}</h4>
+                      <p className="text-sm text-[#596951] leading-relaxed">{rev.comment}</p>
+                      <div className="pt-2 text-xs text-[#647067] font-medium">
                         {rev.author} · {rev.origin}
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="p-6 rounded-2xl bg-[#F3F4F0] border border-[#005A36]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-6 rounded-2xl bg-[#eef1e7] border border-[#496344]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-[#111827]">
+                    <p className="text-sm font-semibold text-[#263e34]">
                       No guest reviews added yet
                     </p>
-                    <p className="text-xs text-[#4B5563]">
+                    <p className="text-xs text-[#647067]">
                       Rode with Prezzitours recently? Send us your review so we can share your
                       experience with future guests.
                     </p>
@@ -470,7 +470,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenConcierge(tour.title)}
-                    className="px-4 py-2 text-xs font-semibold text-[#005A36] bg-white hover:bg-[#E6F5EE] border border-[#005A36]/20 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-[#496344] bg-white hover:bg-[#e7eddc] border border-[#496344]/20 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>Share Feedback</span>
@@ -482,41 +482,41 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
 
           {/* Right Sticky Booking Module (4 cols) */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24">
-            <div className="p-6 rounded-2xl bg-white border border-[#005A36]/15 shadow-emerald-mid space-y-5">
-              <div className="pb-4 border-b border-[#005A36]/10">
+            <div className="p-6 rounded-2xl bg-white border border-[#496344]/15 shadow-emerald-mid space-y-5">
+              <div className="pb-4 border-b border-[#496344]/10">
                 {tour.pricingType === 'fixed' ? (
                   <div className="flex items-baseline justify-between gap-2">
                     <div>
-                      <span className="text-xs text-[#4B5563] font-medium block">
+                      <span className="text-xs text-[#647067] font-medium block">
                         {isDunnsRiver ? 'Adult (Entry + Transport)' : 'Rate Per Person'}
                       </span>
                       <div className="flex items-baseline gap-1.5 mt-0.5">
-                        <span className="text-3xl font-extrabold text-[#111827] font-mono tabular-nums">
+                        <span className="text-3xl font-extrabold text-[#263e34] font-mono tabular-nums">
                           {formatPrice(tour.priceAdult)}
                         </span>
-                        <span className="text-sm text-[#4B5563]">{currency} pp</span>
+                        <span className="text-sm text-[#647067]">{currency} pp</span>
                       </div>
                     </div>
                     {isDunnsRiver && (
-                      <span className="text-xs font-bold text-[#005A36] text-right tabular-nums">
+                      <span className="text-xs font-bold text-[#496344] text-right tabular-nums">
                         Child (4–12): {formatPrice(tour.priceChild)} entry
                       </span>
                     )}
                     {isBirdSanctuary && (
-                      <span className="text-xs font-bold text-[#005A36] text-right">
+                      <span className="text-xs font-bold text-[#496344] text-right">
                         Kids &lt;5 Free
                       </span>
                     )}
                   </div>
                 ) : (
                   <div>
-                    <span className="text-xs font-semibold text-[#00A3C4] block">
+                    <span className="text-xs font-semibold text-[#7c9870] block">
                       Custom Departure Pricing
                     </span>
-                    <p className="text-2xl font-extrabold text-[#004025] mt-0.5">
+                    <p className="text-2xl font-extrabold text-[#344c35] mt-0.5">
                       Inquire About Price
                     </p>
-                    <p className="text-xs text-[#4B5563] mt-1">{tour.priceNote}</p>
+                    <p className="text-xs text-[#647067] mt-1">{tour.priceNote}</p>
                   </div>
                 )}
               </div>
@@ -525,18 +525,18 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
               <div>
                 <label
                   htmlFor="detail-date"
-                  className="block text-xs font-semibold text-[#111827] mb-1.5"
+                  className="block text-xs font-semibold text-[#263e34] mb-1.5"
                 >
                   Preferred Date
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-[#005A36] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Calendar className="w-4 h-4 text-[#496344] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="detail-date"
                     type="date"
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36] tabular-nums"
+                    className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344] tabular-nums"
                   />
                 </div>
               </div>
@@ -545,7 +545,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
               <div>
                 <label
                   htmlFor="detail-port"
-                  className="block text-xs font-semibold text-[#111827] mb-1.5"
+                  className="block text-xs font-semibold text-[#263e34] mb-1.5"
                 >
                   Pickup Port or Resort Zone
                 </label>
@@ -553,7 +553,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   id="detail-port"
                   value={selectedPort}
                   onChange={(e) => setSelectedPort(e.target.value)}
-                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                  className="w-full px-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                 >
                   {availablePortLabels.map((port) => (
                     <option key={port.id} value={port.id}>
@@ -567,15 +567,15 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-sm font-semibold text-[#111827] block">Adults</span>
-                    <span className="text-xs text-[#4B5563]">Ages 13+</span>
+                    <span className="text-sm font-semibold text-[#263e34] block">Adults</span>
+                    <span className="text-xs text-[#647067]">Ages 13+</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       aria-label="Decrease adults"
                       onClick={() => setAdults((a) => Math.max(1, a - 1))}
-                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                      className="w-8 h-8 rounded-lg border border-[#dfe3d9] flex items-center justify-center hover:bg-[#eef1e7] cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -588,7 +588,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                       onClick={() =>
                         setAdults((a) => (totalGuests < tour.maxGroupSize ? a + 1 : a))
                       }
-                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                      className="w-8 h-8 rounded-lg border border-[#dfe3d9] flex items-center justify-center hover:bg-[#eef1e7] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -597,10 +597,10 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-sm font-semibold text-[#111827] block">
-                      {isDunnsRiver ? 'Children (4–12 yrs)' : 'Children (5–12 yrs)'}
+                    <span className="text-sm font-semibold text-[#263e34] block">
+                      {isDunnsRiver ? 'Children (4 to 12 yrs)' : 'Children (5 to 12 yrs)'}
                     </span>
-                    <span className="text-xs text-[#4B5563] tabular-nums">
+                    <span className="text-xs text-[#647067] tabular-nums">
                       {isDunnsRiver
                         ? `${formatPrice(tour.priceChild)} park entry fee`
                         : tour.pricingType === 'fixed'
@@ -613,7 +613,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                       type="button"
                       aria-label="Decrease children"
                       onClick={() => setChildren((c) => Math.max(0, c - 1))}
-                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                      className="w-8 h-8 rounded-lg border border-[#dfe3d9] flex items-center justify-center hover:bg-[#eef1e7] cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -626,7 +626,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                       onClick={() =>
                         setChildren((c) => (totalGuests < tour.maxGroupSize ? c + 1 : c))
                       }
-                      className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                      className="w-8 h-8 rounded-lg border border-[#dfe3d9] flex items-center justify-center hover:bg-[#eef1e7] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -636,17 +636,17 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                 {isBirdSanctuary && (
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-sm font-semibold text-[#111827] block">
+                      <span className="text-sm font-semibold text-[#263e34] block">
                         Kids Under 5
                       </span>
-                      <span className="text-xs font-semibold text-[#005A36]">Free admission</span>
+                      <span className="text-xs font-semibold text-[#496344]">Free admission</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         aria-label="Decrease kids under 5"
                         onClick={() => setUnderFive((u) => Math.max(0, u - 1))}
-                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                        className="w-8 h-8 rounded-lg border border-[#dfe3d9] flex items-center justify-center hover:bg-[#eef1e7] cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -659,7 +659,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                         onClick={() =>
                           setUnderFive((u) => (totalGuests < tour.maxGroupSize ? u + 1 : u))
                         }
-                        className="w-8 h-8 rounded-lg border border-[#E5E7EB] flex items-center justify-center hover:bg-[#F3F4F0] cursor-pointer"
+                        className="w-8 h-8 rounded-lg border border-[#dfe3d9] flex items-center justify-center hover:bg-[#eef1e7] cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -670,15 +670,15 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
 
               {/* Price Summary */}
               {tour.pricingType === 'fixed' && (
-                <div className="pt-4 border-t border-[#005A36]/10 space-y-2">
-                  <div className="flex justify-between text-xs text-[#4B5563] tabular-nums">
+                <div className="pt-4 border-t border-[#496344]/10 space-y-2">
+                  <div className="flex justify-between text-xs text-[#647067] tabular-nums">
                     <span>
                       {adults} Adult{adults > 1 ? 's' : ''} × {formatPrice(tour.priceAdult)}
                     </span>
                     <span>{formatPrice(adults * tour.priceAdult)}</span>
                   </div>
                   {children > 0 && (
-                    <div className="flex justify-between text-xs text-[#4B5563] tabular-nums">
+                    <div className="flex justify-between text-xs text-[#647067] tabular-nums">
                       <span>
                         {children} Child{children > 1 ? 'ren' : ''} × {formatPrice(tour.priceChild)}
                       </span>
@@ -686,14 +686,14 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                     </div>
                   )}
                   {isBirdSanctuary && underFive > 0 && (
-                    <div className="flex justify-between text-xs text-[#005A36] tabular-nums">
+                    <div className="flex justify-between text-xs text-[#496344] tabular-nums">
                       <span>{underFive} Child (Under 5)</span>
                       <span>Free</span>
                     </div>
                   )}
-                  <div className="flex justify-between items-baseline pt-2 text-base font-extrabold text-[#111827] tabular-nums">
+                  <div className="flex justify-between items-baseline pt-2 text-base font-extrabold text-[#263e34] tabular-nums">
                     <span>Total Estimate</span>
-                    <span className="text-xl font-mono text-[#005A36]">
+                    <span className="text-xl font-mono text-[#496344]">
                       {formatPrice(totalPrice, { includeCode: true })}
                     </span>
                   </div>
@@ -705,10 +705,10 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                 <button
                   type="button"
                   onClick={handleReserve}
-                  className={`w-full py-3 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36] focus-visible:ring-offset-2 ${
+                  className={`w-full py-3 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] focus-visible:ring-offset-2 ${
                     tour.pricingType === 'fixed'
-                      ? 'text-white bg-[#005A36] hover:bg-[#00472A]'
-                      : 'text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20]'
+                      ? 'text-white bg-[#496344] hover:bg-[#3d5638]'
+                      : 'text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76]'
                   }`}
                 >
                   {tour.pricingType === 'fixed' ? 'Reserve Excursion' : 'Request Price Quote'}
@@ -716,7 +716,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenConcierge(tour.title)}
-                  className="w-full py-2.5 px-4 text-sm font-semibold text-[#005A36] bg-[#E6F5EE] hover:bg-[#D5EFE2] border border-[#005A36]/20 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 text-sm font-semibold text-[#496344] bg-[#e7eddc] hover:bg-[#e3ead8] border border-[#496344]/20 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp {WHATSAPP_NUMBER_DISPLAY}</span>
@@ -724,9 +724,9 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setPdfOpen(true)}
-                  className="w-full py-2.5 px-4 text-sm font-semibold text-[#111827] bg-[#F3F4F0] hover:bg-[#E5E7EB]/70 border border-[#005A36]/15 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 text-sm font-semibold text-[#263e34] bg-[#eef1e7] hover:bg-[#dfe3d9]/70 border border-[#496344]/15 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-[#005A36]" />
+                  <FileText className="w-4 h-4 text-[#496344]" />
                   <span>Preview &amp; Download PDF</span>
                 </button>
               </div>
@@ -736,12 +736,12 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
       </div>
 
       {/* Mobile Sticky Bottom Bar (<= 15% viewport height) */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-surface border-t border-[#005A36]/15 px-4 py-3 flex items-center justify-between gap-4 shadow-emerald-high">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-surface border-t border-[#496344]/15 px-4 py-3 flex items-center justify-between gap-4 shadow-emerald-high">
         <div>
-          <span className="text-xs text-[#4B5563] block tabular-nums">
+          <span className="text-xs text-[#647067] block tabular-nums">
             {totalGuests} guest{totalGuests > 1 ? 's' : ''} · {selectedDate}
           </span>
-          <span className="text-lg font-extrabold font-mono text-[#111827] tabular-nums">
+          <span className="text-lg font-extrabold font-mono text-[#263e34] tabular-nums">
             {tour.pricingType === 'fixed'
               ? formatPrice(totalPrice, { includeCode: true })
               : 'Inquire Price'}
@@ -750,7 +750,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
         <button
           type="button"
           onClick={handleReserve}
-          className="px-5 py-2.5 text-sm font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+          className="px-5 py-2.5 text-sm font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
         >
           {tour.pricingType === 'fixed' ? 'Reserve Now' : 'Inquire Price'}
         </button>

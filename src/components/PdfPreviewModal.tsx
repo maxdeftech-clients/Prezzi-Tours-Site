@@ -118,16 +118,16 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[92vh] bg-[#FBFBF9] rounded-2xl border border-[#005A36]/20 shadow-emerald-high flex flex-col overflow-hidden"
+        className="w-full max-w-4xl max-h-[92vh] bg-[#fbfaf6] rounded-2xl border border-[#496344]/20 shadow-emerald-high flex flex-col overflow-hidden"
       >
         {/* Top Modal Header */}
-        <div className="px-5 py-4 bg-white border-b border-[#005A36]/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 bg-white border-b border-[#496344]/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#005A36]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#496344]">
               <FileText className="w-4 h-4 shrink-0" />
               <span className="truncate">{data.documentTitle}</span>
             </div>
-            <h2 className="text-base sm:text-lg font-extrabold text-[#111827] truncate mt-0.5">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#263e34] truncate mt-0.5">
               {generated?.filename || data.filename}
             </h2>
           </div>
@@ -137,7 +137,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
             <div
               role="tablist"
               aria-label="Preview display mode"
-              className="inline-flex items-center p-0.5 bg-[#F3F4F0] rounded-lg border border-[#005A36]/10"
+              className="inline-flex items-center p-0.5 bg-[#eef1e7] rounded-lg border border-[#496344]/10"
             >
               <button
                 type="button"
@@ -146,8 +146,8 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                 onClick={() => setPreviewMode('sheet')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   previewMode === 'sheet'
-                    ? 'bg-white text-[#005A36] shadow-xs'
-                    : 'text-[#4B5563] hover:text-[#111827]'
+                    ? 'bg-white text-[#496344] shadow-xs'
+                    : 'text-[#647067] hover:text-[#263e34]'
                 }`}
               >
                 <Eye className="w-3.5 h-3.5" />
@@ -160,8 +160,8 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                 onClick={() => setPreviewMode('pdf')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   previewMode === 'pdf'
-                    ? 'bg-white text-[#005A36] shadow-xs'
-                    : 'text-[#4B5563] hover:text-[#111827]'
+                    ? 'bg-white text-[#496344] shadow-xs'
+                    : 'text-[#647067] hover:text-[#263e34]'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -173,7 +173,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
               type="button"
               aria-label="Close PDF preview"
               onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F3F4F0] flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-lg border border-[#dfe3d9] bg-white hover:bg-[#eef1e7] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -187,14 +187,14 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
               <iframe
                 src={blobUrl}
                 title={`Generated PDF preview for ${data.headline}`}
-                className="w-full h-[60vh] rounded-xl border border-[#005A36]/20 bg-white shadow-emerald-low"
+                className="w-full h-[60vh] rounded-xl border border-[#496344]/20 bg-white shadow-emerald-low"
               />
-              <p className="text-xs text-[#4B5563] text-center">
+              <p className="text-xs text-[#647067] text-center">
                 If your browser blocks inline PDF frames, switch to{' '}
                 <button
                   type="button"
                   onClick={() => setPreviewMode('sheet')}
-                  className="font-bold text-[#005A36] underline cursor-pointer"
+                  className="font-bold text-[#496344] underline cursor-pointer"
                 >
                   Document Preview
                 </button>{' '}
@@ -203,19 +203,19 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
             </div>
           ) : (
             /* Exact A4 Visual Sheet Preview */
-            <div className="max-w-[720px] mx-auto bg-white rounded-xl shadow-emerald-mid border border-[#005A36]/15 overflow-hidden">
+            <div className="max-w-[720px] mx-auto bg-white rounded-xl shadow-emerald-mid border border-[#496344]/15 overflow-hidden">
               {/* Emerald Header matching jsPDF */}
-              <div className="bg-[#004025] text-white px-6 py-5 border-b-4 border-[#FFB800] flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-[#344c35] text-white px-6 py-5 border-b-4 border-[#e6c76d] flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-extrabold tracking-tight">
                     PREZZI TOURS · JAMAICA
                   </h3>
-                  <p className="text-xs text-[#D1FAE5] mt-0.5">
+                  <p className="text-xs text-[#e4ecd9] mt-0.5">
                     Your Journey, Our Priority! · Licensed Island Excursions &amp; Transfers
                   </p>
                 </div>
                 <div className="text-left sm:text-right">
-                  <p className="text-xs font-bold text-[#FFB800] font-mono">
+                  <p className="text-xs font-bold text-[#e6c76d] font-mono">
                     WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
                   </p>
                   <p className="text-[11px] text-white/85 mt-0.5">{data.generatedDate}</p>
@@ -225,28 +225,28 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
               {/* A4 Body */}
               <div className="p-6 sm:p-8 space-y-6">
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#005A36]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#496344]">
                     {data.documentTitle}
                     {data.referenceCode ? ` · REF: ${data.referenceCode}` : ''}
                     {data.statusLabel ? ` · ${data.statusLabel}` : ''}
                   </p>
-                  <h4 className="text-2xl font-extrabold text-[#111827] leading-tight">
+                  <h4 className="text-2xl font-extrabold text-[#263e34] leading-tight">
                     {data.headline}
                   </h4>
                   {data.subheadline && (
-                    <p className="text-sm text-[#3F4942] leading-relaxed">{data.subheadline}</p>
+                    <p className="text-sm text-[#596951] leading-relaxed">{data.subheadline}</p>
                   )}
                 </div>
 
                 {/* Details Grid */}
                 {data.details.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#F3F4F0] border border-[#005A36]/10">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#eef1e7] border border-[#496344]/10">
                     {data.details.map((row) => (
                       <div key={row.label}>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#4B5563] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#647067] block">
                           {row.label}
                         </span>
-                        <span className="text-sm font-bold text-[#111827] tabular-nums">
+                        <span className="text-sm font-bold text-[#263e34] tabular-nums">
                           {row.value}
                         </span>
                       </div>
@@ -255,26 +255,26 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                 )}
 
                 {/* Pricing Summary */}
-                <div className="p-4 rounded-xl bg-[#E6F5EE] border border-[#005A36]/30 space-y-2">
+                <div className="p-4 rounded-xl bg-[#e7eddc] border border-[#496344]/30 space-y-2">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-extrabold text-[#004025]">
+                    <span className="text-sm font-extrabold text-[#344c35]">
                       {data.pricing.label}
                     </span>
-                    <span className="text-lg font-extrabold font-mono text-[#005A36] tabular-nums">
+                    <span className="text-lg font-extrabold font-mono text-[#496344] tabular-nums">
                       {data.pricing.totalLabel}
                     </span>
                   </div>
                   {data.pricing.breakdownLines.map((line) => (
                     <div
                       key={line.label}
-                      className="flex items-baseline justify-between gap-2 text-xs text-[#3F4942] tabular-nums"
+                      className="flex items-baseline justify-between gap-2 text-xs text-[#596951] tabular-nums"
                     >
                       <span>{line.label}</span>
                       <span className="font-semibold">{line.amount}</span>
                     </div>
                   ))}
                   {data.pricing.note && (
-                    <p className="text-[11px] italic text-[#7C5800] pt-1">
+                    <p className="text-[11px] italic text-[#786538] pt-1">
                       {data.pricing.note}
                     </p>
                   )}
@@ -285,7 +285,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                   if (section.items.length === 0) return null;
                   return (
                     <div key={section.title} className="space-y-2.5">
-                      <h5 className="text-sm font-extrabold text-[#004025] pb-1.5 border-b border-[#005A36]/15">
+                      <h5 className="text-sm font-extrabold text-[#344c35] pb-1.5 border-b border-[#496344]/15">
                         {section.title}
                       </h5>
                       <ul className="space-y-2">
@@ -300,27 +300,27 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                                 <span
                                   className={`mt-0.5 w-3.5 h-3.5 rounded-xs border flex items-center justify-center shrink-0 ${
                                     item.checked
-                                      ? 'bg-[#005A36] border-[#005A36] text-white'
-                                      : 'border-[#6B7280] bg-white'
+                                      ? 'bg-[#496344] border-[#496344] text-white'
+                                      : 'border-[#76816f] bg-white'
                                   }`}
                                 >
                                   {item.checked && <Check className="w-2.5 h-2.5" />}
                                 </span>
                               ) : (
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#005A36] shrink-0 mt-1.5" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#496344] shrink-0 mt-1.5" />
                               )}
                               <div className="space-y-0.5 min-w-0">
                                 <span
                                   className={`font-bold block ${
                                     hasCheckbox && item.checked
-                                      ? 'line-through text-[#4B5563]'
-                                      : 'text-[#111827]'
+                                      ? 'line-through text-[#647067]'
+                                      : 'text-[#263e34]'
                                   }`}
                                 >
                                   {item.title}
                                 </span>
                                 {item.detail && (
-                                  <span className="text-[#4B5563] block leading-relaxed">
+                                  <span className="text-[#647067] block leading-relaxed">
                                     {item.detail}
                                   </span>
                                 )}
@@ -333,7 +333,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                   );
                 })}
 
-                <div className="pt-4 border-t border-[#E5E7EB] text-[11px] text-[#6B7280] flex flex-wrap justify-between gap-2">
+                <div className="pt-4 border-t border-[#dfe3d9] text-[11px] text-[#76816f] flex flex-wrap justify-between gap-2">
                   <span>
                     Prezzi Tours Jamaica · Montego Bay · Ocho Rios · Falmouth · Negril
                   </span>
@@ -345,9 +345,9 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
         </div>
 
         {/* Sticky Footer Action Bar */}
-        <div className="px-5 py-4 bg-white border-t border-[#005A36]/10 space-y-2.5 shrink-0">
+        <div className="px-5 py-4 bg-white border-t border-[#496344]/10 space-y-2.5 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-xs text-[#647067]">
               {shareFeedback ||
                 'Preview your PDF above, download a copy, or send it to Prezzitours via WhatsApp.'}
             </p>
@@ -357,7 +357,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                 type="button"
                 onClick={triggerDownload}
                 disabled={!blobUrl}
-                className="px-4 py-2.5 text-xs font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="px-4 py-2.5 text-xs font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 {downloaded ? (
                   <Check className="w-4 h-4" />
@@ -371,7 +371,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                 <button
                   type="button"
                   onClick={handleNativeFileShare}
-                  className="px-4 py-2.5 text-xs font-bold text-[#005A36] bg-[#E6F5EE] hover:bg-[#D5EFE2] border border-[#005A36]/20 rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="px-4 py-2.5 text-xs font-bold text-[#496344] bg-[#e7eddc] hover:bg-[#e3ead8] border border-[#496344]/20 rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Share2 className="w-4 h-4" />
                   <span>Share PDF File</span>
@@ -388,7 +388,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                     `Downloaded ${generated?.filename || 'PDF'} — tap the attach icon in WhatsApp to send it.`
                   );
                 }}
-                className="px-4 py-2.5 text-xs font-bold text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20] rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2.5 text-xs font-bold text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76] rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Send PDF via WhatsApp</span>

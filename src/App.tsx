@@ -239,7 +239,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBFBF9] text-[#111827]">
+    <div className="island-site-canvas min-h-screen flex flex-col text-[#263e34]">
       <Navbar
         activeScreen={activeScreen}
         bookingCount={bookings.length + charters.length}
@@ -276,16 +276,16 @@ export default function App() {
                       alt="Prezzi Tours emblem"
                       className="h-11 w-auto object-contain shrink-0"
                     />
-                    <span className="text-sm font-bold text-[#005A36]">
+                    <span className="text-sm font-bold text-[#496344]">
                       Your Journey, Our Priority! · Montego Bay & Islandwide
                     </span>
                   </div>
 
-                  <h1 className="text-4xl md:text-5xl font-extrabold text-[#111827] tracking-[-0.03em] leading-[1.12]">
+                  <h1 className="text-4xl md:text-5xl font-extrabold text-[#263e34] tracking-[-0.03em] leading-[1.12]">
                     Discover the Best of Jamaica with Prezzitours
                   </h1>
 
-                  <p className="text-base md:text-lg text-[#3F4942] leading-relaxed max-w-xl">
+                  <p className="text-base md:text-lg text-[#596951] leading-relaxed max-w-xl">
                     Relax, enjoy, we’ll take you there. Explore Dunn’s River Falls, ATV trails,
                     Bamboo River Rafting, Blue Hole, Jet Cars, Dolphin Cove, Bob Marley 9 Miles,
                     and custom island combos.
@@ -299,7 +299,7 @@ export default function App() {
                           .getElementById('excursions-grid')
                           ?.scrollIntoView({ behavior: 'smooth' })
                       }
-                      className="px-6 py-3 text-sm font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36] focus-visible:ring-offset-2"
+                      className="px-6 py-3 text-sm font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] focus-visible:ring-offset-2"
                     >
                       <span>Browse All {TOURS.length} Activities</span>
                       <ArrowRight className="w-4 h-4" />
@@ -308,7 +308,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleNavigate('charters')}
-                      className="px-5 py-3 text-sm font-bold text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20] rounded-lg transition-colors cursor-pointer"
+                      className="px-5 py-3 text-sm font-bold text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76] rounded-lg transition-colors cursor-pointer"
                     >
                       Build a Custom Combo
                     </button>
@@ -316,7 +316,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setPosterOpen(true)}
-                      className="px-4 py-3 text-sm font-semibold text-[#005A36] bg-white hover:bg-[#E6F5EE] border border-[#005A36]/20 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
+                      className="px-4 py-3 text-sm font-semibold text-[#496344] bg-white hover:bg-[#e7eddc] border border-[#496344]/20 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
                     >
                       <FileImage className="w-4 h-4" />
                       <span>View Flyer</span>
@@ -332,25 +332,25 @@ export default function App() {
                         currency === 'USD' ? 'Jamaican Dollars (JMD)' : 'US Dollars (USD)'
                       }`}
                       aria-pressed={currency === 'JMD'}
-                      className="px-3.5 py-2 text-xs font-bold rounded-lg border border-[#005A36]/20 bg-white hover:bg-[#E6F5EE] text-[#111827] inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36]"
+                      className="px-3.5 py-2 text-xs font-bold rounded-lg border border-[#496344]/20 bg-white hover:bg-[#e7eddc] text-[#263e34] inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344]"
                     >
-                      <ArrowLeftRight className="w-3.5 h-3.5 text-[#005A36]" />
+                      <ArrowLeftRight className="w-3.5 h-3.5 text-[#496344]" />
                       <span>Currency:</span>
                       <span
-                        className={currency === 'USD' ? 'text-[#005A36]' : 'text-[#6B7280]'}
+                        className={currency === 'USD' ? 'text-[#496344]' : 'text-[#76816f]'}
                       >
                         USD ($)
                       </span>
-                      <span className="text-[#9CA3AF]" aria-hidden="true">
+                      <span className="text-[#929b88]" aria-hidden="true">
                         /
                       </span>
                       <span
-                        className={currency === 'JMD' ? 'text-[#005A36]' : 'text-[#6B7280]'}
+                        className={currency === 'JMD' ? 'text-[#496344]' : 'text-[#76816f]'}
                       >
                         JMD (J$)
                       </span>
                     </button>
-                    <span className="text-xs text-[#4B5563] tabular-nums">
+                    <span className="text-xs text-[#647067] tabular-nums">
                       {currency === 'JMD'
                         ? `JMD estimate (1 USD ≈ J$${exchangeRate})`
                         : 'Switch between USD & JMD rates'}
@@ -358,11 +358,11 @@ export default function App() {
                   </div>
 
                   {/* Quiet Trust Line (Unboxed) */}
-                  <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#4B5563]">
+                  <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#647067]">
                     {overallReviews.count > 0 && overallReviews.average !== null && (
                       <>
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#111827] tabular-nums">
-                          <Star className="w-3.5 h-3.5 fill-[#FFB800] text-[#FFB800]" />
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#263e34] tabular-nums">
+                          <Star className="w-3.5 h-3.5 fill-[#e6c76d] text-[#e6c76d]" />
                           {overallReviews.average.toFixed(1)} / 5.0 ({overallReviews.count}{' '}
                           {overallReviews.count === 1 ? 'Review' : 'Reviews'})
                         </span>
@@ -373,7 +373,7 @@ export default function App() {
                       href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono font-semibold text-[#005A36] hover:underline"
+                      className="font-mono font-semibold text-[#496344] hover:underline"
                     >
                       WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
                     </a>
@@ -388,7 +388,7 @@ export default function App() {
                     <div
                       role="tablist"
                       aria-label="Hero showcase view"
-                      className="inline-flex items-center gap-1 p-1 bg-[#F3F4F0] rounded-xl"
+                      className="inline-flex items-center gap-1 p-1 bg-[#eef1e7] rounded-xl"
                     >
                       <button
                         type="button"
@@ -397,11 +397,11 @@ export default function App() {
                         onClick={() => setHeroMediaMode('video')}
                         className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           heroMediaMode === 'video'
-                            ? 'bg-white text-[#111827] shadow-emerald-low'
-                            : 'text-[#4B5563] hover:text-[#111827]'
+                            ? 'bg-white text-[#263e34] shadow-emerald-low'
+                            : 'text-[#647067] hover:text-[#263e34]'
                         }`}
                       >
-                        <Film className="w-3.5 h-3.5 text-[#005A36]" />
+                        <Film className="w-3.5 h-3.5 text-[#496344]" />
                         <span>Jamaica Reel (WebM)</span>
                       </button>
                       <button
@@ -411,15 +411,15 @@ export default function App() {
                         onClick={() => setHeroMediaMode('mosaic')}
                         className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           heroMediaMode === 'mosaic'
-                            ? 'bg-white text-[#111827] shadow-emerald-low'
-                            : 'text-[#4B5563] hover:text-[#111827]'
+                            ? 'bg-white text-[#263e34] shadow-emerald-low'
+                            : 'text-[#647067] hover:text-[#263e34]'
                         }`}
                       >
-                        <Images className="w-3.5 h-3.5 text-[#00A3C4]" />
+                        <Images className="w-3.5 h-3.5 text-[#7c9870]" />
                         <span>Photo Mosaic</span>
                       </button>
                     </div>
-                    <span className="text-xs text-[#4B5563] hidden sm:inline">
+                    <span className="text-xs text-[#647067] hidden sm:inline">
                       All 19 excursion views
                     </span>
                   </div>
@@ -430,7 +430,7 @@ export default function App() {
                     <div className="grid grid-cols-2 gap-3 min-h-[320px] lg:min-h-[420px] flex-1">
                       <div
                         onClick={() => handleOpenTourDetail(TOURS[0])}
-                        className="relative rounded-2xl overflow-hidden shadow-emerald-mid border border-[#005A36]/10 cursor-pointer group"
+                        className="relative rounded-2xl overflow-hidden shadow-emerald-mid border border-[#496344]/10 cursor-pointer group"
                       >
                         <img
                           src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.09_PM_6b4192a8.jpeg"
@@ -438,7 +438,7 @@ export default function App() {
                           className="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.03] transition-transform duration-300"
                         />
                         <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 via-black/30 to-transparent text-white">
-                          <span className="text-[11px] font-bold text-[#FFB800] block tabular-nums">
+                          <span className="text-[11px] font-bold text-[#e6c76d] block tabular-nums">
                             {formatPrice(100, { includeCode: true })} Adult
                           </span>
                           <span className="text-sm font-bold">Dunn’s River Falls</span>
@@ -448,7 +448,7 @@ export default function App() {
                       <div className="grid grid-rows-2 gap-3">
                         <div
                           onClick={() => handleOpenTourDetail(TOURS[6])}
-                          className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#005A36]/10 cursor-pointer group"
+                          className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#496344]/10 cursor-pointer group"
                         >
                           <img
                             src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.51.51_PM_407fb346.jpeg"
@@ -456,7 +456,7 @@ export default function App() {
                             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                           />
                           <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 via-black/25 to-transparent text-white">
-                            <span className="text-[11px] font-bold text-[#FFB800] block">
+                            <span className="text-[11px] font-bold text-[#e6c76d] block">
                               Inquire Price
                             </span>
                             <span className="text-xs font-bold">Jet Car Experience</span>
@@ -466,7 +466,7 @@ export default function App() {
                         <div className="grid grid-cols-2 gap-3">
                           <div
                             onClick={() => handleOpenTourDetail(TOURS[2])}
-                            className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#005A36]/10 cursor-pointer group"
+                            className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#496344]/10 cursor-pointer group"
                           >
                             <img
                               src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.54.45_PM_4af5991f.jpeg"
@@ -482,11 +482,11 @@ export default function App() {
 
                           <div
                             onClick={() => handleOpenTourDetail(TOURS[1])}
-                            className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#005A36]/10 cursor-pointer group"
+                            className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#496344]/10 cursor-pointer group"
                           >
                             <img
                               src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.53.47_PM_f3027268.jpeg"
-                              alt="ATV Off-Road Adventure in Jamaica"
+                              alt="ATV Off Road Adventure in Jamaica"
                               className="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.03] transition-transform duration-300"
                             />
                             <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 to-transparent text-white">
@@ -512,24 +512,24 @@ export default function App() {
               />
 
               {/* Full-width Quick Search & Port Availability Bar below Hero Split */}
-              <div className="mt-6 p-4 md:p-5 rounded-2xl glass-surface border border-[#005A36]/15 shadow-emerald-mid">
+              <div className="mt-6 p-4 md:p-5 rounded-2xl glass-surface border border-[#496344]/15 shadow-emerald-mid">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                   <div className="md:col-span-4">
                     <label
                       htmlFor="hero-search"
-                      className="block text-xs font-semibold text-[#111827] mb-1.5"
+                      className="block text-xs font-semibold text-[#263e34] mb-1.5"
                     >
                       Search Activity or Sight
                     </label>
                     <div className="relative">
-                      <Search className="w-4 h-4 text-[#005A36] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Search className="w-4 h-4 text-[#496344] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="hero-search"
                         type="text"
                         placeholder="ATV, Dunn's River, Jet Car, Bob Marley, Dolphin..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                       />
                     </div>
                   </div>
@@ -537,12 +537,12 @@ export default function App() {
                   <div className="md:col-span-3">
                     <label
                       htmlFor="hero-port"
-                      className="block text-xs font-semibold text-[#111827] mb-1.5"
+                      className="block text-xs font-semibold text-[#263e34] mb-1.5"
                     >
                       Cruise Port or Resort Zone
                     </label>
                     <div className="relative">
-                      <MapPin className="w-4 h-4 text-[#00A3C4] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <MapPin className="w-4 h-4 text-[#7c9870] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
                         id="hero-port"
                         value={selectedPort}
@@ -554,7 +554,7 @@ export default function App() {
                             setTipsDrawerOpen(true);
                           }
                         }}
-                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                       >
                         {PORT_OPTIONS.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -568,18 +568,18 @@ export default function App() {
                   <div className="md:col-span-3">
                     <label
                       htmlFor="hero-date"
-                      className="block text-xs font-semibold text-[#111827] mb-1.5"
+                      className="block text-xs font-semibold text-[#263e34] mb-1.5"
                     >
                       Preferred Date
                     </label>
                     <div className="relative">
-                      <Calendar className="w-4 h-4 text-[#005A36] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Calendar className="w-4 h-4 text-[#496344] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         id="hero-date"
                         type="date"
                         value={selectedDate}
                         onChange={(e) => setSelectedDate(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36] tabular-nums"
+                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344] tabular-nums"
                       />
                     </div>
                   </div>
@@ -592,7 +592,7 @@ export default function App() {
                           .getElementById('excursions-grid')
                           ?.scrollIntoView({ behavior: 'smooth' })
                       }
-                      className="w-full py-2.5 px-4 text-sm font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-2.5 px-4 text-sm font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg transition-colors cursor-pointer"
                     >
                       Find Tours
                     </button>
@@ -600,8 +600,8 @@ export default function App() {
                 </div>
 
                 {/* Context-Aware Pro-Traveler Tips Trigger Strip */}
-                <div className="mt-3 pt-3 border-t border-[#005A36]/10 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-[#4B5563]">
+                <div className="mt-3 pt-3 border-t border-[#496344]/10 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs text-[#647067]">
                     {selectedPort === 'all'
                       ? 'Select a port or resort zone above to get tailored packing & timing tips.'
                       : `Viewing ${
@@ -611,9 +611,9 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setTipsDrawerOpen(true)}
-                    className="px-3.5 py-1.5 text-xs font-bold text-[#004025] bg-[#E6F5EE] hover:bg-[#D1FAE5] border border-[#005A36]/20 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36]"
+                    className="px-3.5 py-1.5 text-xs font-bold text-[#344c35] bg-[#e7eddc] hover:bg-[#e4ecd9] border border-[#496344]/20 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344]"
                   >
-                    <Lightbulb className="w-3.5 h-3.5 text-[#FFB800] fill-[#FFB800]" />
+                    <Lightbulb className="w-3.5 h-3.5 text-[#e6c76d] fill-[#e6c76d]" />
                     <span>
                       Pro-Traveler Tips:{' '}
                       {selectedPort === 'all'
@@ -632,10 +632,10 @@ export default function App() {
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#111827] tracking-tight">
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#263e34] tracking-tight">
                     Jamaica Excursions & Activities
                   </h2>
-                  <p className="text-sm text-[#4B5563] mt-1 tabular-nums">
+                  <p className="text-sm text-[#647067] mt-1 tabular-nums">
                     Showing {filteredTours.length} of {TOURS.length} activities · Book fixed rates
                     or inquire for custom group pricing
                   </p>
@@ -643,8 +643,8 @@ export default function App() {
 
                 {/* Sort Select */}
                 <div className="flex items-center gap-2 self-start md:self-auto">
-                  <SlidersHorizontal className="w-4 h-4 text-[#4B5563]" />
-                  <label htmlFor="sort-select" className="text-xs font-semibold text-[#4B5563]">
+                  <SlidersHorizontal className="w-4 h-4 text-[#647067]" />
+                  <label htmlFor="sort-select" className="text-xs font-semibold text-[#647067]">
                     Sort:
                   </label>
                   <select
@@ -653,7 +653,7 @@ export default function App() {
                     onChange={(e) =>
                       setSortBy(e.target.value as 'popular' | 'price-low' | 'duration-short')
                     }
-                    className="px-3 py-1.5 text-xs font-semibold bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    className="px-3 py-1.5 text-xs font-semibold bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                   >
                     <option value="popular">Featured Order</option>
                     <option value="price-low">Fixed Price: Low to High</option>
@@ -673,8 +673,8 @@ export default function App() {
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-[#005A36] text-white shadow-emerald-low'
-                          : 'bg-white text-[#111827] border border-[#E5E7EB] hover:border-[#005A36]/40'
+                          ? 'bg-[#496344] text-white shadow-emerald-low'
+                          : 'bg-white text-[#263e34] border border-[#dfe3d9] hover:border-[#496344]/40'
                       }`}
                     >
                       {active ? '✓ ' : ''}
@@ -686,11 +686,11 @@ export default function App() {
 
               {/* 3-Column Grid */}
               {filteredTours.length === 0 ? (
-                <div className="p-10 rounded-2xl bg-white border border-[#005A36]/10 text-center space-y-3">
-                  <p className="text-base font-bold text-[#111827]">
+                <div className="p-10 rounded-2xl bg-white border border-[#496344]/10 text-center space-y-3">
+                  <p className="text-base font-bold text-[#263e34]">
                     No activities match those exact filters.
                   </p>
-                  <p className="text-sm text-[#4B5563]">
+                  <p className="text-sm text-[#647067]">
                     Try clearing your search keyword or switching to All Departure Ports.
                   </p>
                   <button
@@ -700,7 +700,7 @@ export default function App() {
                       setSelectedCategory('all');
                       setSelectedPort('all');
                     }}
-                    className="px-4 py-2 text-xs font-bold text-white bg-[#005A36] rounded-lg cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold text-white bg-[#496344] rounded-lg cursor-pointer"
                   >
                     Reset Filters
                   </button>
@@ -727,13 +727,13 @@ export default function App() {
             >
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
                 <div>
-                  <span className="text-xs font-bold text-[#005A36] tracking-wide">
+                  <span className="text-xs font-bold text-[#496344] tracking-wide">
                     Islandwide Coverage
                   </span>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#111827] tracking-tight mt-1">
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-[#263e34] tracking-tight mt-1">
                     Excursion Pickup Points Across the Four Main Regions
                   </h2>
-                  <p className="text-sm text-[#4B5563] mt-1">
+                  <p className="text-sm text-[#647067] mt-1">
                     Explore hotel corridors and cruise ship meeting gates in Negril, Montego Bay,
                     Falmouth, and Ocho Rios.
                   </p>
@@ -741,7 +741,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleNavigate('ports')}
-                  className="text-xs font-bold text-[#005A36] hover:underline inline-flex items-center gap-1 self-start md:self-auto cursor-pointer"
+                  className="text-xs font-bold text-[#496344] hover:underline inline-flex items-center gap-1 self-start md:self-auto cursor-pointer"
                 >
                   <span>Full Ports &amp; Drive Times Guide</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -778,18 +778,18 @@ export default function App() {
 
             {/* Custom Combos, Nightlife & Hospitality Band */}
             <section className="max-w-[1280px] mx-auto px-4 md:px-8 py-12">
-              <div className="p-8 md:p-10 rounded-3xl bg-[#004025] text-white grid grid-cols-1 md:grid-cols-3 gap-8 shadow-emerald-mid">
+              <div className="p-8 md:p-10 rounded-3xl bg-[#344c35] text-white grid grid-cols-1 md:grid-cols-3 gap-8 shadow-emerald-mid">
                 <div className="space-y-2.5">
-                  <Sparkles className="w-6 h-6 text-[#FFB800]" />
+                  <Sparkles className="w-6 h-6 text-[#e6c76d]" />
                   <h3 className="text-lg font-bold">Any Excursion Combos</h3>
-                  <p className="text-sm text-[#D1FAE5] leading-relaxed">
+                  <p className="text-sm text-[#e4ecd9] leading-relaxed">
                     Want to pair Dunn’s River Falls + Blue Hole, ATV + Bamboo Rafting, or Jet Car +
                     Rick’s Café? Build any combo and inquire for bundled pricing.
                   </p>
                   <button
                     type="button"
                     onClick={() => handleNavigate('charters')}
-                    className="text-xs font-bold text-[#FFB800] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-[#e6c76d] hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Build Your Custom Combo</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -797,9 +797,9 @@ export default function App() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <Moon className="w-6 h-6 text-[#54CEF1]" />
+                  <Moon className="w-6 h-6 text-[#c1cd98]" />
                   <h3 className="text-lg font-bold">Nightlife & Evening Rides</h3>
-                  <p className="text-sm text-[#D1FAE5] leading-relaxed">
+                  <p className="text-sm text-[#e4ecd9] leading-relaxed">
                     Pair Mystic Luminous Lagoon ({formatPrice(75)} pp) with Montego Bay Hip Strip,
                     Pier 1, or Rick’s Café sunset nightlife with a dedicated standby driver.
                   </p>
@@ -809,7 +809,7 @@ export default function App() {
                       setConciergeTourPrefill('Jamaica Nightlife & VIP Transfers');
                       setConciergeOpen(true);
                     }}
-                    className="text-xs font-bold text-[#54CEF1] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-[#c1cd98] hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Inquire About Nightlife</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -817,9 +817,9 @@ export default function App() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <ShieldCheck className="w-6 h-6 text-[#FFB800]" />
+                  <ShieldCheck className="w-6 h-6 text-[#e6c76d]" />
                   <h3 className="text-lg font-bold">Call or WhatsApp Dispatch</h3>
-                  <p className="text-sm text-[#D1FAE5] leading-relaxed">
+                  <p className="text-sm text-[#e4ecd9] leading-relaxed">
                     Direct Montego Bay coordination for cruise piers & resorts. Need a quote for
                     Horseback Riding, Mystic Mountain, Dolphin Cove, or 9 Miles?
                   </p>
@@ -827,7 +827,7 @@ export default function App() {
                     href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-bold text-[#FFB800] hover:underline inline-flex items-center gap-1.5"
+                    className="text-xs font-bold text-[#e6c76d] hover:underline inline-flex items-center gap-1.5"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp {WHATSAPP_NUMBER_DISPLAY}</span>
@@ -905,8 +905,8 @@ export default function App() {
       </main>
 
       {/* Quiet Footer */}
-      {activeScreen !== 'home' && <footer className="border-t border-[#005A36]/10 bg-white mt-12">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-8 space-y-5 text-xs text-[#4B5563]">
+      {activeScreen !== 'home' && <footer className="border-t border-[#496344]/10 bg-white mt-12">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-8 space-y-5 text-xs text-[#647067]">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <img
@@ -915,7 +915,7 @@ export default function App() {
                 className="h-9 w-auto object-contain shrink-0"
               />
               <div className="space-y-0.5">
-                <span className="text-sm font-extrabold text-[#004025] block">Prezzi Tours</span>
+                <span className="text-sm font-extrabold text-[#344c35] block">Prezzi Tours</span>
                 <span>
                   Montego Bay · Ocho Rios · Falmouth · Negril · WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
                 </span>
@@ -925,69 +925,69 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleNavigate('excursions')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Excursions
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('charters')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Combos & Charters
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('ports')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Ports & Pickups
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('bookings')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 My Bookings
               </button>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#005A36]/10 flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-4 border-t border-[#496344]/10 flex flex-wrap items-center justify-between gap-4">
             <span>© 2026 Prezzi Tours Jamaica · Licensed Ground Transport & Guided Excursions</span>
             <div className="flex flex-wrap items-center gap-5 font-medium">
               <button
                 type="button"
                 onClick={() => handleOpenPolicy('refund')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Refund Policy
               </button>
               <button
                 type="button"
                 onClick={() => handleOpenPolicy('terms')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Terms of Service
               </button>
               <button
                 type="button"
                 onClick={() => handleOpenPolicy('safety')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Safety Policy
               </button>
               <button
                 type="button"
                 onClick={() => handleOpenPolicy('privacy')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Privacy Policy
               </button>
               <button
                 type="button"
                 onClick={() => handleOpenPolicy('child')}
-                className="hover:text-[#005A36] cursor-pointer"
+                className="hover:text-[#496344] cursor-pointer"
               >
                 Child & Accessibility
               </button>
@@ -1009,7 +1009,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-md w-full bg-white rounded-2xl overflow-hidden shadow-emerald-high"
           >
-            <div className="px-4 py-3 bg-[#004025] text-white flex items-center justify-between">
+            <div className="px-4 py-3 bg-[#344c35] text-white flex items-center justify-between">
               <span className="text-sm font-bold">Prezzitours Official Poster</span>
               <button
                 type="button"
@@ -1023,7 +1023,7 @@ export default function App() {
             <img
               src={POSTER_IMAGE_PATH}
               alt="Prezzitours Jamaica Excursions and Activities Poster"
-              className="w-full max-h-[80vh] object-contain bg-[#004025]"
+              className="w-full max-h-[80vh] object-contain bg-[#344c35]"
             />
           </div>
         </div>

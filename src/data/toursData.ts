@@ -46,8 +46,8 @@ export const TOURS: Tour[] = [
     pricingType: 'fixed',
     priceAdult: 100,
     priceChild: 17,
-    priceNote: 'Includes park entry fee & round-trip transportation',
-    childPolicyNote: 'Children (4–12 yrs): USD $17 entry fee',
+    priceNote: 'Includes park entry fee & round trip transportation',
+    childPolicyNote: 'Children (4 to 12 yrs): USD $17 entry fee',
     durationHours: 4.5,
     durationLabel: '4.5 hrs',
     ports: ['ocho-rios', 'montego-bay', 'falmouth'],
@@ -56,12 +56,12 @@ export const TOURS: Tour[] = [
     difficulty: 'Moderate',
     shipReturnGuaranteed: true,
     overview:
-      "Experience Jamaica's world-famous cascading waterfall in Ocho Rios. Your USD $100 adult rate covers round-trip air-conditioned transportation from your hotel or cruise port plus official Dunn's River Falls park admission.",
+      "Experience Jamaica's world famous cascading waterfall in Ocho Rios. Your USD $100 adult rate covers round trip air conditioned transportation from your hotel or cruise port plus official Dunn's River Falls park admission.",
     included: [
       "Official Dunn's River Falls park admission ticket",
-      'Round-trip air-conditioned private or small-group transportation',
+      'Round trip air conditioned private or small group transportation',
       'Licensed waterfall guide & secure dry storage guidance',
-      'Children (4–12 yrs) billed at USD $17 entry fee',
+      'Children (4 to 12 yrs) billed at USD $17 entry fee',
     ],
     whatToBring: [
       'Water shoes with rubber grip (available at park entrance)',
@@ -93,7 +93,7 @@ export const TOURS: Tour[] = [
   {
     id: 'atv-adventure',
     slug: 'atv-adventure-jamaica',
-    title: 'ATV Off-Road Adventure',
+    title: 'ATV Off Road Adventure',
     subtitle: 'Ride rugged rainforest trails and scenic hillside tracks through authentic Jamaican terrain.',
     category: 'thrill',
     categoryLabel: 'ATV, Jet Car & Thrill',
@@ -112,14 +112,14 @@ export const TOURS: Tour[] = [
     difficulty: 'Active',
     shipReturnGuaranteed: true,
     overview:
-      'Take the handlebars on a powerful 4x4 ATV and carve through red-dirt mountain trails, tropical groves, and rural village paths with an experienced trail lead. Ask us about adding zipline or bamboo rafting combos!',
+      'Take the handlebars on a powerful 4x4 ATV and carve through red dirt mountain trails, tropical groves, and rural village paths with an experienced trail lead. Ask us about adding zipline or bamboo rafting combos!',
     included: [
-      'Round-trip hotel or cruise port transportation',
+      'Round trip hotel or cruise port transportation',
       '4x4 automatic ATV & safety helmet briefing',
       'Experienced lead and tail trail guides',
     ],
     whatToBring: [
-      'Closed-toe sneakers or trail shoes',
+      'Closed toe sneakers or trail shoes',
       'Clothes you do not mind getting dusty or muddy',
       'Sunglasses or bandana',
     ],
@@ -167,9 +167,9 @@ export const TOURS: Tour[] = [
     difficulty: 'Relaxed',
     shipReturnGuaranteed: true,
     overview:
-      'Sit back on a traditional 30-foot bamboo raft poled gently down Jamaica’s serene emerald riverways. Enjoy soothing river views, limestone massages (optional), and laid-back island hospitality.',
+      'Sit back on a traditional 30-foot bamboo raft poled gently down Jamaica’s serene emerald riverways. Enjoy soothing river views, limestone massages (optional), and laid back island hospitality.',
     included: [
-      'Round-trip air-conditioned transfer',
+      'Round trip air conditioned transfer',
       'Handcrafted bamboo raft & licensed river captain',
       'Riverside welcome & heritage commentary',
     ],
@@ -194,7 +194,7 @@ export const TOURS: Tour[] = [
         step: '03',
         time: '12:15 PM',
         title: 'Return Transfer',
-        description: 'Relaxed drop-off back at your hotel or port gate.',
+        description: 'Relaxed drop off back at your hotel or port gate.',
       },
     ],
     reviews: [],
@@ -203,7 +203,7 @@ export const TOURS: Tour[] = [
     id: 'blue-hole-secret-falls',
     slug: 'blue-hole-secret-falls',
     title: 'Blue Hole & Secret Falls',
-    subtitle: 'Swim in mineral-rich turquoise pools, swing on jungle ropes, and explore hidden cascades.',
+    subtitle: 'Swim in mineral rich turquoise pools, swing on jungle ropes, and explore hidden cascades.',
     category: 'waterfalls',
     categoryLabel: 'Waterfalls & Rivers',
     highlightLabel: 'USD $100 pp',
@@ -222,7 +222,7 @@ export const TOURS: Tour[] = [
     overview:
       'Tucked high in the lush hills of St. Ann, the Blue Hole (Island Gully Falls) offers natural turquoise swimming holes, Tarzan rope swings, gentle cliff jumps, and cave exploration with a local guide.',
     included: [
-      'Round-trip hotel or cruise port pickup',
+      'Round trip hotel or cruise port pickup',
       'Blue Hole admission & private local swim guide',
       'Chilled bottled water',
     ],
@@ -241,7 +241,7 @@ export const TOURS: Tour[] = [
         step: '02',
         time: '09:45 AM',
         title: 'Blue Hole Pools & Secret Falls',
-        description: 'Swim, rope-swing, and hike along upper and lower cascades.',
+        description: 'Swim, rope swing, and hike along upper and lower cascades.',
       },
       {
         step: '03',
@@ -256,7 +256,7 @@ export const TOURS: Tour[] = [
     id: 'bird-sanctuary-adventure',
     slug: 'bird-sanctuary-adventure-tour',
     title: 'Bird Sanctuary Adventure Tour',
-    subtitle: 'Hand-feed vibrant Jamaican hummingbirds in lush hillside botanical gardens.',
+    subtitle: 'Hand feed vibrant Jamaican hummingbirds in lush hillside botanical gardens.',
     category: 'culture',
     categoryLabel: 'Bob Marley & Heritage',
     highlightLabel: 'USD $100 pp · Kids <5 Free',
@@ -274,9 +274,9 @@ export const TOURS: Tour[] = [
     difficulty: 'Relaxed',
     shipReturnGuaranteed: true,
     overview:
-      'Step into a peaceful tropical sanctuary just outside Montego Bay where Jamaica’s national bird—the streamer-tail Doctor Bird—along with grassquits and doves perch right on your fingertip to sip nectar.',
+      'Step into a peaceful tropical sanctuary just outside Montego Bay where Jamaica’s national bird, the streamer tail Doctor Bird, along with grassquits and doves perch right on your fingertip to sip nectar.',
     included: [
-      'Round-trip air-conditioned pickup & drop-off',
+      'Round trip air conditioned pickup & drop off',
       'Sanctuary admission & nectar feeding bottle',
       'Kids under 5 years old join free of charge',
     ],
@@ -329,7 +329,7 @@ export const TOURS: Tour[] = [
     overview:
       'Witness one of nature’s rarest wonders after sunset. Swim or dip your hands into the warm brackish waters of Falmouth’s Luminous Lagoon as microscopic dinoflagellates shimmer bright neon blue around you.',
     included: [
-      'Round-trip evening resort transportation',
+      'Round trip evening resort transportation',
       'Lagoon boat admission & captain',
       'Complimentary welcome drink & life jackets',
     ],
@@ -348,12 +348,12 @@ export const TOURS: Tour[] = [
         step: '02',
         time: '06:45 PM',
         title: 'Bioluminescent Boat & Swim',
-        description: 'Cruise into dark waters and swim in shimmering electric-blue ripples.',
+        description: 'Cruise into dark waters and swim in shimmering electric blue ripples.',
       },
       {
         step: '03',
         time: '08:45 PM',
-        title: 'Return Drop-Off',
+        title: 'Return Drop Off',
         description: 'Direct ride straight back to your hotel lobby.',
       },
     ],
@@ -363,7 +363,7 @@ export const TOURS: Tour[] = [
     id: 'jet-car-jamaica',
     slug: 'jet-car-ocean-experience',
     title: 'Jet Car Ocean Experience',
-    subtitle: 'Cruise across crystal-clear Caribbean waters behind the wheel of a luxury watercraft car.',
+    subtitle: 'Cruise across crystal clear Caribbean waters behind the wheel of a luxury watercraft car.',
     category: 'thrill',
     categoryLabel: 'ATV, Jet Car & Thrill',
     highlightLabel: 'Inquire for Price',
@@ -381,11 +381,11 @@ export const TOURS: Tour[] = [
     difficulty: 'Active',
     shipReturnGuaranteed: true,
     overview:
-      'Turn heads along the Caribbean coastline in a high-performance yellow or pink Aqua Jet Car. Perfect for couples, birthday celebrations, and unforgettable coastal photoshoots—message Prezzitours for live session availability and pricing.',
+      'Turn heads along the Caribbean coastline in a high performance yellow or pink Aqua Jet Car. Perfect for couples, birthday celebrations, and unforgettable coastal photoshoots, message Prezzitours for live session availability and pricing.',
     included: [
-      'Round-trip transportation to the beachfront launch bay',
+      'Round trip transportation to the beachfront launch bay',
       'Safety orientation & life vests',
-      'Instructor escort boat & photo-op pause',
+      'Instructor escort boat & photo op pause',
     ],
     whatToBring: [
       'Swimwear & sunglasses',
@@ -396,7 +396,7 @@ export const TOURS: Tour[] = [
         step: '01',
         time: 'Flexible',
         title: 'Resort or Port Pickup',
-        description: 'Transfer to the beachfront water-sports bay.',
+        description: 'Transfer to the beachfront water sports bay.',
       },
       {
         step: '02',
@@ -429,9 +429,9 @@ export const TOURS: Tour[] = [
     difficulty: 'Relaxed',
     shipReturnGuaranteed: true,
     overview:
-      'Saddle up with gentle, well-cared-for horses along coastal trails before riding barefoot right into the turquoise sea. Ideal for beginners and experienced riders alike—inquire for current per-person rates from your resort or port.',
+      'Saddle up with gentle, well cared for horses along coastal trails before riding barefoot right into the turquoise sea. Ideal for beginners and experienced riders alike, inquire for current per person rates from your resort or port.',
     included: [
-      'Round-trip air-conditioned transportation',
+      'Round trip air conditioned transportation',
       'Matched horse & experienced equestrian wrangler',
       'Beach & ocean swim trail',
     ],
@@ -477,9 +477,9 @@ export const TOURS: Tour[] = [
     difficulty: 'Moderate',
     shipReturnGuaranteed: true,
     overview:
-      'Glide 700 feet above Ocho Rios aboard the Sky Explorer chairlift, race gravity-driven bobsled tracks inspired by Jamaica’s Olympic team, and enjoy mountaintop infinity pool views. Inquire for package options.',
+      'Glide 700 feet above Ocho Rios aboard the Sky Explorer chairlift, race gravity driven bobsled tracks inspired by Jamaica’s Olympic team, and enjoy mountaintop infinity pool views. Inquire for package options.',
     included: [
-      'Round-trip transport from cruise ship or hotel',
+      'Round trip transport from cruise ship or hotel',
       'Custom Mystic Mountain pass coordination (Sky Explorer, Bobsled, Zipline)',
     ],
     whatToBring: [
@@ -506,7 +506,7 @@ export const TOURS: Tour[] = [
     id: 'dolphin-cove',
     slug: 'dolphin-cove-encounter',
     title: 'Dolphin Cove',
-    subtitle: 'Swim, play, and share an unforgettable close-up encounter with friendly bottlenose dolphins.',
+    subtitle: 'Swim, play, and share an unforgettable close up encounter with friendly bottlenose dolphins.',
     category: 'marine',
     categoryLabel: 'Beach, Reef & Dolphin',
     highlightLabel: 'Inquire for Price',
@@ -526,7 +526,7 @@ export const TOURS: Tour[] = [
     overview:
       'Spend the day at Jamaica’s marine attraction swimming alongside dolphins in a natural sea lagoon, exploring the Jungle Trail, and relaxing on white sand beaches. Inquire for Touch, Swim Adventure, or Royal Swim pricing.',
     included: [
-      'Round-trip air-conditioned transportation',
+      'Round trip air conditioned transportation',
       'Coordinated entry time slots with Dolphin Cove',
       'Guaranteed timely return for cruise passengers',
     ],
@@ -572,9 +572,9 @@ export const TOURS: Tour[] = [
     difficulty: 'Relaxed',
     shipReturnGuaranteed: true,
     overview:
-      'Journey through the scenic hills of St. Ann Parish to Nine Mile—where reggae legend Bob Marley was born and laid to rest. Walk Mt. Zion Rock and hear live acoustic stories from Rastafarian guides.',
+      'Journey through the scenic hills of St. Ann Parish to Nine Mile, where reggae legend Bob Marley was born and laid to rest. Walk Mt. Zion Rock and hear live acoustic stories from Rastafarian guides.',
     included: [
-      'Round-trip scenic mountain transport',
+      'Round trip scenic mountain transport',
       'Coordinated entry with official Nine Mile cultural guides',
     ],
     whatToBring: [
@@ -619,9 +619,9 @@ export const TOURS: Tour[] = [
     difficulty: 'Relaxed',
     shipReturnGuaranteed: false,
     overview:
-      'Travel across the island to Kingston’s famed 56 Hope Road—Bob Marley’s former residence, rehearsal yard, and recording studio preserved with original gold records, stage outfits, and theater screenings.',
+      'Travel across the island to Kingston’s famed 56 Hope Road, Bob Marley’s former residence, rehearsal yard, and recording studio preserved with original gold records, stage outfits, and theater screenings.',
     included: [
-      'Private air-conditioned round-trip highway transport',
+      'Private air conditioned round trip highway transport',
       'Optional lunch stop at Devon House or Kingston waterfront',
     ],
     whatToBring: [
@@ -632,8 +632,8 @@ export const TOURS: Tour[] = [
       {
         step: '01',
         time: '08:00 AM',
-        title: 'Resort Pickup & Cross-Island Drive',
-        description: 'Relaxed private drive across Jamaica’s scenic north-south highway.',
+        title: 'Resort Pickup & Cross Island Drive',
+        description: 'Relaxed private drive across Jamaica’s scenic north south highway.',
       },
       {
         step: '02',
@@ -648,7 +648,7 @@ export const TOURS: Tour[] = [
     id: 'ricks-cafe-seven-mile',
     slug: 'ricks-cafe-seven-mile-beach',
     title: "Rick's Café & Seven Mile Beach",
-    subtitle: 'White-sand relaxation in Negril paired with iconic West End cliff diving at sunset.',
+    subtitle: 'White sand relaxation in Negril paired with iconic West End cliff diving at sunset.',
     category: 'marine',
     categoryLabel: 'Beach, Reef & Dolphin',
     highlightLabel: 'Inquire for Price',
@@ -673,7 +673,7 @@ export const TOURS: Tour[] = [
     overview:
       "Spend your afternoon lounging on Negril’s powdery Seven Mile Beach before heading up to the famous West End cliffs at Rick’s Café for live reggae rhythms, cliff jumpers, and Jamaica’s finest ocean sunset.",
     included: [
-      'Round-trip air-conditioned coastal transport',
+      'Round trip air conditioned coastal transport',
       'Flexible timing between Seven Mile Beach and Rick’s Café',
     ],
     whatToBring: [
@@ -691,7 +691,7 @@ export const TOURS: Tour[] = [
         step: '02',
         time: '01:30 PM',
         title: 'Seven Mile Beach Swim & Lunch',
-        description: 'Unwind on calm turquoise waters and powder-soft sand.',
+        description: 'Unwind on calm turquoise waters and powder soft sand.',
       },
       {
         step: '03',
@@ -725,10 +725,10 @@ export const TOURS: Tour[] = [
     overview:
       'Step aboard a spacious sailing catamaran with open bar, tropical fruit, sanitized snorkel gear, and upbeat island music as you cruise over crystal Caribbean reefs.',
     included: [
-      'Round-trip transport to boarding pier',
+      'Round trip transport to boarding pier',
       'Snorkel gear & onboard beverages',
     ],
-    whatToBring: ['Swimwear, sunglasses & reef-safe sunscreen'],
+    whatToBring: ['Swimwear, sunglasses & reef safe sunscreen'],
     itinerary: [
       {
         step: '01',
@@ -748,8 +748,8 @@ export const TOURS: Tour[] = [
   {
     id: 'jamwest-motorsports',
     slug: 'jamwest-motorsports-adventure',
-    title: 'Jamwest Motorsports (Go-Karting & More)',
-    subtitle: 'High-speed go-kart racing, ATV trails, and adventure park thrills near Negril.',
+    title: 'Jamwest Motorsports (Go Karting & More)',
+    subtitle: 'High speed go kart racing, ATV trails, and adventure park thrills near Negril.',
     category: 'thrill',
     categoryLabel: 'ATV, Jet Car & Thrill',
     highlightLabel: 'Inquire for Price',
@@ -758,7 +758,7 @@ export const TOURS: Tour[] = [
     pricingType: 'inquire',
     priceAdult: 0,
     priceChild: 0,
-    priceNote: 'Inquire about the price · Go-Karting, Zipline & Safari',
+    priceNote: 'Inquire about the price · Go Karting, Zipline & Safari',
     durationHours: 4.5,
     durationLabel: '4.5 hrs',
     ports: ['negril', 'montego-bay'],
@@ -767,9 +767,9 @@ export const TOURS: Tour[] = [
     difficulty: 'Active',
     shipReturnGuaranteed: true,
     overview:
-      'Compete on the Caribbean’s premier go-kart circuit or stack ATV, zipline, and mineral bath experiences at Jamwest Adventure Park.',
-    included: ['Round-trip transport & adventure pass coordination'],
-    whatToBring: ['Closed-toe shoes & swimwear'],
+      'Compete on the Caribbean’s premier go kart circuit or stack ATV, zipline, and mineral bath experiences at Jamwest Adventure Park.',
+    included: ['Round trip transport & adventure pass coordination'],
+    whatToBring: ['Closed toe shoes & swimwear'],
     itinerary: [
       {
         step: '01',
@@ -780,7 +780,7 @@ export const TOURS: Tour[] = [
       {
         step: '02',
         time: '10:15 AM',
-        title: 'Go-Kart Heats & Park Add-ons',
+        title: 'Go Kart Heats & Park Add ons',
         description: 'Hit the asphalt track and enjoy optional park combos.',
       },
     ],
@@ -790,7 +790,7 @@ export const TOURS: Tour[] = [
     id: 'rose-hall-great-house',
     slug: 'rose-hall-great-house',
     title: 'Rose Hall Great House',
-    subtitle: 'Step inside Montego Bay’s restored 18th-century Georgian mansion overlooking the sea.',
+    subtitle: 'Step inside Montego Bay’s restored 18th century Georgian mansion overlooking the sea.',
     category: 'culture',
     categoryLabel: 'Bob Marley & Heritage',
     highlightLabel: 'Inquire for Price',
@@ -807,8 +807,8 @@ export const TOURS: Tour[] = [
     difficulty: 'Relaxed',
     shipReturnGuaranteed: true,
     overview:
-      'Explore manicured seaside lawns, period antiques, and the storied legends of Annie Palmer at Montego Bay’s iconic Rose Hall Great House—available as a daytime history walk or spine-tingling evening tour.',
-    included: ['Round-trip resort or port transfer & tour coordination'],
+      'Explore manicured seaside lawns, period antiques, and the storied legends of Annie Palmer at Montego Bay’s iconic Rose Hall Great House, available as a daytime history walk or spine tingling evening tour.',
+    included: ['Round trip resort or port transfer & tour coordination'],
     whatToBring: ['Comfortable walking shoes & camera'],
     itinerary: [
       {
@@ -824,7 +824,7 @@ export const TOURS: Tour[] = [
     id: 'jamaica-nightlife',
     slug: 'jamaica-nightlife-experience',
     title: 'Jamaica Nightlife & VIP Transfers',
-    subtitle: 'Safe, round-trip late-night transportation to Montego Bay Hip Strip, Pier 1, and live music spots.',
+    subtitle: 'Safe, round trip late night transportation to Montego Bay Hip Strip, Pier 1, and live music spots.',
     category: 'nightlife',
     categoryLabel: 'Lagoon & Nightlife',
     highlightLabel: 'Inquire for Price',
@@ -832,7 +832,7 @@ export const TOURS: Tour[] = [
     pricingType: 'inquire',
     priceAdult: 0,
     priceChild: 0,
-    priceNote: 'Inquire about the price · Dedicated wait-and-return driver',
+    priceNote: 'Inquire about the price · Dedicated wait and return driver',
     durationHours: 4,
     durationLabel: 'Evening / Flexible',
     ports: ['montego-bay', 'ocho-rios', 'negril'],
@@ -841,12 +841,12 @@ export const TOURS: Tour[] = [
     difficulty: 'Relaxed',
     shipReturnGuaranteed: false,
     overview:
-      'Experience authentic Jamaican reggae nights, beachfront lounges, Pier 1 Fridays, or local street-food stops with a dedicated Prezzitours driver waiting for you until you are ready to head back to your hotel.',
+      'Experience authentic Jamaican reggae nights, beachfront lounges, Pier 1 Fridays, or local street food stops with a dedicated Prezzitours driver waiting for you until you are ready to head back to your hotel.',
     included: [
-      'Private door-to-door evening transportation',
-      'Dedicated standby driver—no waiting for taxis late at night',
+      'Private door to door evening transportation',
+      'Dedicated standby driver, no waiting for taxis late at night',
     ],
-    whatToBring: ['Smart-casual evening wear & ID'],
+    whatToBring: ['Smart casual evening wear & ID'],
     itinerary: [
       {
         step: '01',
@@ -908,9 +908,9 @@ export const PORT_HUBS: PortHub[] = [
     region: 'St. James Parish · Prezzitours HQ',
     terminalName: 'Montego Bay Cruise Terminal, MBJ Airport & Resort Corridor',
     pickupWindow: 'Exact lobby or pier pickup confirmed via WhatsApp',
-    meetingPoint: 'Main Resort Porte-Cochère or Cruise Terminal Gate B',
+    meetingPoint: 'Main Resort Porte Cochère or Cruise Terminal Gate B',
     highlights: [
-      'Prezzitours home base — fastest dispatch across Rose Hall & Hip Strip',
+      'Prezzitours home base, fastest dispatch across Rose Hall & Hip Strip',
       'Easy access to Bamboo Rafting, Bird Sanctuary & Luminous Lagoon',
       'Private transfers to Negril, Ocho Rios & Kingston',
     ],
@@ -928,7 +928,7 @@ export const PORT_HUBS: PortHub[] = [
     name: 'Ocho Rios',
     region: 'St. Ann Parish',
     terminalName: 'Ocho Rios Cruise Terminal & Reynold’s Pier',
-    pickupWindow: '15–30 mins after ship clearance',
+    pickupWindow: '15 to 30 mins after ship clearance',
     meetingPoint: 'Independent Tour Operator Courtyard (Prezzitours Sign)',
     highlights: [
       "10 minutes from Dunn's River Falls & Mystic Mountain",
@@ -974,7 +974,7 @@ export const PORT_HUBS: PortHub[] = [
     meetingPoint: 'Your Resort Front Lobby or Beachfront Dock',
     highlights: [
       "Minutes from Rick's Café cliff diving & Seven Mile Beach",
-      'Quick drive to Jamwest Motorsports Go-Karting',
+      'Quick drive to Jamwest Motorsports Go Karting',
       'Catamaran reef sails & Jet Car sessions',
     ],
     transferTimes: [
@@ -998,22 +998,22 @@ export const CHARTER_TIERS: CharterTier[] = [
     durationLabel: 'Flexible Full Day',
     features: [
       "Pair any 2+ activities (e.g., Dunn's River + Blue Hole, ATV + Bamboo Rafting)",
-      'Save on bundled round-trip private transportation',
+      'Save on bundled round trip private transportation',
       'Instant WhatsApp quote from Prezzitours (+1 876-790-1243)',
     ],
   },
   {
     id: 'sprinter-vip',
-    name: 'Private Island Van & Driver-Guide',
-    vehicleType: 'Air-Conditioned Private Vehicle',
-    capacityLabel: '1–12 Guests',
+    name: 'Private Island Van & Driver Guide',
+    vehicleType: 'Air Conditioned Private Vehicle',
+    capacityLabel: '1 to 12 Guests',
     maxPassengers: 12,
     baseRate: 0,
     durationLabel: 'Custom Hours',
     features: [
       'Direct pickup at Montego Bay, Ocho Rios, Falmouth, or Negril',
       'Guaranteed timely cruise ship return buffer',
-      'Add local food stops, shopping, or nightlife wait-and-return',
+      'Add local food stops, shopping, or nightlife wait and return',
     ],
   },
   {
@@ -1041,15 +1041,15 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Pickups & Ports',
     question: 'Where do pickups take place for cruise ships, hotels, and villas?',
     answer:
-      'We pick up directly at Montego Bay (including MBJ Airport and all Rose Hall/Hip Strip resorts), Ocho Rios Cruise Terminal & Reynold’s Pier, Historic Falmouth Cruise Port, and Negril Seven Mile Beach resorts. Your driver meets you at the main resort lobby or the Independent Tour Operator Pavilion inside port gates—exact pickup time and driver details are confirmed via WhatsApp (1876-790-1243).',
+      'We pick up directly at Montego Bay (including MBJ Airport and all Rose Hall/Hip Strip resorts), Ocho Rios Cruise Terminal & Reynold’s Pier, Historic Falmouth Cruise Port, and Negril Seven Mile Beach resorts. Your driver meets you at the main resort lobby or the Independent Tour Operator Pavilion inside port gates, exact pickup time and driver details are confirmed via WhatsApp (1876-790-1243).',
   },
   {
     id: 'faq-ship-return',
     category: 'pickups',
     categoryLabel: 'Pickups & Ports',
-    question: 'Do cruise port excursions guarantee on-time return to the ship?',
+    question: 'Do cruise port excursions guarantee on time return to the ship?',
     answer:
-      'Yes. All daytime port excursions—including Dunn’s River Falls, ATV Off-Road, Bamboo River Rafting, Blue Hole, Dolphin Cove, and 9 Miles—schedule departure 15–30 minutes after ship clearance and build a safe return buffer before your vessel’s all-aboard call. Evening tours such as Mystic Luminous Lagoon and full-day Kingston trips are best suited for resort guests or overnight port stays.',
+      'Yes. All daytime port excursions, including Dunn’s River Falls, ATV Off Road, Bamboo River Rafting, Blue Hole, Dolphin Cove, and 9 Miles, schedule departure 15 to 30 minutes after ship clearance and build a safe return buffer before your vessel’s all aboard call. Evening tours such as Mystic Luminous Lagoon and full day Kingston trips are best suited for resort guests or overnight port stays.',
   },
   {
     id: 'faq-fixed-vs-inquire',
@@ -1057,7 +1057,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Payments & Pricing',
     question: 'How do fixed-rate excursions differ from "Inquire About Price" activities?',
     answer:
-      'Published fixed-rate excursions include Dunn’s River Falls ($100 per adult with entry fee & transport; children 4–12 pay $17 entry fee), ATV ($150 pp), Bamboo River Rafting ($100 pp), Blue Hole ($100 pp), Bird Sanctuary ($100 pp; kids under 5 free), and Mystic Luminous Lagoon ($75 pp). Inquiry-only activities—such as Jet Car, Horseback Riding, Mystic Mountain, Dolphin Cove, Rick’s Café, Catamaran Cruise, Bob Marley 9 Miles & Museum, Jamwest, Rose Hall, and Nightlife—are quoted transparently based on your pickup zone, group size, and activity tier.',
+      'Published fixed rate excursions include Dunn’s River Falls ($100 per adult with entry fee & transport; children 4 to 12 pay $17 entry fee), ATV ($150 pp), Bamboo River Rafting ($100 pp), Blue Hole ($100 pp), Bird Sanctuary ($100 pp; kids under 5 free), and Mystic Luminous Lagoon ($75 pp). Inquiry only activities, such as Jet Car, Horseback Riding, Mystic Mountain, Dolphin Cove, Rick’s Café, Catamaran Cruise, Bob Marley 9 Miles & Museum, Jamwest, Rose Hall, and Nightlife, are quoted transparently based on your pickup zone, group size, and activity tier.',
   },
   {
     id: 'faq-payment-process',
@@ -1065,7 +1065,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Payments & Pricing',
     question: 'How do payments work, and does the Combo Calculator include inquiry items?',
     answer:
-      'When you build a combo in Combos & Charters, the Estimated Combo Bill calculates published fixed-price activities automatically and clearly lists any selected inquiry-only activities separately as excluded from the estimated total. After submitting your booking or combo request, our Montego Bay dispatch team sends your finalized quote and payment/deposit confirmation directly on WhatsApp.',
+      'When you build a combo in Combos & Charters, the Estimated Combo Bill calculates published fixed price activities automatically and clearly lists any selected inquiry only activities separately as excluded from the estimated total. After submitting your booking or combo request, our Montego Bay dispatch team sends your finalized quote and payment/deposit confirmation directly on WhatsApp.',
   },
   {
     id: 'faq-child-policies',
@@ -1073,7 +1073,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Activity Policies',
     question: 'What are the child rates and age policies across activities?',
     answer:
-      'At Dunn’s River Falls, children ages 4–12 pay only the USD $17 park entry fee when accompanying adults. On the Bird Sanctuary Adventure Tour, children under 5 years old enter completely free. For ATV, Jet Car, Horseback Riding, and Dolphin Cove, minimum age or height guidelines apply for safety—let us know your kids’ ages when inquiring so we match the best options.',
+      'At Dunn’s River Falls, children ages 4 to 12 pay only the USD $17 park entry fee when accompanying adults. On the Bird Sanctuary Adventure Tour, children under 5 years old enter completely free. For ATV, Jet Car, Horseback Riding, and Dolphin Cove, minimum age or height guidelines apply for safety, let us know your kids’ ages when inquiring so we match the best options.',
   },
   {
     id: 'faq-custom-combos-changes',
@@ -1081,7 +1081,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Activity Policies',
     question: 'Can we combine multiple excursions or adjust plans for weather or ship delays?',
     answer:
-      'Yes—you can pair any two or more activities (for example, Dunn’s River + Blue Hole, ATV + Bamboo Rafting, or Jet Car + Rick’s Café) in a single private ride to save on bundled transportation. If your cruise ship itinerary shifts or tropical weather affects an outdoor activity, message 1876-790-1243 on WhatsApp as early as possible and we will reschedule or adjust stops cleanly.',
+      'Yes, you can pair any two or more activities (for example, Dunn’s River + Blue Hole, ATV + Bamboo Rafting, or Jet Car + Rick’s Café) in a single private ride to save on bundled transportation. If your cruise ship itinerary shifts or tropical weather affects an outdoor activity, message 1876-790-1243 on WhatsApp as early as possible and we will reschedule or adjust stops cleanly.',
   },
 ];
 
@@ -1092,17 +1092,17 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
     shortLabel: 'Ocho Rios',
     regionTag: 'St. Ann Parish · Waterfalls, Blue Hole & 9 Miles',
     summary:
-      'Home to Jamaica’s signature wet-and-dry climbs—Dunn’s River Falls, Blue Hole, Mystic Mountain, Dolphin Cove, and mountain drives to 9 Miles.',
+      'Home to Jamaica’s signature wet and dry climbs, Dunn’s River Falls, Blue Hole, Mystic Mountain, Dolphin Cove, and mountain drives to 9 Miles.',
     packingEssentials: [
-      'Closed-toe rubber-grip water shoes are a must for Dunn’s River Falls wet limestone steps and Blue Hole river rocks.',
-      'Bring a dry change of clothes and a quick-dry towel if pairing Dunn’s River Falls with Mystic Mountain Bobsled or 9 Miles.',
+      'Closed toe rubber grip water shoes are a must for Dunn’s River Falls wet limestone steps and Blue Hole river rocks.',
+      'Bring a dry change of clothes and a quick dry towel if pairing Dunn’s River Falls with Mystic Mountain Bobsled or 9 Miles.',
       'Pack a waterproof phone pouch with neck lanyard plus biodegradable sunscreen (required at Dolphin Cove; remove jewelry before swimming).',
-      'Carry a light outer layer for 9 Miles Bob Marley tours—the St. Ann mountains sit noticeably cooler than the bayfront.',
+      'Carry a light outer layer for 9 Miles Bob Marley tours, the St. Ann mountains sit noticeably cooler than the bayfront.',
     ],
     timingAndPortAdvice: [
-      'Step off the cruise ship within 15–30 minutes of clearance to climb Dunn’s River Falls ahead of large afternoon coach crowds.',
-      'Combining Dunn’s River Falls + Blue Hole takes ~5.5 hours; Prezzitours keeps a safe return buffer before all-aboard call.',
-      'Ocho Rios Cruise Terminal and Reynold’s Pier sit just 8–10 minutes from Dunn’s River, Mystic Mountain, and Dolphin Cove.',
+      'Step off the cruise ship within 15 to 30 minutes of clearance to climb Dunn’s River Falls ahead of large afternoon coach crowds.',
+      'Combining Dunn’s River Falls + Blue Hole takes ~5.5 hours; Prezzitours keeps a safe return buffer before all aboard call.',
+      'Ocho Rios Cruise Terminal and Reynold’s Pier sit just 8 to 10 minutes from Dunn’s River, Mystic Mountain, and Dolphin Cove.',
     ],
     excursionNotes: [
       {
@@ -1113,7 +1113,7 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
       {
         tourId: 'blue-hole-secret-falls',
         title: 'Blue Hole & Secret Falls',
-        tip: 'Natural mineral pools run refreshing and deep—secure water shoes help on muddy hillside paths between upper and lower falls.',
+        tip: 'Natural mineral pools run refreshing and deep, secure water shoes help on muddy hillside paths between upper and lower falls.',
       },
       {
         tourId: 'nine-miles-bob-marley',
@@ -1130,13 +1130,13 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
     summary:
       'Step from Historic Falmouth Cruise Port straight into Georgian stone streets, tranquil Martha Brae bamboo rafting, or glowing evening waters.',
     packingEssentials: [
-      'Breathable cotton clothes, wide-brim hat, and comfortable walking sneakers for Falmouth’s sunlit Georgian courthouse & market squares.',
-      'Wear swimwear under light shorts or a sundress for Martha Brae Bamboo Rafting—most guests dip their feet or swim mid-drift.',
+      'Breathable cotton clothes, wide brim hat, and comfortable walking sneakers for Falmouth’s sunlit Georgian courthouse & market squares.',
+      'Wear swimwear under light shorts or a sundress for Martha Brae Bamboo Rafting, most guests dip their feet or swim mid drift.',
       'Pack light bug spray and a dry towel for evening Luminous Lagoon boat tours, though wait to apply heavy spray until after swimming.',
-      'Keep small USD bills ($5–$10) handy for artisan crafts, fresh jelly coconuts, or optional riverbank limestone massages.',
+      'Keep small USD bills ($5, $10) handy for artisan crafts, fresh jelly coconuts, or optional riverbank limestone massages.',
     ],
     timingAndPortAdvice: [
-      'Martha Brae Bamboo Rafting sits only 15 minutes inland—easy to pair with a morning Falmouth heritage stroll even on tighter port calls.',
+      'Martha Brae Bamboo Rafting sits only 15 minutes inland, easy to pair with a morning Falmouth heritage stroll even on tighter port calls.',
       'Mystic Luminous Lagoon operates after sunset (6:00 PM pickup), making it ideal for resort guests rather than daytime cruise stops.',
       'Falmouth sits centrally between Montego Bay (35 mins) and Ocho Rios (55 mins), making East or West combos effortless.',
     ],
@@ -1144,7 +1144,7 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
       {
         tourId: 'bamboo-river-rafting',
         title: 'Bamboo River Rafting',
-        tip: 'Afternoon sun filters gently through the bamboo canopy—bring polarized sunglasses and let your captain know if you want a swim stop.',
+        tip: 'Afternoon sun filters gently through the bamboo canopy, bring polarized sunglasses and let your captain know if you want a swim stop.',
       },
       {
         tourId: 'mystic-luminous-lagoon',
@@ -1161,31 +1161,31 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
     summary:
       'Our home dispatch hub connecting Rose Hall resorts, MBJ Airport, rugged ATV trails, hummingbird gardens, and Hip Strip evenings.',
     packingEssentials: [
-      'Wear closed-toe sneakers and older clothes you do not mind getting dusty or muddy on ATV Off-Road Adventure trails.',
-      'Skip strong perfumes before visiting the Bird Sanctuary—Doctor Birds perch best on quiet, calm hands holding nectar feeders.',
-      'Pack smart-casual evening wear and photo ID for Hip Strip lounges, Pier 1 Fridays, or candlelit Rose Hall night tours.',
+      'Wear closed toe sneakers and older clothes you do not mind getting dusty or muddy on ATV Off Road Adventure trails.',
+      'Skip strong perfumes before visiting the Bird Sanctuary, Doctor Birds perch best on quiet, calm hands holding nectar feeders.',
+      'Pack smart casual evening wear and photo ID for Hip Strip lounges, Pier 1 Fridays, or candlelit Rose Hall night tours.',
       'Carry a compact crossbody bag for historic estate walks and coastal craft stops.',
     ],
     timingAndPortAdvice: [
       'Montego Bay Cruise Gate B dispatches within 15 minutes of Rose Hall resorts and 20 minutes of Anchovy Bird Sanctuary.',
       'For Hip Strip or Pier 1 nightlife, Prezzitours provides a dedicated standby driver waiting through your return inside your resort gate.',
-      'Traveling east to Ocho Rios or west to Negril takes ~75–90 minutes each way—start by 8:30 AM for stress-free full-day combos.',
+      'Traveling east to Ocho Rios or west to Negril takes ~75 to 90 minutes each way, start by 8:30 AM for stress free full day combos.',
     ],
     excursionNotes: [
       {
         tourId: 'atv-adventure',
-        title: 'ATV Off-Road Adventure',
-        tip: 'Sunglasses or a bandana keep red-dirt trail dust out of your eyes on dry-season afternoon rides.',
+        title: 'ATV Off Road Adventure',
+        tip: 'Sunglasses or a bandana keep red dirt trail dust out of your eyes on dry season afternoon rides.',
       },
       {
         tourId: 'rose-hall-great-house',
         title: 'Rose Hall Great House',
-        tip: 'Choose a daytime tour for sunlit sea-veranda photography, or book the evening tour for candlelit Annie Palmer storytelling.',
+        tip: 'Choose a daytime tour for sunlit sea veranda photography, or book the evening tour for candlelit Annie Palmer storytelling.',
       },
       {
         tourId: 'bird-sanctuary-adventure',
         title: 'Bird Sanctuary Adventure Tour',
-        tip: 'Set phone cameras to silent shutter so hummingbirds stay perched on your fingertip—kids under 5 enter free.',
+        tip: 'Set phone cameras to silent shutter so hummingbirds stay perched on your fingertip, kids under 5 enter free.',
       },
     ],
   },
@@ -1195,17 +1195,17 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
     shortLabel: 'Negril Seven Mile',
     regionTag: 'Westmoreland Parish · Seven Mile Beach & West End Cliffs',
     summary:
-      'Laid-back white sand beaches, coral reef catamaran sails, West End cliff jumping at Rick’s Café, and high-speed Jamwest go-karts.',
+      'Laid back white sand beaches, coral reef catamaran sails, West End cliff jumping at Rick’s Café, and high speed Jamwest go karts.',
     packingEssentials: [
-      'Reef-safe sunscreen, polarized sunglasses, and a light cover-up are essential along exposed white sand on Seven Mile Beach.',
-      'Water shoes and secure-fit swimwear help if stepping down West End coral rock stairs or cliff jumping at Rick’s Café.',
-      'Closed-toe sneakers are mandatory for Jamwest Motorsports Go-Kart heats and off-road circuits.',
-      'Bring a light evening wrap—sunset sea breezes cool down noticeably on the cliff deck and ride home.',
+      'Reef safe sunscreen, polarized sunglasses, and a light cover up are essential along exposed white sand on Seven Mile Beach.',
+      'Water shoes and secure fit swimwear help if stepping down West End coral rock stairs or cliff jumping at Rick’s Café.',
+      'Closed toe sneakers are mandatory for Jamwest Motorsports Go Kart heats and off road circuits.',
+      'Bring a light evening wrap, sunset sea breezes cool down noticeably on the cliff deck and ride home.',
     ],
     timingAndPortAdvice: [
-      'Arrive at Rick’s Café at least 45–60 minutes before sunset to claim a clear oceanfront rail spot as live reggae builds.',
-      'From Montego Bay, allow ~75 minutes each way along the coastal road—Negril trips fit hotel stays best, or full-day early charters.',
-      'Always check with on-duty cliff lifeguards before attempting any jump platform at Rick’s Café.',
+      'Arrive at Rick’s Café at least 45 to 60 minutes before sunset to claim a clear oceanfront rail spot as live reggae builds.',
+      'From Montego Bay, allow ~75 minutes each way along the coastal road, Negril trips fit hotel stays best, or full day early charters.',
+      'Always check with on duty cliff lifeguards before attempting any jump platform at Rick’s Café.',
     ],
     excursionNotes: [
       {
@@ -1220,22 +1220,22 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
       },
       {
         tourId: 'jamwest-motorsports',
-        title: 'Jamwest Motorsports (Go-Karting & More)',
-        tip: 'No open-toe flip-flops are allowed on the asphalt kart track—wear laced athletic sneakers.',
+        title: 'Jamwest Motorsports (Go Karting & More)',
+        tip: 'No open toe flip flops are allowed on the asphalt kart track, wear laced athletic sneakers.',
       },
     ],
   },
   {
     portId: 'all',
-    title: 'Islandwide Jamaica Pro-Traveler Checklist',
+    title: 'Islandwide Jamaica Pro Traveler Checklist',
     shortLabel: 'All Jamaica',
     regionTag: 'Montego Bay · Ocho Rios · Falmouth · Negril',
     summary:
-      'Select a specific departure port or resort zone to load hyper-local packing & timing advice—or start with these islandwide essentials.',
+      'Select a specific departure port or resort zone to load hyper local packing & timing advice, or start with these islandwide essentials.',
     packingEssentials: [
-      'Pack rubber-grip water shoes (falls & caves) AND closed-toe sneakers (ATV, Jamwest Go-Karting, historic walks).',
-      'Carry small-denomination USD bills ($1, $5, $10, $20) for park tips, roadside fruit stops, and local craft markets.',
-      'Bring reef-safe sunscreen, waterproof phone protection, and a quick-dry towel for beach and river excursions.',
+      'Pack rubber grip water shoes (falls & caves) AND closed toe sneakers (ATV, Jamwest Go Karting, historic walks).',
+      'Carry small denomination USD bills ($1, $5, $10, $20) for park tips, roadside fruit stops, and local craft markets.',
+      'Bring reef safe sunscreen, waterproof phone protection, and a quick dry towel for beach and river excursions.',
     ],
     timingAndPortAdvice: [
       'Save Prezzitours WhatsApp (+1 876-790-1243) offline so your driver and dispatch team are one tap away at any terminal gate.',
@@ -1246,12 +1246,12 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
       {
         tourId: 'dunns-river-falls',
         title: "Dunn's River Falls",
-        tip: 'Select Ocho Rios or Falmouth in the port filter to view waterfall gear & early-arrival tips.',
+        tip: 'Select Ocho Rios or Falmouth in the port filter to view waterfall gear & early arrival tips.',
       },
       {
         tourId: 'bamboo-river-rafting',
         title: 'Bamboo River Rafting',
-        tip: 'Select Falmouth Port or Montego Bay for river-village and historic town preparation tips.',
+        tip: 'Select Falmouth Port or Montego Bay for river village and historic town preparation tips.',
       },
     ],
   },

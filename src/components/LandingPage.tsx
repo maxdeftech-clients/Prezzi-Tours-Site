@@ -1,3 +1,7 @@
+import StickyScrollRevealDemo from "./sticky-scroll-reveal-demo";
+import { CloudShader } from "./ui/cloud-shader";
+import { ScrollStoryCollage } from "./ScrollStoryCollage";
+import { ScrollMemoryGrid } from "./ScrollMemoryGrid";
 import React from "react";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import {
@@ -180,7 +184,7 @@ export function LandingPage({
     document
       .getElementById("island-experiences")
       ?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        behavior: window.matchMedia("(prefers reduced motion: reduce)").matches
           ? "instant"
           : "smooth",
       });
@@ -189,10 +193,13 @@ export function LandingPage({
     <MotionConfig reducedMotion="user">
       <div className="island-landing">
         <section className="island-hero" aria-labelledby="island-hero-title">
-          <div className="hero-paper" aria-hidden="true" />
+          <div className="hero-paper" aria-hidden="true">
+            <CloudShader className="absolute inset-0 h-full min-h-0 w-full rounded-[32px] opacity-80" speed={0.45} count={6} cloudColor="#fffdf6" skyTopColor="#3876ba" skyBottomColor="#8cbfe8" />
+            <div className="pointer-events-none absolute inset-0 rounded-[32px] bg-[radial-gradient(ellipse_at_50%_35%,#fbfaf6b8_0%,transparent_75%)]" />
+          </div>
           <div className="hero-copy">
             <Reveal>
-              <span className="island-eyebrow hero-eyebrow">
+              <span className="island-eyebrow hero eyebrow">
                 <span className="jamaica-colours" aria-hidden="true">
                   <i />
                   <i />
@@ -279,7 +286,7 @@ export function LandingPage({
               </span>
             </div>
             <div className="hero-stamp" aria-hidden="true">
-              <Palmtree strokeWidth={1.2} />
+              <img className="hero-stamp-logo" src="/assets/prezzi-official-logo.png" alt="" />
               <span>
                 GOOD TIMES
                 <br />
@@ -299,6 +306,8 @@ export function LandingPage({
             Your next favourite memory <ArrowDown size={15} />
           </button>
         </section>
+
+        <ScrollMemoryGrid onSelect={onSelectTour} />
 
         <section
           className="island-intro island-container"
@@ -459,7 +468,7 @@ export function LandingPage({
           className="island-story island-container"
           aria-labelledby="story-title"
         >
-          <Reveal className="story-collage">
+          <ScrollStoryCollage>
             <div className="story-colour-paper" />
             <img
               className="story-main-photo"
@@ -483,7 +492,7 @@ export function LandingPage({
             <span className="story-heart" aria-hidden="true">
               ♡
             </span>
-          </Reveal>
+          </ScrollStoryCollage>
           <Reveal className="story-copy">
             <span className="island-kicker">YOUR PEOPLE ON THE ISLAND</span>
             <h2 id="story-title">
@@ -513,6 +522,8 @@ export function LandingPage({
             </span>
           </Reveal>
         </section>
+
+        <StickyScrollRevealDemo />
 
         <section
           className="island-how island-container"
@@ -612,7 +623,7 @@ export function LandingPage({
               <br />
               <em>Good.</em>
             </h2>
-            <p>We like a well-prepared free spirit.</p>
+            <p>We like a well prepared free spirit.</p>
             <button className="island-text-link" onClick={onOpenConcierge}>
               Ask us anything <MessageCircle size={16} />
             </button>
@@ -670,13 +681,7 @@ export function LandingPage({
               }}
               aria-label="Prezzi Tours home"
             >
-              <span className="island-brand-icon">
-                <Palmtree size={23} strokeWidth={1.6} />
-              </span>
-              <span>
-                prezzi<span className="wordmark-dot">.</span>
-                <small>TOURS · JAMAICA</small>
-              </span>
+              <img className="official-nav-logo" src="/assets/prezzi-official-logo.png" alt="Prezzi Tours" />
             </button>
             <p>
               Good times. Great company.

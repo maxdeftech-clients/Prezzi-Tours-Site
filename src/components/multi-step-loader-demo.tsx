@@ -11,7 +11,7 @@ const loadingStates = [
     text: "Matching licensed Prezzitours excursion driver",
   },
   {
-    text: "Calculating per-guest USD / JMD rates",
+    text: "Calculating per guest USD / JMD rates",
   },
   {
     text: "Tailoring your excursion packing checklist",
@@ -31,7 +31,7 @@ export function MultiStepLoaderDemo() {
       <button
         type="button"
         onClick={() => setLoading(true)}
-        className="bg-[#39C3EF] hover:bg-[#39C3EF]/90 text-black mx-auto text-sm md:text-base transition font-medium duration-200 h-10 rounded-lg px-8 flex items-center justify-center shadow-[inset_0_-1px_0_0_rgba(255,255,255,0.25),inset_0_1px_0_0_rgba(255,255,255,0.25)] cursor-pointer"
+        className="bg-[#a5b995] hover:bg-[#a5b995]/90 text-black mx-auto text-sm md:text-base transition font-medium duration-200 h-10 rounded-lg px-8 flex items-center justify-center shadow-[inset_0_-1px_0_0_rgba(255,255,255,0.25),inset_0_1px_0_0_rgba(255,255,255,0.25)] cursor-pointer"
       >
         Click to load
       </button>

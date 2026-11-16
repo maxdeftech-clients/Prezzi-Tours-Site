@@ -51,7 +51,7 @@ export const sanitizePdfText = (input: string): string =>
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/[\u2013\u2014]/g, '-')
-    .replace(/\u2022|\u00B7/g, ' - ')
+    .replace(/\u2022|\u00B7/g, ' ')
     .replace(/\u2192/g, '->')
     .replace(/\u2248/g, '~')
     .replace(/\u2713|\u2714/g, '[x]')
@@ -95,7 +95,7 @@ export const generatePrezziPdfBlob = (
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
-    doc.text('PREZZI TOURS - JAMAICA', margin, 13);
+    doc.text('PREZZI TOURS JAMAICA', margin, 13);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);

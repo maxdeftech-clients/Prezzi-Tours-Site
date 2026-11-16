@@ -58,7 +58,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
         <div className="min-w-0">
           <h3 className="text-sm md:text-base font-bold truncate">{title}</h3>
           {images.length > 1 && (
-            <span className="text-xs font-mono text-[#D1FAE5] tabular-nums">
+            <span className="text-xs font-mono text-[#e4ecd9] tabular-nums">
               Photo {safeIndex + 1} of {images.length}
             </span>
           )}

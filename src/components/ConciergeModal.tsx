@@ -63,13 +63,13 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
       aria-label="Prezzi Tours WhatsApp Concierge"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#005A36]/15 shadow-emerald-high overflow-hidden">
-        <div className="px-6 py-4 bg-[#004025] text-white flex items-center justify-between">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-[#496344]/15 shadow-emerald-high overflow-hidden">
+        <div className="px-6 py-4 bg-[#344c35] text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <MessageCircle className="w-5 h-5 text-[#FFB800]" />
+            <MessageCircle className="w-5 h-5 text-[#e6c76d]" />
             <div>
               <h2 className="text-base font-bold">Call or WhatsApp Prezzitours</h2>
-              <p className="text-xs text-[#A7F3C3] font-mono">{WHATSAPP_NUMBER_DISPLAY} · Montego Bay</p>
+              <p className="text-xs text-[#c9d8ba] font-mono">{WHATSAPP_NUMBER_DISPLAY} · Montego Bay</p>
             </div>
           </div>
           <button
@@ -83,16 +83,16 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
         </div>
 
         <div className="p-6 space-y-4">
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[#E6F5EE] border border-[#005A36]/15">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#004025]">
-              <Phone className="w-4 h-4 text-[#005A36]" />
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[#e7eddc] border border-[#496344]/15">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#344c35]">
+              <Phone className="w-4 h-4 text-[#496344]" />
               <span>Direct Line: {WHATSAPP_NUMBER_DISPLAY}</span>
             </div>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-[#005A36] text-white text-xs font-bold hover:bg-[#00472A]"
+              className="px-3 py-1.5 rounded-lg bg-[#496344] text-white text-xs font-bold hover:bg-[#3d5638]"
             >
               Open WhatsApp
             </a>
@@ -100,11 +100,11 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
           {sent ? (
             <div className="space-y-4 text-center py-3">
-              <CheckCircle2 className="w-10 h-10 text-[#005A36] mx-auto" />
-              <h3 className="text-lg font-extrabold text-[#111827]">
+              <CheckCircle2 className="w-10 h-10 text-[#496344] mx-auto" />
+              <h3 className="text-lg font-extrabold text-[#263e34]">
                 Inquiry Ready for Prezzitours
               </h3>
-              <p className="text-sm text-[#4B5563] leading-relaxed">
+              <p className="text-sm text-[#647067] leading-relaxed">
                 We logged your message for <span className="font-semibold">{port}</span> (
                 {tourName}). You can also open WhatsApp directly below.
               </p>
@@ -112,7 +112,7 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                 href={directWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 text-sm font-bold text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20] rounded-lg inline-flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 text-sm font-bold text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76] rounded-lg inline-flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Send Now in WhatsApp</span>
@@ -120,7 +120,7 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
               <button
                 type="button"
                 onClick={resetAndClose}
-                className="w-full py-2.5 px-4 text-sm font-semibold text-[#005A36] border border-[#005A36]/20 rounded-lg cursor-pointer"
+                className="w-full py-2.5 px-4 text-sm font-semibold text-[#496344] border border-[#496344]/20 rounded-lg cursor-pointer"
               >
                 Done
               </button>
@@ -128,7 +128,7 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
           ) : (
             <form onSubmit={handleSend} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#111827] mb-1.5">
+                <label className="block text-xs font-semibold text-[#263e34] mb-1.5">
                   What are you inquiring about?
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -139,8 +139,8 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                       onClick={() => setTopic(t)}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                         topic === t
-                          ? 'bg-[#005A36] text-white'
-                          : 'bg-[#F3F4F0] text-[#111827] hover:bg-[#E5E7EB]'
+                          ? 'bg-[#496344] text-white'
+                          : 'bg-[#eef1e7] text-[#263e34] hover:bg-[#dfe3d9]'
                       }`}
                     >
                       {t}
@@ -151,13 +151,13 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Departure Port
                   </label>
                   <select
                     value={port}
                     onChange={(e) => setPort(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    className="w-full px-2.5 py-2 text-xs bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                   >
                     {PORT_HUBS.map((h) => (
                       <option key={h.id} value={h.name}>
@@ -168,13 +168,13 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] mb-1">
+                  <label className="block text-xs font-semibold text-[#263e34] mb-1">
                     Activity
                   </label>
                   <select
                     value={tourName}
                     onChange={(e) => setTourName(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                    className="w-full px-2.5 py-2 text-xs bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                   >
                     {TOURS.map((t) => (
                       <option key={t.id} value={t.title}>
@@ -186,7 +186,7 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111827] mb-1">
+                <label className="block text-xs font-semibold text-[#263e34] mb-1">
                   Your WhatsApp Number
                 </label>
                 <input
@@ -195,12 +195,12 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   placeholder="+1 (555) 819-4022"
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                  className="w-full px-3 py-2 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111827] mb-1">
+                <label className="block text-xs font-semibold text-[#263e34] mb-1">
                   Details (Combos, Dates, Group Size)
                 </label>
                 <textarea
@@ -209,13 +209,13 @@ export const ConciergeModal: React.FC<ConciergeModalProps> = ({
                   placeholder="Share preferred date, resort/ship name, or activities to combine..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+                  className="w-full px-3 py-2 text-sm border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 px-4 text-sm font-bold text-[#111827] bg-[#FFB800] hover:bg-[#FFBA20] rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3 px-4 text-sm font-bold text-[#263e34] bg-[#e6c76d] hover:bg-[#d8bd76] rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Send Inquiry to Dispatch</span>

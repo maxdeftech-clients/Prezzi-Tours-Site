@@ -69,13 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="island-wordmark"
           aria-label="Prezzi Tours home"
         >
-          <span className="island-brand-icon">
-            <Palmtree size={23} strokeWidth={1.6} />
-          </span>
-          <span>
-            prezzi<span className="wordmark-dot">.</span>
-            <small>TOURS · JAMAICA</small>
-          </span>
+          <img className="official-nav-logo" src="/assets/prezzi-official-logo.png" alt="Prezzi Tours" />
         </button>
         <nav aria-label="Primary navigation" className="island-desktop-links">
           {links}

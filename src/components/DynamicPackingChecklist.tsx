@@ -87,7 +87,7 @@ const buildGeneratedItems = (
     items.push(
       {
         id: 'gear-water-shoes',
-        label: 'Rubber-grip water shoes',
+        label: 'Rubber grip water shoes',
         reason: 'Protects feet on wet terraced limestone rocks',
         sourceLabel: 'Waterfall Gear',
       },
@@ -100,12 +100,12 @@ const buildGeneratedItems = (
       {
         id: 'gear-waterproof-pouch',
         label: 'Waterproof floating phone lanyard',
-        reason: 'Hands-free protection while climbing cascades or jumping pools',
+        reason: 'Hands free protection while climbing cascades or jumping pools',
         sourceLabel: 'Waterfall Gear',
       },
       {
         id: 'gear-small-cash',
-        label: 'Small USD bills ($5–$20) for lockers & tips',
+        label: 'Small USD bills ($5, $20) for lockers & tips',
         reason: 'Convenient for park lockers, water shoe rental & guides',
         sourceLabel: 'Park Tip',
       }
@@ -114,20 +114,20 @@ const buildGeneratedItems = (
     items.push(
       {
         id: 'gear-raft-wear',
-        label: 'Light swimwear or quick-dry shorts',
-        reason: 'Ideal for foot-massage stops & dipping into calm river eddies',
+        label: 'Light swimwear or quick dry shorts',
+        reason: 'Ideal for foot massage stops & dipping into calm river eddies',
         sourceLabel: 'River Gear',
       },
       {
         id: 'gear-raft-sun',
-        label: 'Reef-safe sunscreen & polarized sunglasses',
+        label: 'Reef safe sunscreen & polarized sunglasses',
         reason: 'Soft shade filters through bamboo canopy over reflective water',
         sourceLabel: 'Sun Care',
       },
       {
         id: 'gear-raft-cash',
         label: 'Small cash for limestone massage or coconut stop',
-        reason: 'Optional riverside artisan craft and fresh jelly-coconut vendors',
+        reason: 'Optional riverside artisan craft and fresh jelly coconut vendors',
         sourceLabel: 'River Tip',
       }
     );
@@ -135,13 +135,13 @@ const buildGeneratedItems = (
     items.push(
       {
         id: 'gear-reef-sunscreen',
-        label: 'Reef-safe SPF 50+ sunscreen',
+        label: 'Reef safe SPF 50+ sunscreen',
         reason: 'Protects skin on open ocean decks without harming coral reefs',
         sourceLabel: 'Marine Gear',
       },
       {
         id: 'gear-eyewear-strap',
-        label: 'Sunglasses with retainer strap & quick-dry towel',
+        label: 'Sunglasses with retainer strap & quick dry towel',
         reason: 'Prevents frames from slipping off during boat rides or waves',
         sourceLabel: 'Marine Gear',
       }
@@ -150,7 +150,7 @@ const buildGeneratedItems = (
     if (tour.id === 'catamaran-snorkelling' || tour.id === 'dolphin-cove') {
       items.push({
         id: 'gear-motion-bands',
-        label: 'Motion-sickness bands or non-drowsy tablets',
+        label: 'Motion sickness bands or non drowsy tablets',
         reason: 'Helpful insurance if coastal swells pick up offshore',
         sourceLabel: 'Boat Comfort',
       });
@@ -167,14 +167,14 @@ const buildGeneratedItems = (
     items.push(
       {
         id: 'gear-closed-shoes',
-        label: 'Closed-toe sneakers (no flip-flops)',
+        label: 'Closed toe sneakers (no flip flops)',
         reason: 'Required for safe foot control on ATV pegs, pedals & trails',
         sourceLabel: 'Safety Rule',
       },
       {
         id: 'gear-bandana',
         label: 'Bandana / buff & dark trail clothes',
-        reason: 'Shields face from red-dirt dust or rainforest mud splashes',
+        reason: 'Shields face from red dirt dust or rainforest mud splashes',
         sourceLabel: 'Trail Gear',
       }
     );
@@ -196,8 +196,8 @@ const buildGeneratedItems = (
   } else if (tour.category === 'nightlife') {
     items.push({
       id: 'gear-repellent',
-      label: 'Deet-free tropical insect repellent',
-      reason: 'Useful near coastal lagoons and open-air evening venues',
+      label: 'Deet free tropical insect repellent',
+      reason: 'Useful near coastal lagoons and open air evening venues',
       sourceLabel: 'Evening Gear',
     });
     if (tour.id === 'mystic-luminous-lagoon') {
@@ -223,8 +223,8 @@ const buildGeneratedItems = (
       },
       {
         id: 'party-kids-snacks',
-        label: 'Kid-friendly snacks & spill-proof water cup',
-        reason: 'Great between hotel/port pickup and activity check-in',
+        label: 'Kid friendly snacks & spill proof water cup',
+        reason: 'Great between hotel/port pickup and activity check in',
         sourceLabel: 'Family Gear',
       }
     );
@@ -233,7 +233,7 @@ const buildGeneratedItems = (
   if (totalGuests >= 4) {
     items.push({
       id: 'party-group-drybag',
-      label: '10L–20L shared waterproof dry bag',
+      label: '10L, 20L shared waterproof dry bag',
       reason: `Keeps phones, towels & passes dry for your group of ${totalGuests}`,
       sourceLabel: 'Group Pack',
     });
@@ -252,7 +252,7 @@ const buildGeneratedItems = (
     items.push({
       id: 'transfer-layer',
       label: 'Light pullover or zip hoodie for AC transfer',
-      reason: 'Private van air-conditioning can feel crisp after warm coastal sun',
+      reason: 'Private van air conditioning can feel crisp after warm coastal sun',
       sourceLabel: 'Transfer Comfort',
     });
   }
@@ -262,7 +262,7 @@ const buildGeneratedItems = (
     items.push({
       id: 'arrival-cruise-id',
       label: 'Cruise Sail & Sign card + government photo ID',
-      reason: 'Required to re-enter the cruise terminal security gate on return',
+      reason: 'Required to re enter the cruise terminal security gate on return',
       sourceLabel: 'Cruise Port',
     });
   } else {
@@ -278,7 +278,7 @@ const buildGeneratedItems = (
   if (extraSunCare) {
     items.push({
       id: 'pref-sun-hat',
-      label: 'Wide-brim sun hat, SPF lip balm & electrolyte packets',
+      label: 'Wide brim sun hat, SPF lip balm & electrolyte packets',
       reason: 'Extra sun protection during midday Jamaican UV peaks',
       sourceLabel: 'Sun Preference',
     });
@@ -288,7 +288,7 @@ const buildGeneratedItems = (
     items.push({
       id: 'pref-photo-power',
       label: 'Fully charged portable power bank & wrist strap',
-      reason: 'Video and GPS drain batteries quickly on full-day outings',
+      reason: 'Video and GPS drain batteries quickly on full day outings',
       sourceLabel: 'Photo Gear',
     });
   }
@@ -448,19 +448,19 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
   return (
     <section
       aria-labelledby="packing-checklist-heading"
-      className="p-6 rounded-2xl bg-[#F3F4F0] border border-[#005A36]/12 space-y-5"
+      className="p-6 rounded-2xl bg-[#eef1e7] border border-[#496344]/12 space-y-5"
     >
       {/* Header & Progress */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#005A36]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#496344]">
             <Backpack className="w-4 h-4" />
             <span>Personalized Excursion Packing Checklist</span>
           </div>
-          <h3 id="packing-checklist-heading" className="text-xl font-bold text-[#111827]">
+          <h3 id="packing-checklist-heading" className="text-xl font-bold text-[#263e34]">
             What to Pack for {tour.title}
           </h3>
-          <p className="text-xs text-[#4B5563] tabular-nums">
+          <p className="text-xs text-[#647067] tabular-nums">
             Tailored for {adults} adult{adults > 1 ? 's' : ''}
             {childrenCount > 0
               ? `, ${childrenCount} child${childrenCount > 1 ? 'ren' : ''}`
@@ -475,7 +475,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="px-3 py-1.5 text-xs font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 text-xs font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Preview &amp; Export PDF</span>
@@ -484,7 +484,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           <button
             type="button"
             onClick={handleCopyList}
-            className="px-3 py-1.5 text-xs font-semibold text-[#005A36] bg-white hover:bg-[#E6F5EE] border border-[#005A36]/20 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3 py-1.5 text-xs font-semibold text-[#496344] bg-white hover:bg-[#e7eddc] border border-[#496344]/20 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied' : 'Copy List'}</span>
@@ -493,7 +493,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             <button
               type="button"
               onClick={handleResetChecked}
-              className="px-3 py-1.5 text-xs font-semibold text-[#4B5563] bg-white hover:bg-[#E5E7EB]/60 border border-[#E5E7EB] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 text-xs font-semibold text-[#647067] bg-white hover:bg-[#dfe3d9]/60 border border-[#dfe3d9] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Uncheck All</span>
@@ -507,7 +507,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
         <div
           role="group"
           aria-label="Arrival type for packing items"
-          className="inline-flex items-center p-1 bg-white rounded-xl border border-[#005A36]/10"
+          className="inline-flex items-center p-1 bg-white rounded-xl border border-[#496344]/10"
         >
           <button
             type="button"
@@ -515,8 +515,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             aria-pressed={savedState.arrivalMode === 'cruise'}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               savedState.arrivalMode === 'cruise'
-                ? 'bg-[#005A36] text-white'
-                : 'text-[#4B5563] hover:text-[#111827]'
+                ? 'bg-[#496344] text-white'
+                : 'text-[#647067] hover:text-[#263e34]'
             }`}
           >
             <Anchor className="w-3.5 h-3.5" />
@@ -528,8 +528,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             aria-pressed={savedState.arrivalMode === 'resort'}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               savedState.arrivalMode === 'resort'
-                ? 'bg-[#005A36] text-white'
-                : 'text-[#4B5563] hover:text-[#111827]'
+                ? 'bg-[#496344] text-white'
+                : 'text-[#647067] hover:text-[#263e34]'
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
@@ -543,8 +543,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           aria-pressed={savedState.extraSunCare}
           className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             savedState.extraSunCare
-              ? 'bg-[#FFF8E5] border-[#FFB800] text-[#7C5800]'
-              : 'bg-white border-[#005A36]/10 text-[#3F4942] hover:bg-[#E6F5EE]'
+              ? 'bg-[#f5efd9] border-[#e6c76d] text-[#786538]'
+              : 'bg-white border-[#496344]/10 text-[#596951] hover:bg-[#e7eddc]'
           }`}
         >
           <Sun className="w-3.5 h-3.5" />
@@ -557,8 +557,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           aria-pressed={savedState.photoGear}
           className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             savedState.photoGear
-              ? 'bg-[#E6F5EE] border-[#005A36] text-[#004025]'
-              : 'bg-white border-[#005A36]/10 text-[#3F4942] hover:bg-[#E6F5EE]'
+              ? 'bg-[#e7eddc] border-[#496344] text-[#344c35]'
+              : 'bg-white border-[#496344]/10 text-[#596951] hover:bg-[#e7eddc]'
           }`}
         >
           <Camera className="w-3.5 h-3.5" />
@@ -569,14 +569,14 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
       {/* Packing Progress Bar */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
-          <span className="text-[#3F4942]">Packing Progress</span>
-          <span className="text-[#005A36] font-mono">
+          <span className="text-[#596951]">Packing Progress</span>
+          <span className="text-[#496344] font-mono">
             {packedCount} / {totalCount} packed ({progressPct}%)
           </span>
         </div>
-        <div className="w-full h-2 rounded-full bg-white overflow-hidden border border-[#005A36]/10">
+        <div className="w-full h-2 rounded-full bg-white overflow-hidden border border-[#496344]/10">
           <div
-            className="h-full bg-[#005A36] transition-all duration-200"
+            className="h-full bg-[#496344] transition-all duration-200"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -591,8 +591,8 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
               key={item.id}
               className={`p-3 rounded-xl border transition-colors flex items-start gap-3 ${
                 isChecked
-                  ? 'bg-[#E6F5EE]/75 border-[#005A36]/30'
-                  : 'bg-white border-[#005A36]/10 hover:border-[#005A36]/25'
+                  ? 'bg-[#e7eddc]/75 border-[#496344]/30'
+                  : 'bg-white border-[#496344]/10 hover:border-[#496344]/25'
               }`}
             >
               <button
@@ -600,10 +600,10 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
                 role="checkbox"
                 aria-checked={isChecked}
                 onClick={() => toggleItem(item.id)}
-                className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005A36] ${
+                className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#496344] ${
                   isChecked
-                    ? 'bg-[#005A36] border-[#005A36] text-white'
-                    : 'bg-white border-[#9CA3AF] hover:border-[#005A36]'
+                    ? 'bg-[#496344] border-[#496344] text-white'
+                    : 'bg-white border-[#929b88] hover:border-[#496344]'
                 }`}
               >
                 {isChecked && <Check className="w-3.5 h-3.5" />}
@@ -615,13 +615,13 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
               >
                 <p
                   className={`text-sm font-semibold leading-snug ${
-                    isChecked ? 'line-through text-[#4B5563]' : 'text-[#111827]'
+                    isChecked ? 'line-through text-[#647067]' : 'text-[#263e34]'
                   }`}
                 >
                   {item.label}
                 </p>
-                <p className="text-[11px] text-[#4B5563] leading-snug">
-                  <span className="font-semibold text-[#005A36]">{item.sourceLabel}</span>
+                <p className="text-[11px] text-[#647067] leading-snug">
+                  <span className="font-semibold text-[#496344]">{item.sourceLabel}</span>
                   <span aria-hidden="true"> · </span>
                   <span>{item.reason}</span>
                 </p>
@@ -632,7 +632,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
                   type="button"
                   aria-label={`Remove ${item.label}`}
                   onClick={() => handleRemoveCustomItem(item.id)}
-                  className="p-1 text-[#6B7280] hover:text-[#BA1A1A] rounded cursor-pointer shrink-0"
+                  className="p-1 text-[#76816f] hover:text-[#BA1A1A] rounded cursor-pointer shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -650,11 +650,11 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
           onChange={(e) => setNewItemText(e.target.value)}
           placeholder="Add a personal item (e.g., prescription snorkel mask, GoPro)..."
           aria-label="Add custom packing item"
-          className="flex-1 px-3.5 py-2 text-sm bg-white border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#005A36]"
+          className="flex-1 px-3.5 py-2 text-sm bg-white border border-[#dfe3d9] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#496344]"
         />
         <button
           type="submit"
-          className="px-4 py-2 text-xs font-bold text-white bg-[#005A36] hover:bg-[#00472A] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="px-4 py-2 text-xs font-bold text-white bg-[#496344] hover:bg-[#3d5638] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Item</span>
