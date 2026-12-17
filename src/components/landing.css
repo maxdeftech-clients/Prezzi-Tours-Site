@@ -1952,3 +1952,11 @@
 @media(max-width:1000px){.tiktok-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.tiktok-showcase{padding-bottom:65px}.tiktok-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 3px 18px;}.tiktok-card{flex:0 0 85%;scroll-snap-align:center;}.tiktok-showcase .section-heading h2{font-size:35px}.tiktok-profile-link{font-size:11px;}}
 @media(prefers-reduced-motion:reduce){.tiktok-play{transition:none;}}
+
+/* Use the space beside the original CTA without shifting the navigation. */
+.island-nav-actions {position:relative;display:flex;align-items:center;flex-shrink:0}
+.island-account {position:absolute;right:calc(100% + 24px);display:flex;align-items:center}
+.island-account .island-nav-link {color:#007b35;font-weight:600}
+@media(max-width:900px){.island-nav-actions{margin-left:auto}}
+@media(max-width:600px){.island-account{right:calc(100% + 13px)}.island-account .island-nav-link{font-size:11px}}
+@media(max-width:350px){.island-account{right:calc(100% + 7px)}.island-account .island-nav-link{font-size:10px}}

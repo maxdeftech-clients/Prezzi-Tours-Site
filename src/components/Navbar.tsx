@@ -1,3 +1,4 @@
+import { UserButton, useAuth } from "@clerk/react";
 import { OptimizedImage } from "./OptimizedImage";
 import React, { useState } from "react";
 import { ArrowUpRight, Menu, Palmtree } from "lucide-react";
@@ -12,6 +13,11 @@ import {
   SheetTrigger,
 } from "./ui/sheet";
 import "./landing.css";
+
+function AccountControl() {
+  const { isSignedIn } = useAuth();
+  return isSignedIn ? <UserButton /> : <a className="island-nav-link" href="/sign-in">Sign in</a>;
+}
 
 interface NavbarProps {
   activeScreen: ScreenView;
@@ -76,6 +82,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav aria-label="Primary navigation" className="island-desktop-links">
           {links}
         </nav>
+        <div className="island-nav-actions">
+          {import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.startsWith("pk_live_") && (
+            <div className="island-account"><AccountControl /></div>
+          )}
         <Button
           onClick={onOpenConcierge}
           variant="outline"
@@ -83,6 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           Let’s plan a trip
         </Button>
+        </div>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
             <Button

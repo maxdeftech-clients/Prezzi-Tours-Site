@@ -880,7 +880,7 @@ export default function App() {
         {activeScreen === 'charters' && (
           <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading charters...</div>}>
             <PrivateChartersScreen
-              onSubmitInquiry={(inquiry) => setCharters((prev) => [inquiry, ...prev])}
+              onSubmitInquiry={(inquiry) => { setCharters((prev) => [inquiry, ...prev]); forwardInquiry(inquiry); }}
             />
           </React.Suspense>
         )}
@@ -950,7 +950,7 @@ export default function App() {
           <CheckoutDrawer
             selection={checkoutSelection}
             onClose={() => setCheckoutSelection(null)}
-            onConfirmBooking={(booking) => setBookings((prev) => [booking, ...prev])}
+            onConfirmBooking={(booking) => { setBookings((prev) => [booking, ...prev]); forwardInquiry(booking); }}
             onViewBookings={() => handleNavigate('bookings')}
           />
         </React.Suspense>
@@ -1004,4 +1004,19 @@ export default function App() {
       )}
     </div>
   );
+}
+
+// Keep the existing local booking flow independent of network availability.
+async function forwardInquiry(record: object) {
+  const body = JSON.stringify({ ...record, id: crypto.randomUUID() });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch('/api/bookings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true,
+      });
+      if (response.ok) return;
+      if (response.status < 500) break;
+    } catch { /* Retry with the same ID to avoid duplicate records. */ }
+  }
+  console.warn('Booking saved locally but delivery to Prezzi Tours could not be verified.');
 }

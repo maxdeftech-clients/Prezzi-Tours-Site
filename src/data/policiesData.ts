@@ -109,11 +109,11 @@ export const TOUR_POLICIES: PolicyDocument[] = [
       },
       {
         heading: '3. Local Trip Wallet & Direct WhatsApp Messaging',
-        body: 'Reservations and combo estimates saved in "My Bookings" are stored locally in your browser storage for quick reference. Sending a reservation or inquiry via WhatsApp opens a direct encrypted chat with Prezzi Tours (+1 876-790-1243).',
+        body: 'Reservations and combo estimates saved in "My Bookings" are stored locally in your browser storage for quick reference. Submitted reservations and inquiries are also sent to Prezzi Tours for booking management. Sending a reservation or inquiry via WhatsApp opens a direct encrypted chat with Prezzi Tours (+1 876-790-1243).',
       },
       {
         heading: '4. Data Retention & Deletion Requests',
-        body: 'In accordance with Jamaica’s Data Protection Act, you may request access to, correction of, or deletion of your trip inquiry details at any time by messaging +1 876-790-1243 on WhatsApp or clearing your browser’s local trip wallet.',
+        body: 'In accordance with Jamaica’s Data Protection Act, you may request access to, correction of, or deletion of your trip inquiry details at any time by messaging +1 876-790-1243 on WhatsApp. Clearing your trip wallet removes only the copy stored in your browser.',
       },
     ],
   },

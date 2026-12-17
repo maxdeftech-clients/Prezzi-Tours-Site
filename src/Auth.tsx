@@ -1,0 +1,77 @@
+import { SignIn, SignUp } from "@clerk/react";
+import { ArrowLeft } from "lucide-react";
+import { OptimizedImage } from "./components/OptimizedImage";
+import "./auth.css";
+
+export default function Auth({ admin = false }: { admin?: boolean }) {
+  const signup = location.pathname.startsWith("/sign-up");
+  return (
+    <main className="island-landing account-page">
+      <a href="/" className="account-back island-text-link">
+        <ArrowLeft size={16} /> Back to Prezzi Tours
+      </a>
+      <div className="account-layout">
+        <section className="account-intro">
+          <OptimizedImage
+            className="account-logo"
+            src="/assets/prezzi-logo-transparent.png"
+            alt="Prezzi Tours"
+            loading="eager"
+          />
+          <div className="island-kicker">
+            <OptimizedImage
+              className="hero-island-mark"
+              src="/assets/jamaica-island-cutout.png"
+              alt=""
+            />{" "}
+            {admin ? "ADMINISTRATOR ACCESS" : "MONTEGO BAY · JAMAICA"}
+          </div>
+          <h1>
+            {admin
+              ? "Manage your"
+              : signup
+                ? "A little Jamaica."
+                : "Welcome back"}{" "}
+            <em>
+              {admin
+                ? "bookings."
+                : signup
+                  ? "A lifetime of memories."
+                  : "to the island."}
+            </em>
+          </h1>
+          <figure>
+            <OptimizedImage
+              src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.54.45_PM_4af5991f.jpeg"
+              alt="Bamboo rafting in Jamaica"
+              sizes="300px"
+              loading="eager"
+            />
+            <figcaption>On island time</figcaption>
+          </figure>
+        </section>
+        <section
+          className="account-form"
+          aria-label={signup ? "Sign up" : "Sign in"}
+        >
+          {signup ? (
+            <SignUp
+              routing="path"
+              path="/sign-up"
+              signInUrl="/sign-in"
+              forceRedirectUrl="/"
+            />
+          ) : (
+            <SignIn
+              {...(admin
+                ? { routing: "hash" as const }
+                : { routing: "path" as const, path: "/sign-in" })}
+              signUpUrl="/sign-up"
+              forceRedirectUrl={admin ? "/admin" : "/"}
+            />
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -1,3 +1,4 @@
+import {bookings} from './api.ts';
 import 'dotenv/config';
 import express from 'express';
 import type { Request, Response } from 'express';
@@ -35,6 +36,14 @@ function getAiClient(): GoogleGenAI | null {
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
+
+  app.all('/api/bookings', async (req,res)=>{
+    const result=await bookings(new Request('http://localhost/api/bookings',{
+      method:req.method,headers:{authorization:req.get('authorization')||'','content-type':req.get('content-type')||''},
+      body:['POST','PATCH'].includes(req.method)?JSON.stringify(req.body):undefined
+    }),process.env as Parameters<typeof bookings>[1])
+    res.status(result.status).set('Cache-Control','no-store').type('json').send(await result.text())
+  })
 
   app.post('/api/voiceover', async (req: Request, res: Response) => {
     try {
