@@ -29,5 +29,5 @@
       ]
     }
   ],
-  "buildCommand": "if [ \"$VERCEL_ENV\" = \"production\" ]; then npm run check:production || exit 1; fi; npm run build && npx --no-install tsx scripts/preview-confirmation.ts"
+  "buildCommand": "if [ \"$VERCEL_ENV\" = \"production\" ]; then npm run check:production || exit 1; fi; npm run build"
 }
