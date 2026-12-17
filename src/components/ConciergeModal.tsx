@@ -1,231 +1,242 @@
-import { Label } from "./ui/label";
-import { Input, Textarea, Select } from "./ui/input";
-import React, { useEffect, useState } from 'react';
-import { CheckCircle2, MessageCircle, Phone, Send, X } from 'lucide-react';
+import { useRef, useState, type FormEvent } from "react";
 import {
-  PORT_HUBS,
-  TOURS,
-  WHATSAPP_NUMBER_DISPLAY,
-  WHATSAPP_NUMBER_E164,
-} from '../data/toursData';
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Phone,
+  Pencil,
+} from "lucide-react";
+import { IconBrandWhatsapp } from "@tabler/icons-react";
+import { PORT_HUBS, TOURS, WHATSAPP_NUMBER_E164 } from "../data/toursData";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "./ui/dialog";
+import { Textarea } from "./ui/textarea";
+import { OptimizedImage } from "./OptimizedImage";
+import "./concierge.css";
 
 interface ConciergeModalProps {
   isOpen: boolean;
   prefilledTour?: string;
   onClose: () => void;
 }
-
-const TOPICS = [
-  'Price Inquiry (Horseback / Jet Car / Dolphin Cove)',
-  'Custom Activity Combo Quote',
-  'Nightlife & VIP Transport',
-  'Cruise Pier Pickup Timing',
+const displayPhone = WHATSAPP_NUMBER_E164.replace(
+  /^(\d)(\d{3})(\d{3})(\d{4})$/,
+  "+$1 $2 $3 $4",
+);
+const topics = [
+  "Tour pricing",
+  "Custom activity combo",
+  "Nightlife & VIP transport",
+  "Cruise pier pickup time",
 ];
-
-export const ConciergeModal: React.FC<ConciergeModalProps> = ({
+function Choice({
+  label,
+  value,
+  options,
+  change,
+}: {
+  label: string;
+  value: string;
+  options: string[];
+  change: (v: string) => void;
+}) {
+  return (
+    <label>
+      {label}
+      <span className="trip-choice">
+        <select value={value} onChange={(e) => change(e.target.value)}>
+          {options.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+        <ChevronDown size={16} />
+      </span>
+    </label>
+  );
+}
+export const ConciergeModal = ({
   isOpen,
   prefilledTour,
   onClose,
-}) => {
-  const [topic, setTopic] = useState(TOPICS[0]);
+}: ConciergeModalProps) => {
+  const [topic, setTopic] = useState(
+    prefilledTour?.includes("Nightlife") ? topics[2] : topics[0],
+  );
   const [port, setPort] = useState(PORT_HUBS[0].name);
-  const [tourName, setTourName] = useState(prefilledTour || TOURS[0].title);
-  const [whatsappNumber, setWhatsappNumber] = useState('');
-  const [message, setMessage] = useState('');
-  const [sent, setSent] = useState(false);
-
-  useEffect(() => {
-    if (prefilledTour) {
-      setTourName(prefilledTour);
+  const [tour, setTour] = useState(prefilledTour || TOURS[0].title);
+  const [phone, setPhone] = useState("");
+  const [details, setDetails] = useState("");
+  const [review, setReview] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const url = "https://wa.me/" + WHATSAPP_NUMBER_E164;
+  const draft = [
+    "Hi Prezzi Tours!",
+    topic,
+    "Departure: " + port,
+    "Activity: " + tour,
+    "WhatsApp: " + phone.trim(),
+    "",
+    details.trim(),
+  ].join("\n");
+  function stage(next: boolean) {
+    setReview(next);
+    requestAnimationFrame(() => {
+      panel.current?.scrollTo(0, 0);
+      title.current?.focus({ preventScroll: true });
+    });
+  }
+  function changeTopic(value: string) {
+    setTopic(value);
+    if (value === topics[2] && tour === TOURS[0].title) {
+      const nightlife = TOURS.find((t) => t.id === "jamaica-nightlife");
+      if (nightlife) setTour(nightlife.title);
     }
-  }, [prefilledTour]);
-
-  if (!isOpen) return null;
-
-  const directWhatsAppUrl = `https://wa.me/${WHATSAPP_NUMBER_E164}?text=${encodeURIComponent(
-    `Hi Prezzitours! Topic: ${topic} | Port: ${port} | Activity: ${tourName}. ${message}`
-  )}`;
-
-  const handleSend = (e: React.FormEvent) => {
+  }
+  function submit(e: FormEvent) {
     e.preventDefault();
-    if (!whatsappNumber.trim() || !message.trim()) return;
-    setSent(true);
-  };
-
-  const resetAndClose = () => {
-    setSent(false);
-    setMessage('');
-    onClose();
-  };
-
+    stage(true);
+  }
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Prezzi Tours WhatsApp Concierge"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs"
+    <Dialog
+      open={isOpen}
+      onOpenChange={(v) => {
+        if (!v) onClose();
+      }}
     >
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#00843d]/15 shadow-emerald-high overflow-hidden">
-        <div className="px-6 py-4 bg-[#063b21] text-white flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <MessageCircle className="w-5 h-5 text-[#f4cf24]" />
-            <div>
-              <h2 className="text-base font-bold">Call or WhatsApp Prezzitours</h2>
-              <p className="text-xs text-[#c9d8ba] font-mono">{WHATSAPP_NUMBER_DISPLAY} · Montego Bay</p>
+      <DialogContent
+        className="trip-dialog"
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          title.current?.focus();
+        }}
+      >
+        <div ref={panel} className="trip-scroll">
+          <aside className="trip-photo">
+            <OptimizedImage
+              src="/src/assets/images/tour_bamboo_rafting_1794811647467.jpg"
+              alt=""
+              loading="eager"
+              sizes="420px"
+            />
+            <div className="trip-location">
+              <OptimizedImage
+                src="/assets/jamaica-island-cutout.png"
+                alt=""
+                className="hero-island-mark"
+                loading="eager"
+              />{" "}
+              Montego Bay, Jamaica
             </div>
-          </div>
-          <button
-            type="button"
-            aria-label="Close concierge dialog"
-            onClick={resetAndClose}
-            className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="p-6 space-y-4">
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[#e0f2d9] border border-[#00843d]/15">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#063b21]">
-              <Phone className="w-4 h-4 text-[#00843d]" />
-              <span>Direct Line: {WHATSAPP_NUMBER_DISPLAY}</span>
+            <div className="trip-invite">
+              Let’s plan <em>your trip.</em>
             </div>
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-[#00843d] text-white text-xs font-bold hover:bg-[#006e32]"
-            >
-              Open WhatsApp
-            </a>
-          </div>
-
-          {sent ? (
-            <div className="space-y-4 text-center py-3">
-              <CheckCircle2 className="w-10 h-10 text-[#00843d] mx-auto" />
-              <h3 className="text-lg font-extrabold text-[#151a16]">
-                Inquiry Ready for Prezzitours
-              </h3>
-              <p className="text-sm text-[#505b52] leading-relaxed">
-                We logged your message for <span className="font-semibold">{port}</span> (
-                {tourName}). You can also open WhatsApp directly below.
-              </p>
-              <a
-                href={directWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 text-sm font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg inline-flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Send Now in WhatsApp</span>
-              </a>
-              <button
-                type="button"
-                onClick={resetAndClose}
-                className="w-full py-2.5 px-4 text-sm font-semibold text-[#00843d] border border-[#00843d]/20 rounded-lg cursor-pointer"
-              >
-                Done
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSend} className="space-y-4">
-              <div>
-                <Label className="block text-xs font-semibold text-[#151a16] mb-1.5">
-                  What are you inquiring about?
-                </Label>
-                <div className="flex flex-wrap gap-1.5">
-                  {TOPICS.map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setTopic(t)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
-                        topic === t
-                          ? 'bg-[#00843d] text-white'
-                          : 'bg-[#edf5e8] text-[#151a16] hover:bg-[#cfe0ca]'
-                      }`}
-                    >
-                      {t}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
+          </aside>
+          <section className="trip-desk">
+            <DialogTitle ref={title} tabIndex={-1}>
+              {review ? "Review your message" : "Your trip details"}
+            </DialogTitle>
+            <DialogDescription>
+              {review
+                ? "Open WhatsApp and tap Send to reach Prezzi Tours."
+                : "Tell our team what you have in mind. You’ll review your message before opening WhatsApp."}
+            </DialogDescription>
+            {review ? (
+              <div className="trip-review">
                 <div>
-                  <Label className="block text-xs font-semibold text-[#151a16] mb-1">
-                    Departure Port
-                  </Label>
-                  <Select
+                  <strong>To Prezzi Tours</strong>
+                  <button type="button" onClick={() => stage(false)}>
+                    <Pencil size={14} />
+                    Edit details
+                  </button>
+                </div>
+                <p>{draft}</p>
+                <a
+                  className="trip-next"
+                  href={url + "?text=" + encodeURIComponent(draft)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <IconBrandWhatsapp size={20} />
+                  Continue to WhatsApp
+                  <ArrowUpRight size={18} />
+                </a>
+              </div>
+            ) : (
+              <form onSubmit={submit}>
+                <Choice
+                  label="What can we help with?"
+                  value={topic}
+                  change={changeTopic}
+                  options={topics}
+                />
+                <div className="trip-pair">
+                  <Choice
+                    label="Departure port"
                     value={port}
-                    onChange={(e) => setPort(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                  >
-                    {PORT_HUBS.map((h) => (
-                      <option key={h.id} value={h.name}>
-                        {h.name}
-                      </option>
-                    ))}
-                  </Select>
+                    change={setPort}
+                    options={PORT_HUBS.map((h) => h.name)}
+                  />
+                  <Choice
+                    label="Activity"
+                    value={tour}
+                    change={setTour}
+                    options={Array.from(
+                      new Set([...TOURS.map((t) => t.title), tour]),
+                    )}
+                  />
                 </div>
-
-                <div>
-                  <Label className="block text-xs font-semibold text-[#151a16] mb-1">
-                    Activity
-                  </Label>
-                  <Select
-                    value={tourName}
-                    onChange={(e) => setTourName(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                  >
-                    {TOURS.map((t) => (
-                      <option key={t.id} value={t.title}>
-                        {t.title}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-              </div>
-
-              <div>
-                <Label className="block text-xs font-semibold text-[#151a16] mb-1">
-                  Your WhatsApp Number
-                </Label>
-                <Input
-                  type="tel"
-                  required
-                  placeholder="+1 (555) 819-4022"
-                  value={whatsappNumber}
-                  onChange={(e) => setWhatsappNumber(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                />
-              </div>
-
-              <div>
-                <Label className="block text-xs font-semibold text-[#151a16] mb-1">
-                  Details (Combos, Dates, Group Size)
-                </Label>
-                <Textarea
-                  rows={3}
-                  required
-                  placeholder="Share preferred date, resort/ship name, or activities to combine..."
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 px-4 text-sm font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                <span>Send Inquiry to Dispatch</span>
-              </button>
-            </form>
-          )}
+                <label>
+                  WhatsApp number
+                  <input
+                    type="tel"
+                    autoComplete="tel"
+                    required
+                    pattern=".*[0-9].*"
+                    maxLength={35}
+                    placeholder="+1 876 000 0000"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Message
+                  <Textarea
+                    rows={2}
+                    required
+                    maxLength={1200}
+                    placeholder="When are you visiting, where are you staying and how many people are coming?"
+                    value={details}
+                    onChange={(e) => {
+                      e.currentTarget.setCustomValidity(
+                        e.target.value.trim() ? "" : "Enter a message.",
+                      );
+                      setDetails(e.target.value);
+                    }}
+                  />
+                </label>
+                <button className="trip-next" type="submit">
+                  Review message <ArrowRight size={18} />
+                </button>
+              </form>
+            )}
+            <footer>
+              <a href={"tel:+" + WHATSAPP_NUMBER_E164}>
+                <Phone size={15} />
+                {displayPhone}
+              </a>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <IconBrandWhatsapp size={18} />
+                Chat directly <ArrowUpRight size={14} />
+              </a>
+            </footer>
+          </section>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

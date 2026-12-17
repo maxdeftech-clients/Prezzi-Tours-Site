@@ -1,0 +1,313 @@
+.trip-dialog {
+  width: min(890px, 94vw);
+  background: #fffdf8;
+  color: #18392f;
+  border-radius: 22px;
+  overflow: hidden;
+  font:
+    15px/1.5 "DM Sans",
+    sans-serif;
+}
+.trip-scroll {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.trip-photo {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 32px 46px;
+  color: white;
+  background: #254939;
+}
+.trip-photo > img,
+.trip-photo:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% center;
+  z-index: -2;
+}
+.trip-photo:after {
+  content: "";
+  background: linear-gradient(
+    #071e17a8,
+    transparent 32%,
+    transparent 49%,
+    #041f19da
+  );
+  z-index: -1;
+}
+.trip-location {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+.trip-location img {
+  width: 40px;
+  filter: brightness(0) invert(1);
+}
+.trip-invite {
+  font:
+    500 53px/1.04 "DM Sans",
+    sans-serif;
+  letter-spacing: -2.7px;
+}
+.trip-invite em {
+  display: block;
+  font:
+    italic 400 56px/1.14 Lora,
+    Georgia,
+    serif;
+  color: #f9edc8;
+  letter-spacing: -2px;
+}
+.trip-desk {
+  min-width: 0;
+  padding: 42px 44px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.trip-desk h2 {
+  font:
+    500 30px/1.18 "DM Sans",
+    sans-serif;
+  letter-spacing: -1.25px;
+  margin-right: 20px;
+  outline: none;
+}
+.trip-desk > p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #616960;
+  margin: 9px 0 26px;
+  max-width: 380px;
+}
+.trip-desk form,
+.trip-review {
+  display: grid;
+  gap: 19px;
+}
+.trip-pair {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px;
+}
+.trip-desk label {
+  display: block;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #42584c;
+}
+.trip-choice {
+  display: block;
+  position: relative;
+}
+.trip-choice svg {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  pointer-events: none;
+}
+.trip-dialog .trip-desk :is(input, select, textarea) {
+  appearance: none;
+  outline: 0;
+  width: 100%;
+  display: block;
+  background: transparent;
+  font:
+    400 15px/1.5 "DM Sans",
+    sans-serif;
+  letter-spacing: 0;
+  color: #182d24;
+  border: 0;
+  border-bottom: 1px solid #c7cec3;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 0 10px;
+  transition: border-color 0.15s;
+}
+.trip-desk :is(input, textarea)::placeholder {
+  color: #777f77;
+}
+.trip-dialog .trip-desk select {
+  padding-right: 20px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.trip-dialog .trip-desk :is(input, select, textarea):focus {
+  border-color: #006947;
+  box-shadow: 0 1px #006947;
+}
+.trip-dialog .trip-desk textarea {
+  font-size: 14px;
+  min-height: 64px;
+  max-height: 130px;
+  overflow-y: auto;
+  resize: none;
+}
+.trip-dialog :is(a, button) {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trip-dialog .trip-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f0f0e9;
+  color: #20382d;
+}
+.trip-dialog .trip-close:hover {
+  background: #dce4da;
+}
+.trip-dialog .trip-desk .trip-next {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 9px;
+  padding: 15px 18px;
+  background: #124636;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  box-shadow: none;
+  margin-top: 4px;
+}
+.trip-dialog .trip-desk .trip-next:after {
+  display: none;
+}
+.trip-dialog .trip-desk .trip-next:hover {
+  background: #0a362a;
+}
+.trip-desk footer,
+.trip-review > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 500;
+}
+.trip-desk footer {
+  padding-top: 22px;
+  margin-top: auto;
+}
+.trip-desk footer a:hover,
+.trip-review button:hover {
+  text-decoration: underline;
+}
+.trip-review > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 20px;
+  background: #f4f3eb;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 800px) {
+  .trip-scroll {
+    grid-template-columns: 36% 1fr;
+  }
+  .trip-desk {
+    padding: 38px 26px 24px;
+  }
+  .trip-photo {
+    padding: 24px;
+  }
+  .trip-invite,
+  .trip-invite em {
+    font-size: 43px;
+  }
+}
+@media (max-width: 680px) {
+  .trip-dialog {
+    width: min(94vw, 460px);
+    border-radius: 17px;
+  }
+  .trip-scroll {
+    display: block;
+    max-height: 94dvh;
+  }
+  .trip-photo {
+    height: 145px;
+    padding: 22px;
+    justify-content: flex-end;
+  }
+  .trip-photo > img {
+    object-position: center 54%;
+  }
+  .trip-photo:after {
+    background: linear-gradient(90deg, #08281ec4, transparent);
+  }
+  .trip-invite,
+  .trip-invite em {
+    font-size: 34px;
+    letter-spacing: -1.4px;
+  }
+  .trip-location {
+    display: none;
+  }
+  .trip-dialog .trip-close {
+    top: 12px;
+    right: 12px;
+    background: #fffdf8;
+  }
+  .trip-desk {
+    padding: 22px;
+  }
+  .trip-desk h2 {
+    font-size: 24px;
+  }
+  .trip-desk > p {
+    font-size: 13px;
+    margin: 6px 0 18px;
+  }
+  .trip-desk form {
+    gap: 14px;
+  }
+  .trip-pair {
+    gap: 13px;
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .trip-dialog .trip-desk :is(input, select, textarea) {
+    font-size: 16px;
+    padding-top: 6px;
+    padding-bottom: 7px;
+  }
+  .trip-desk footer {
+    font-size: 12px;
+    padding-top: 18px;
+  }
+  .trip-dialog footer a {
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .trip-pair {
+    grid-template-columns: 1fr;
+  }
+  .trip-desk {
+    padding: 18px;
+  }
+}
