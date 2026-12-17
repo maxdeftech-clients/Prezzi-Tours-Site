@@ -11,7 +11,7 @@
   font:
     500 clamp(36px, 4vw, 58px)/1.08 'DM Sans',
     sans-serif;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
   color: #143e33;
   text-wrap: balance;
 }
@@ -39,7 +39,7 @@
 }
 .trip-planner [data-slot='card-title'] {
   font-size: 21px;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   font-weight: 600;
 }
 .trip-planner [data-slot='card-footer'] {

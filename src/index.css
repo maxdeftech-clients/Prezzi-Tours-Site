@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 
 @theme {
+  --font-serif: "Lora", Georgia, serif;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 750;
   --color-background: #fbfaf6;
   --color-foreground: #151a16;
   --color-primary: #00843d;
@@ -115,7 +118,7 @@
   font-family: var(--font-sans);
 }
 
-.island-site-canvas {background:#fbfaf6}
+
 .centered-island-footer { margin-top: 50px; padding: 58px 32px 30px; background: linear-gradient(135deg,#e7efe4b0,#f6efdbaa 55%,#dcece5a0); border-top: 0; color: #063b21; }
 .centered-footer-inner { max-width: 1120px; margin: auto; }
 .centered-footer-logo { display: block; margin: 0 auto 35px; cursor: pointer; }
@@ -167,3 +170,63 @@
 .island-form-control[type='date'] { display: block; min-width: 0; max-width: 100%; }
 .island-form-control[type='date']::-webkit-date-and-time-value { text-align: left; }
 .island-form-control[type='date']::-webkit-calendar-picker-indicator { margin-left: 8px; flex-shrink: 0; }
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-standard-italic.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("@fontsource-variable/lora/files/lora-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("@fontsource-variable/lora/files/lora-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* A single viewport-sized wash stays visible even on long itinerary pages. */
+#root { isolation:isolate; min-height:100svh }
+#root::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 4% 0%, #cef1dfad, transparent 57%),
+    radial-gradient(ellipse at 96% 18%, #ffe5b685, transparent 49%),
+    radial-gradient(ellipse at 85% 100%, #c8eeea91, transparent 55%),
+    linear-gradient(145deg, #f6faf1, #fffaf1 62%, #eff8ed);
+}
+body { font-optical-sizing:auto; font-kerning:normal }
+:is(button,input,textarea,select) { font-family:inherit }
+:where(h1,h2,h3) { letter-spacing:-.025em }
+:where(.island-site-canvas,.admin-area,.customer,.account-page) :where(p,li) { text-wrap:pretty }
+@media print { #root::before { display:none } }

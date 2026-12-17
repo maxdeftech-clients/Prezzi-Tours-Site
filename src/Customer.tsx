@@ -1,3 +1,4 @@
+import { PortalHeader } from "./components/PortalHeader";
 import { useAuth, useUser, useClerk, UserButton } from "@clerk/react";
 import { useEffect, useState } from "react";
 import {
@@ -6,7 +7,6 @@ import {
   Compass,
   UserRound,
   Users,
-  ExternalLink,
   Mail,
 } from "lucide-react";
 import { SlidingNumber } from "@animate-ui/react/primitives/texts/sliding-number";
@@ -19,7 +19,7 @@ import { OptimizedImage } from "./components/OptimizedImage";
 import { Calendar } from "./components/ui/calendar-icon";
 import { useTrips, type Session } from "./useTrips";
 import { useCurrency } from "./context/CurrencyContext";
-import { CONTACT_LINES, TOURS, BRAND_LOGO_PATH } from "./data/toursData";
+import { CONTACT_LINES, TOURS } from "./data/toursData";
 import { today } from "./bookings";
 import "./customer.css";
 
@@ -143,16 +143,7 @@ function Portal({ session }: { session: Session }) {
   const explore = "/?view=excursions";
   return (
     <Tabs value={tab} onValueChange={change} className="customer trip-planner">
-      <header className="bg-white border-b">
-        <div className="customer-bar">
-          <a href="/" aria-label="Prezzi Tours home">
-            <OptimizedImage
-              src={BRAND_LOGO_PATH}
-              width={76}
-              alt="Prezzi Tours"
-              loading="eager"
-            />
-          </a>
+      <PortalHeader account={<UserButton />}>
           <TabsList aria-label="Customer portal">
             {["Overview", "My bookings", "Profile"].map((label, i) => (
               <TabsTrigger
@@ -163,16 +154,7 @@ function Portal({ session }: { session: Session }) {
               </TabsTrigger>
             ))}
           </TabsList>
-          <div className="flex items-center gap-4">
-            <Button asChild variant="outline" size="sm">
-              <a href="/">
-                View site <ExternalLink />
-              </a>
-            </Button>
-            <UserButton />
-          </div>
-        </div>
-      </header>
+      </PortalHeader>
       <main className="mx-auto max-w-[1200px]">
         <TabsContent value="overview" className="customer-pane">
           <span className="planner-label">Customer portal</span>

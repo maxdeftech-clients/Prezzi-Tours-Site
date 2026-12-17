@@ -33,7 +33,7 @@ export const PoliciesScreen: React.FC<PoliciesScreenProps> = ({
           <span className="text-xs font-bold text-[#00843d] tracking-wide block">
             Prezzi Tours Jamaica · Traveler Protection & Legal
           </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-[#151a16] tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-medium text-[#151a16] tracking-tight">
             Policies, Safety & Terms of Service
           </h1>
           <p className="text-base text-[#505b52] leading-relaxed">
@@ -102,7 +102,7 @@ export const PoliciesScreen: React.FC<PoliciesScreenProps> = ({
               <span aria-hidden="true">·</span>
               <span>Montego Bay, Jamaica</span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#151a16] tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-medium text-[#151a16] tracking-tight">
               {currentPolicy.title}
             </h2>
             <p className="text-sm text-[#505b52] leading-relaxed max-w-[70ch]">

@@ -1,36 +1,8 @@
 .customer {
   min-height: 100vh;
-  background: #f7f7f2;
   --color-primary: #124636;
   --color-primary-foreground: white;
   overflow-wrap: anywhere;
-}
-.customer > header {
-  padding: 15px 0;
-}
-.customer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: min(1200px, 92%);
-  margin: auto;
-  gap: 12px;
-}
-.customer-bar [role="tablist"] {
-  background: transparent;
-  gap: 5px;
-  height: auto;
-  padding: 0;
-}
-.customer-bar [role="tab"] {
-  padding: 10px 16px;
-  border-radius: 9px;
-  font-size: 13px;
-}
-.customer-bar [role="tab"][data-state="active"] {
-  background: #124636;
-  color: white;
-  box-shadow: none;
 }
 .customer-pane {
   padding: 38px 30px;
@@ -99,23 +71,6 @@
     flex: auto;
   }
 }
-@media (max-width: 680px) {
-  .customer-bar {
-    flex-wrap: wrap;
-  }
-  .customer-bar [role="tablist"] {
-    order: 3;
-    width: 100%;
-  }
-  .customer-bar [role="tab"] {
-    flex: 1;
-    padding: 10px 6px;
-    font-size: 12px;
-  }
-  .customer > header {
-    padding: 10px 0;
-  }
-}
 .customer-grid > [data-slot="card"] {
   padding: 0;
   gap: 0;
@@ -127,7 +82,6 @@
   background: #124636;
   color: white;
 }
-.customer > header,
 .customer-grid button {
   border-color: #dce5df;
 }

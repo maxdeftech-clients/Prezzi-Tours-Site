@@ -9,7 +9,7 @@
   --island-sage: #d4edcb;
   --island-gold: #f4cf24;
   color: var(--island-ink);
-  font-family: "DM Sans", "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans);
 }
 .island-landing {
   background: transparent;
@@ -67,7 +67,7 @@
   z-index: 40;
   height: 100px;
   padding: 22px 36px 8px;
-  background: linear-gradient(#f1f6efeb 5%, #f1f6efb0 65%, #f1f6ef00);
+  background: linear-gradient(#e4f5e855, transparent);
 }
 .island-nav {
   max-width: 1200px;
@@ -1935,3 +1935,8 @@
 @media(max-width:900px){.island-nav-actions{margin-left:auto}}
 @media(max-width:600px){.island-account{right:calc(100% + 13px)}.island-account .island-nav-link{font-size:11px}}
 @media(max-width:350px){.island-account{right:calc(100% + 7px)}.island-account .island-nav-link{font-size:10px}}
+
+/* Keep display tracking proportional as headlines scale. */
+.island-landing :is(h1, h2) { letter-spacing: -.025em; }
+.island-landing .island-hero h1 { letter-spacing: -.027em; }
+.island-landing :is(h1, h2) em { letter-spacing: -.032em; }

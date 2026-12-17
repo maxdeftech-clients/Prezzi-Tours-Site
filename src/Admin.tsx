@@ -38,15 +38,8 @@ import {
   TableCell,
 } from "./components/ui/table";
 import { Analytics } from "./Analytics";
-import { OptimizedImage } from "./components/OptimizedImage";
+import { PortalHeader } from "./components/PortalHeader";
 import { Inbox } from "./Inbox";
-import {
-  LayoutDashboard,
-  CalendarCheck,
-  ChartColumn,
-  Mail,
-  ExternalLink,
-} from "lucide-react";
 export default function Admin() {
   const auth = useAuth();
   if (!auth.isLoaded) return <p className="wrap py-10">Loading sign-in…</p>;
@@ -271,53 +264,22 @@ export function Dashboard({
   const overview = tab === "Overview";
   return (
     <div className="admin-area office">
-      <header className="office-header">
-        <div className="frame office-nav">
-          <div className="office-logo">
-            <OptimizedImage
-              loading="eager"
-              src="/assets/prezzi-tours.png"
-              alt="Prezzi Tours"
-              width="75"
-              height="50"
-            />
-            <strong>Admin portal</strong>
-          </div>
-          <nav aria-label="Administration">
-            {[
-              ["Overview", LayoutDashboard],
-              ["Bookings", CalendarCheck],
-              ["Analytics", ChartColumn],
-              ["Inbox", Mail],
-            ].map(([label, Icon]) => {
-              const name = String(label);
-              return (
-                <Button
-                  variant="ghost"
-                  key={name}
-                  aria-current={tab === name ? "page" : undefined}
-                  onClick={() => {
-                    switchTab(name);
-                    filter("");
-                    search("");
-                  }}
-                >
-                  <Icon size={16} />
-                  {name}
-                </Button>
-              );
-            })}
-          </nav>
-          <div className="office-actions">
-            <Button asChild variant="outline" size="sm">
-              <a href="/">
-                View site <ExternalLink />
-              </a>
+      <PortalHeader account={account}>
+        <nav aria-label="Administration">
+          {["Overview", "Bookings", "Analytics", "Inbox"].map(name => (
+            <Button key={name} variant="ghost" className="island-nav-link"
+              aria-current={tab === name ? "page" : undefined}
+              onClick={() => {
+                switchTab(name);
+                filter("");
+                search("");
+                window.scrollTo(0, 0);
+              }}>
+              {name}
             </Button>
-            {account}
-          </div>
-        </div>
-      </header>
+          ))}
+        </nav>
+      </PortalHeader>
       <main className="frame">
         {tab === "Inbox" && rows ? (
           <Inbox request={(update) => request(update, true)} />
