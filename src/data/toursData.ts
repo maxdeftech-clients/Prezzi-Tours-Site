@@ -7,9 +7,13 @@ import {
   Tour,
 } from '../types/tours';
 
-export const WHATSAPP_NUMBER_DISPLAY = '1876-790-1243';
-export const WHATSAPP_NUMBER_E164 = '18767901243';
-export const BRAND_LOGO_PATH = '/assets/prezzi-logo-transparent.png';
+export const WHATSAPP_NUMBER_DISPLAY = '+1 876-216-5284';
+export const WHATSAPP_NUMBER_E164 = '18762165284';
+export const CONTACT_LINES = [
+  { label: 'Business', number: WHATSAPP_NUMBER_E164, display: WHATSAPP_NUMBER_DISPLAY },
+  { label: 'Dispatch', number: '18767901243', display: '+1 876-790-1243' },
+];
+export const BRAND_LOGO_PATH = '/assets/prezzi-tours.png';
 export const POSTER_IMAGE_PATH = '/assets/aistudio/image_22b430d5.png';
 
 export const CATEGORY_FILTERS: { id: CategoryId; label: string }[] = [
@@ -970,7 +974,7 @@ export const PORT_HUBS: PortHub[] = [
     name: 'Negril Seven Mile',
     region: 'Westmoreland Parish',
     terminalName: 'Seven Mile Beach & West End Cliff Resorts',
-    pickupWindow: 'Confirmed lobby pickup via WhatsApp (+1 876-790-1243)',
+    pickupWindow: 'Confirmed lobby pickup via WhatsApp (+1 876-216-5284)',
     meetingPoint: 'Your Resort Front Lobby or Beachfront Dock',
     highlights: [
       "Minutes from Rick's Café cliff diving & Seven Mile Beach",
@@ -999,7 +1003,7 @@ export const CHARTER_TIERS: CharterTier[] = [
     features: [
       "Pair any 2+ activities (e.g., Dunn's River + Blue Hole, ATV + Bamboo Rafting)",
       'Save on bundled round trip private transportation',
-      'Instant WhatsApp quote from Prezzitours (+1 876-790-1243)',
+      'Instant WhatsApp quote from Prezzitours (+1 876-216-5284)',
     ],
   },
   {
@@ -1041,7 +1045,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Pickups & Ports',
     question: 'Where do pickups take place for cruise ships, hotels, and villas?',
     answer:
-      'We pick up directly at Montego Bay (including MBJ Airport and all Rose Hall/Hip Strip resorts), Ocho Rios Cruise Terminal & Reynold’s Pier, Historic Falmouth Cruise Port, and Negril Seven Mile Beach resorts. Your driver meets you at the main resort lobby or the Independent Tour Operator Pavilion inside port gates, exact pickup time and driver details are confirmed via WhatsApp (1876-790-1243).',
+      'We pick up directly at Montego Bay (including MBJ Airport and all Rose Hall/Hip Strip resorts), Ocho Rios Cruise Terminal & Reynold’s Pier, Historic Falmouth Cruise Port, and Negril Seven Mile Beach resorts. Your driver meets you at the main resort lobby or the Independent Tour Operator Pavilion inside port gates, exact pickup time and driver details are confirmed via WhatsApp (1876-216-5284).',
   },
   {
     id: 'faq-ship-return',
@@ -1081,7 +1085,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Activity Policies',
     question: 'Can we combine multiple excursions or adjust plans for weather or ship delays?',
     answer:
-      'Yes, you can pair any two or more activities (for example, Dunn’s River + Blue Hole, ATV + Bamboo Rafting, or Jet Car + Rick’s Café) in a single private ride to save on bundled transportation. If your cruise ship itinerary shifts or tropical weather affects an outdoor activity, message 1876-790-1243 on WhatsApp as early as possible and we will reschedule or adjust stops cleanly.',
+      'Yes, you can pair any two or more activities (for example, Dunn’s River + Blue Hole, ATV + Bamboo Rafting, or Jet Car + Rick’s Café) in a single private ride to save on bundled transportation. If your cruise ship itinerary shifts or tropical weather affects an outdoor activity, message 1876-216-5284 on WhatsApp as early as possible and we will reschedule or adjust stops cleanly.',
   },
 ];
 
@@ -1238,7 +1242,7 @@ export const PRO_TRAVELER_TIPS: RegionTravelTips[] = [
       'Bring reef safe sunscreen, waterproof phone protection, and a quick dry towel for beach and river excursions.',
     ],
     timingAndPortAdvice: [
-      'Save Prezzitours WhatsApp (+1 876-790-1243) offline so your driver and dispatch team are one tap away at any terminal gate.',
+      'Save Prezzitours WhatsApp (+1 876-216-5284) offline so your driver and dispatch team are one tap away at any terminal gate.',
       'Pair two nearby attractions on the same corridor (like Dunn’s River + Blue Hole or Seven Mile + Rick’s Café) to cut highway drive time.',
       'Always confirm your ship’s local Jamaica time vs. shipboard clock before scheduling cruise pickups.',
     ],

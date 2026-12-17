@@ -427,6 +427,28 @@
       }
     ]
   },
+  "/assets/prezzi-tours.png": {
+    "width": 1537,
+    "height": 1023,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/assets/optimized/7d8dd7ca8b67-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/assets/optimized/7d8dd7ca8b67-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/assets/optimized/7d8dd7ca8b67-1280.webp"
+      },
+      {
+        "width": 1537,
+        "src": "/assets/optimized/7d8dd7ca8b67-1537.webp"
+      }
+    ]
+  },
   "/assets/prezzitours-registration.png": {
     "width": 960,
     "height": 1280,

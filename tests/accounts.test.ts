@@ -29,7 +29,12 @@ test("Clerk account isolation, verified guest history and admin access", async (
   const rows: Record<string, unknown>[] = [];
   const encode = (x: object) =>
     Buffer.from(JSON.stringify(x)).toString("base64url");
-  async function call(sub: string, method = "GET", mine = true, body?: object) {
+  async function call(
+    sub: string,
+    method = "GET",
+    mine: boolean | "role" | "messages" = true,
+    body?: object,
+  ) {
     const now = Math.floor(Date.now() / 1000);
     const data =
       encode({
@@ -53,14 +58,22 @@ test("Clerk account isolation, verified guest history and admin access", async (
       "." +
       sign("RSA-SHA256", Buffer.from(data), privateKey).toString("base64url");
     return bookings(
-      new Request(url + (mine ? "?scope=mine" : ""), {
-        method,
-        headers: {
-          Authorization: "Bearer " + token,
-          "Content-Type": "application/json",
+      new Request(
+        url +
+          (typeof mine === "string"
+            ? "?scope=" + mine
+            : mine
+              ? "?scope=mine"
+              : ""),
+        {
+          method,
+          headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(body),
         },
-        body: JSON.stringify(body),
-      }),
+      ),
       env,
     );
   }
@@ -131,6 +144,14 @@ test("Clerk account isolation, verified guest history and admin access", async (
     ).status,
     201,
   );
+  assert.deepEqual(await (await call("user_ceo", "GET", "role")).json(), {
+    admin: true,
+  });
+  assert.deepEqual(await (await call("user_two", "GET", "role")).json(), {
+    admin: false,
+  });
+  assert.equal((await call("user_two", "GET", "messages")).status, 403);
+  assert.equal((await call("user_two", "PATCH", "messages")).status, 403);
   assert.equal(rows[0].clerk_user_id, "user_one");
   assert.equal(
     (

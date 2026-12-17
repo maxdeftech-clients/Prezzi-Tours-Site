@@ -130,7 +130,7 @@ const createChapters = (
   {
     start: 52.9,
     label: 'Book With Prezzi Tours',
-    caption: 'Call or WhatsApp 1876-790-1243 for instant island dispatch.',
+    caption: 'Call or WhatsApp 1876-216-5284 for instant island dispatch.',
   },
 ];
 

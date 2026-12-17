@@ -27,7 +27,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from "./components/ui/sheet";
-import { DonutChart, UsageMeter } from "./Charts";
+import { UsageMeter } from "./Charts";
 
 import {
   Table,
@@ -37,7 +37,16 @@ import {
   TableRow,
   TableCell,
 } from "./components/ui/table";
-import { LineChart } from "./components/ui/line-chart";
+import { Analytics } from "./Analytics";
+import { OptimizedImage } from "./components/OptimizedImage";
+import { Inbox } from "./Inbox";
+import {
+  LayoutDashboard,
+  CalendarCheck,
+  ChartColumn,
+  Mail,
+  ExternalLink,
+} from "lucide-react";
 export default function Admin() {
   const auth = useAuth();
   if (!auth.isLoaded) return <p className="wrap py-10">Loading sign-in…</p>;
@@ -51,16 +60,19 @@ function Gate() {
     <Dashboard
       key={auth.userId}
       account={<UserButton />}
-      request={async (update) => {
+      request={async (update, messages) => {
         const token = await auth.getToken();
-        const r = await fetch("/api/bookings", {
-          method: update ? "PATCH" : "GET",
-          headers: {
-            Authorization: "Bearer " + token,
-            "Content-Type": "application/json",
+        const r = await fetch(
+          messages ? "/api/bookings?scope=messages" : "/api/bookings",
+          {
+            method: update ? "PATCH" : "GET",
+            headers: {
+              Authorization: "Bearer " + token,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(update),
           },
-          body: JSON.stringify(update),
-        });
+        );
         if (!r.ok)
           throw Error(
             (
@@ -77,7 +89,7 @@ function Gate() {
     />
   );
 }
-type RequestFn = (update?: object) => Promise<any>;
+type RequestFn = (update?: object, messages?: boolean) => Promise<any>;
 export function Dashboard({
   request,
   account,
@@ -85,6 +97,7 @@ export function Dashboard({
   request: RequestFn;
   account: React.ReactNode;
 }) {
+  const [tab, switchTab] = useState("Overview");
   const [rows, set] = useState<Booking[]>(),
     [busy, loading] = useState(false),
     [error, fail] = useState("");
@@ -111,7 +124,7 @@ export function Dashboard({
     void refresh();
   }, []);
   useEffect(() => {
-    if (!rows || selected || busy) return;
+    if (!rows || selected || busy || tab === "Inbox") return;
     const sync = () => {
       if (!document.hidden) void refresh();
     };
@@ -121,7 +134,7 @@ export function Dashboard({
       window.clearInterval(timer);
       window.removeEventListener("focus", sync);
     };
-  }, [rows, selected, busy]);
+  }, [rows, selected, busy, tab]);
   const range = (rows || []).filter(
     (x) =>
       (!from || x.date >= from) &&
@@ -158,8 +171,7 @@ export function Dashboard({
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
   );
-  const [tab, switchTab] = useState("Overview"),
-    [page, go] = useState(0),
+  const [page, go] = useState(0),
     [reverse, flip] = useState(false);
   useEffect(() => go(0), [q, status, from, to, service, sort, reverse, tab]);
   const title = (x: Booking) => services[x.service]?.title ?? x.service;
@@ -259,351 +271,337 @@ export function Dashboard({
   const overview = tab === "Overview";
   return (
     <div className="admin-area office">
-      <header>
-        <div className="frame mast">
-          <img
-            src="/assets/prezzi-logo-transparent.png"
-            alt="Prezzi Tours"
-            width="83"
-          />
-          <nav>
-            {["Overview", "Bookings", "Analytics"].map((t) => (
-              <button
-                key={t}
-                aria-current={tab === t ? "page" : undefined}
-                onClick={() => {
-                  switchTab(t);
-                  filter("");
-                  search("");
-                }}
-              >
-                {t}
-              </button>
-            ))}
+      <header className="office-header">
+        <div className="frame office-nav">
+          <div className="office-logo">
+            <OptimizedImage
+              loading="eager"
+              src="/assets/prezzi-tours.png"
+              alt="Prezzi Tours"
+              width="75"
+              height="50"
+            />
+            <strong>Admin portal</strong>
+          </div>
+          <nav aria-label="Administration">
+            {[
+              ["Overview", LayoutDashboard],
+              ["Bookings", CalendarCheck],
+              ["Analytics", ChartColumn],
+              ["Inbox", Mail],
+            ].map(([label, Icon]) => {
+              const name = String(label);
+              return (
+                <Button
+                  variant="ghost"
+                  key={name}
+                  aria-current={tab === name ? "page" : undefined}
+                  onClick={() => {
+                    switchTab(name);
+                    filter("");
+                    search("");
+                  }}
+                >
+                  <Icon size={16} />
+                  {name}
+                </Button>
+              );
+            })}
           </nav>
-          <a href="/">View site</a>
-          {account}
+          <div className="office-actions">
+            <Button asChild variant="outline" size="sm">
+              <a href="/">
+                View site <ExternalLink />
+              </a>
+            </Button>
+            {account}
+          </div>
         </div>
       </header>
       <main className="frame">
-        <div className="headline">
-          <h1>{tab}</h1>
-          <div className="dates">
-            <CalendarDays size={16} />
-            <span>Trip dates</span>
-            <input
-              aria-label="From"
-              type="date"
-              value={from}
-              max={to}
-              onChange={(e) => start(e.target.value)}
-            />
-            –
-            <input
-              aria-label="Until"
-              type="date"
-              min={from}
-              value={to}
-              onChange={(e) => end(e.target.value)}
-            />
-            {(from || to) && (
-              <button
-                onClick={() => {
-                  start("");
-                  end("");
-                }}
-              >
-                Clear
-              </button>
-            )}
-          </div>
-          <button
-            className="reload"
-            aria-label="Refresh bookings"
-            disabled={busy}
-            onClick={refresh}
-          >
-            <RefreshCw size={16} className={busy ? "animate-spin" : ""} />
-          </button>
-        </div>
-        {error && <p role="alert">{error}</p>}
-        {!rows && !error && <p>Loading bookings…</p>}
-        {rows && (
+        {tab === "Inbox" && rows ? (
+          <Inbox request={(update) => request(update, true)} />
+        ) : (
           <>
-            <div className="tools">
-              <select
-                aria-label="Experience"
-                value={service}
-                onChange={(e) => choose(e.target.value)}
-              >
-                <option value="">All experiences</option>
-                {keys.map((k) => (
-                  <option value={k} key={k}>
-                    {services[k].title}
-                  </option>
-                ))}
-              </select>
-              <span>USD · Jamaica</span>
-            </div>
-            {tab !== "Bookings" && (
-              <>
-                <section className="totals">
-                  {metrics.map(([label, n, detail, target]) => (
-                    <button key={label} onClick={() => drill(target)}>
-                      <span>{label}</span>
-                      <strong>{n}</strong>
-                      <small>{detail}</small>
-                    </button>
-                  ))}
-                </section>
-                <div className="plots">
-                  <section className="paper">
-                    <h2>Revenue by trip date</h2>
-                    <p>
-                      {step > 1
-                        ? step + "-day intervals from " + formatDate(first)
-                        : "Daily totals"}{" "}
-                      · Excludes cancellations and unpriced trips
-                    </p>
-                    {trend.length === 1 ? (
-                      <div className="single">
-                        {trend[0].date} · {sum(active)} estimated ·{" "}
-                        {sum(booked)} confirmed
-                      </div>
-                    ) : (
-                      <LineChart
-                        label="Revenue by trip date in USD"
-                        className="mt-5"
-                        data={trend}
-                        xKey="date"
-                        height={148}
-                        area
-                        zero
-                        formatValue={money}
-                        emptyLabel="No active trips in this range"
-                        series={[
-                          {
-                            key: "estimated",
-                            label: "Estimated",
-                            className: "text-[#166255]",
-                          },
-                          {
-                            key: "confirmed",
-                            label: "Confirmed",
-                            className: "text-[#b48438]",
-                            variant: "dashed",
-                          },
-                        ]}
-                      />
-                    )}
-                  </section>
-                  <section className="paper">
-                    <h2>Booking status</h2>
-                    <p>Select a status to view requests</p>
-                    <div className="mt-7">
-                      <DonutChart rows={range} select={drill} />
-                    </div>
-                  </section>
-                </div>
-              </>
-            )}
-            {tab === "Analytics" ? (
-              <section className="paper">
-                <h2>Experience performance</h2>
-                <p>Ranked by estimated revenue · Active requests only</p>
-                {keys
-                  .map((k) => ({
-                    k,
-                    list: active.filter((x) => x.service === k),
-                  }))
-                  .filter((a) => a.list.length)
-                  .map((a) => ({
-                    ...a,
-                    total: a.list.reduce((n, x) => n + (x.amount ?? 0), 0),
-                  }))
-                  .sort((a, b) => b.total - a.total)
-                  .map(({ k, list }) => (
-                    <button
-                      className="rank"
-                      key={k}
-                      onClick={() => {
-                        choose(k);
-                        drill("Active");
-                      }}
-                    >
-                      <span>
-                        {services[k].title}
-                        <UsageMeter value={list.length} max={active.length} />
-                      </span>
-                      <span>{list.length} requests</span>
-                      <b>{sum(list)}</b>
-                    </button>
-                  ))}
-                {!active.length && <p>No active bookings.</p>}
-              </section>
-            ) : (
-              <section className="paper ledger">
-                <div className="bar">
-                  <h2>{overview ? "Recent bookings" : "Booking register"}</h2>
-                  <label>
-                    <Search size={16} />
-                    <input
-                      type="search"
-                      aria-label="Search bookings"
-                      placeholder="Guest, phone or reference"
-                      value={q}
-                      onChange={(e) => search(e.target.value)}
-                    />
-                  </label>
-                  <select
-                    aria-label="Booking status"
-                    value={status}
-                    onChange={(e) => filter(e.target.value)}
+            <div className="headline">
+              <h1>{tab}</h1>
+              <div className="dates">
+                <CalendarDays size={16} />
+                <span>Trip dates</span>
+                <input
+                  aria-label="From"
+                  type="date"
+                  value={from}
+                  max={to}
+                  onChange={(e) => start(e.target.value)}
+                />
+                –
+                <input
+                  aria-label="Until"
+                  type="date"
+                  min={from}
+                  value={to}
+                  onChange={(e) => end(e.target.value)}
+                />
+                {(from || to) && (
+                  <button
+                    onClick={() => {
+                      start("");
+                      end("");
+                    }}
                   >
-                    <option value="">All statuses</option>
-                    {[
-                      ...statuses,
-                      "Needs pricing",
-                      "Priced",
-                      "Today’s pickups",
-                      "Booked",
-                      "Active",
-                    ].map((s) => (
-                      <option key={s}>{s}</option>
+                    Clear
+                  </button>
+                )}
+              </div>
+              <button
+                className="reload"
+                aria-label="Refresh bookings"
+                disabled={busy}
+                onClick={refresh}
+              >
+                <RefreshCw size={16} className={busy ? "animate-spin" : ""} />
+              </button>
+            </div>
+            {error && <p role="alert">{error}</p>}
+            {!rows && !error && <p>Loading bookings…</p>}
+            {rows && (
+              <>
+                <div className="tools">
+                  <select
+                    aria-label="Experience"
+                    value={service}
+                    onChange={(e) => choose(e.target.value)}
+                  >
+                    <option value="">All experiences</option>
+                    {keys.map((k) => (
+                      <option value={k} key={k}>
+                        {services[k].title}
+                      </option>
                     ))}
                   </select>
+                  <span>USD · Jamaica</span>
                 </div>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      {[
-                        "Guest",
-                        "Experience",
-                        "Trip date",
-                        "Status",
-                        "Amount",
-                      ].map((s) => (
-                        <TableHead
-                          key={s}
-                          aria-sort={
-                            sort === s
-                              ? reverse !== (s === "Amount")
-                                ? "descending"
-                                : "ascending"
-                              : "none"
-                          }
-                        >
-                          <button
-                            onClick={() => {
-                              flip(sort === s ? !reverse : false);
-                              order(s);
-                            }}
-                          >
-                            {s}
-                            {sort === s && (
-                              <span className="sort-direction">
-                                {reverse !== (s === "Amount") ? "Desc" : "Asc"}
-                              </span>
-                            )}
-                          </button>
-                        </TableHead>
-                      ))}
-                      <TableHead>
-                        <span className="sr-only">Open</span>
-                      </TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {results.slice(current * 8, current * 8 + 8).map((x) => (
-                      <TableRow key={x.id} onClick={() => open(x)}>
-                        <TableCell>
-                          <button onClick={() => open(x)}>
-                            <b>{x.name}</b>
-                            <small>
-                              {x.notes.match(/^PT-(?:CB-)?\d{4}/)?.[0] ||
-                                x.email}
-                            </small>
-                          </button>
-                        </TableCell>
-                        <TableCell>
-                          {title(x)}
-                          <small>{x.adults + childCount(x)} guests</small>
-                        </TableCell>
-                        <TableCell>
-                          {new Date(x.date + "T12:00Z").toLocaleDateString(
-                            "en-GB",
-                            {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                              timeZone: "UTC",
-                            },
-                          )}
-                        </TableCell>
-                        <TableCell>
-                          <span className="badge" data-state={x.status}>
-                            {x.status}
-                          </span>
-                        </TableCell>
-                        <TableCell>
-                          <b>{money(x.amount)}</b>
-                        </TableCell>
-                        <TableCell>
-                          <span className="open-booking">View</span>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-                {!results.length && (
-                  <div className="single">
-                    {rows.length
-                      ? "No bookings match these filters."
-                      : "New requests will appear here."}
-                  </div>
+                {tab !== "Bookings" && (
+                  <Analytics
+                    metrics={metrics}
+                    rows={range}
+                    trend={trend}
+                    select={drill}
+                    interval={
+                      step > 1
+                        ? step + "-day intervals from " + formatDate(first)
+                        : "Daily totals"
+                    }
+                  />
                 )}
-                <footer>
-                  {results.length} bookings{" "}
-                  {sort !== "Newest" && (
-                    <button
-                      onClick={() => {
-                        order("Newest");
-                        flip(false);
-                      }}
-                    >
-                      Reset sort
-                    </button>
-                  )}
-                  <button
-                    aria-label="Previous page"
-                    disabled={!current}
-                    onClick={() => go(current - 1)}
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
-                  {current + 1} / {pages}
-                  <button
-                    aria-label="Next page"
-                    disabled={current + 1 >= pages}
-                    onClick={() => go(current + 1)}
-                  >
-                    <ChevronRight size={16} />
-                  </button>
-                </footer>
-              </section>
+                {tab === "Analytics" ? (
+                  <section className="paper">
+                    <h2>Experience performance</h2>
+                    <p>Ranked by estimated revenue · Active requests only</p>
+                    {keys
+                      .map((k) => ({
+                        k,
+                        list: active.filter((x) => x.service === k),
+                      }))
+                      .filter((a) => a.list.length)
+                      .map((a) => ({
+                        ...a,
+                        total: a.list.reduce((n, x) => n + (x.amount ?? 0), 0),
+                      }))
+                      .sort((a, b) => b.total - a.total)
+                      .map(({ k, list }) => (
+                        <button
+                          className="rank"
+                          key={k}
+                          onClick={() => {
+                            choose(k);
+                            drill("Active");
+                          }}
+                        >
+                          <span>
+                            {services[k].title}
+                            <UsageMeter
+                              value={list.length}
+                              max={active.length}
+                            />
+                          </span>
+                          <span>{list.length} requests</span>
+                          <b>{sum(list)}</b>
+                        </button>
+                      ))}
+                    {!active.length && <p>No active bookings.</p>}
+                  </section>
+                ) : (
+                  <section className="paper ledger">
+                    <div className="bar">
+                      <h2>
+                        {overview ? "Recent bookings" : "Booking register"}
+                      </h2>
+                      <label>
+                        <Search size={16} />
+                        <input
+                          type="search"
+                          aria-label="Search bookings"
+                          placeholder="Guest, phone or reference"
+                          value={q}
+                          onChange={(e) => search(e.target.value)}
+                        />
+                      </label>
+                      <select
+                        aria-label="Booking status"
+                        value={status}
+                        onChange={(e) => filter(e.target.value)}
+                      >
+                        <option value="">All statuses</option>
+                        {[
+                          ...statuses,
+                          "Needs pricing",
+                          "Priced",
+                          "Today’s pickups",
+                          "Booked",
+                          "Active",
+                        ].map((s) => (
+                          <option key={s}>{s}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          {[
+                            "Guest",
+                            "Experience",
+                            "Trip date",
+                            "Status",
+                            "Amount",
+                          ].map((s) => (
+                            <TableHead
+                              key={s}
+                              aria-sort={
+                                sort === s
+                                  ? reverse !== (s === "Amount")
+                                    ? "descending"
+                                    : "ascending"
+                                  : "none"
+                              }
+                            >
+                              <button
+                                onClick={() => {
+                                  flip(sort === s ? !reverse : false);
+                                  order(s);
+                                }}
+                              >
+                                {s}
+                                {sort === s && (
+                                  <span className="sort-direction">
+                                    {reverse !== (s === "Amount")
+                                      ? "Desc"
+                                      : "Asc"}
+                                  </span>
+                                )}
+                              </button>
+                            </TableHead>
+                          ))}
+                          <TableHead>
+                            <span className="sr-only">Open</span>
+                          </TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {results
+                          .slice(current * 8, current * 8 + 8)
+                          .map((x) => (
+                            <TableRow key={x.id} onClick={() => open(x)}>
+                              <TableCell>
+                                <button onClick={() => open(x)}>
+                                  <b>{x.name}</b>
+                                  <small>
+                                    {x.notes.match(/^PT-(?:CB-)?\d{4}/)?.[0] ||
+                                      x.email}
+                                  </small>
+                                </button>
+                              </TableCell>
+                              <TableCell>
+                                {title(x)}
+                                <small>{x.adults + childCount(x)} guests</small>
+                              </TableCell>
+                              <TableCell>
+                                {new Date(
+                                  x.date + "T12:00Z",
+                                ).toLocaleDateString("en-GB", {
+                                  day: "numeric",
+                                  month: "short",
+                                  year: "numeric",
+                                  timeZone: "UTC",
+                                })}
+                              </TableCell>
+                              <TableCell>
+                                <span className="badge" data-state={x.status}>
+                                  {x.status}
+                                </span>
+                              </TableCell>
+                              <TableCell>
+                                <b>{money(x.amount)}</b>
+                              </TableCell>
+                              <TableCell>
+                                <span className="open-booking">View</span>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                      </TableBody>
+                    </Table>
+                    {!results.length && (
+                      <div className="single">
+                        {rows.length
+                          ? "No bookings match these filters."
+                          : "New requests will appear here."}
+                      </div>
+                    )}
+                    <footer>
+                      {results.length} bookings{" "}
+                      {sort !== "Newest" && (
+                        <button
+                          onClick={() => {
+                            order("Newest");
+                            flip(false);
+                          }}
+                        >
+                          Reset sort
+                        </button>
+                      )}
+                      <button
+                        aria-label="Previous page"
+                        disabled={!current}
+                        onClick={() => go(current - 1)}
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+                      {current + 1} / {pages}
+                      <button
+                        aria-label="Next page"
+                        disabled={current + 1 >= pages}
+                        onClick={() => go(current + 1)}
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </footer>
+                  </section>
+                )}
+              </>
+            )}
+            {selected && (
+              <Editor
+                x={selected}
+                request={request}
+                close={() => open(undefined)}
+                saved={(updated) => {
+                  set(rows?.map((x) => (x.id === updated.id ? updated : x)));
+                  open(undefined);
+                }}
+              />
             )}
           </>
-        )}
-        {selected && (
-          <Editor
-            x={selected}
-            request={request}
-            close={() => open(undefined)}
-            saved={(updated) => {
-              set(rows?.map((x) => (x.id === updated.id ? updated : x)));
-              open(undefined);
-            }}
-          />
         )}
       </main>
     </div>

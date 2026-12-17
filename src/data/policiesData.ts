@@ -11,7 +11,7 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     clauses: [
       {
         heading: '1. Cruise Ship Missed Port & Late Docking Guarantee (100% Refund)',
-        body: 'If your cruise ship skips Montego Bay, Ocho Rios, or Falmouth, alters its port of call due to sea conditions, or docks too late to complete your scheduled excursion, you receive a 100% refund of any prepaid booking amount or deposit upon notifying Prezzi Tours via WhatsApp (+1 876-790-1243).',
+        body: 'If your cruise ship skips Montego Bay, Ocho Rios, or Falmouth, alters its port of call due to sea conditions, or docks too late to complete your scheduled excursion, you receive a 100% refund of any prepaid booking amount or deposit upon notifying Prezzi Tours via WhatsApp (+1 876-216-5284).',
       },
       {
         heading: '2. Standard Advance Cancellation Windows',
@@ -108,12 +108,12 @@ export const TOUR_POLICIES: PolicyDocument[] = [
         body: 'Your contact details are used solely to dispatch your driver, confirm resort/port gate clearance, prepare custom excursion quotes, and notify you of weather or schedule updates. Prezzi Tours never sells, rents, or trades traveler personal data to third party marketers.',
       },
       {
-        heading: '3. Local Trip Wallet & Direct WhatsApp Messaging',
-        body: 'Reservations and combo estimates saved in "My Bookings" are stored locally in your browser storage for quick reference. Submitted reservations and inquiries are also sent to Prezzi Tours for booking management. Sending a reservation or inquiry via WhatsApp opens a direct encrypted chat with Prezzi Tours (+1 876-790-1243).',
+        heading: '3. My Bookings & Direct WhatsApp Messaging',
+        body: 'Prezzi Tours stores submitted bookings and contact messages to manage reservations and respond to inquiries. My Bookings shows account bookings and guest bookings linked to your verified primary email. Guest checkout also keeps a copy in your browser. Sending a reservation or inquiry via WhatsApp opens a direct encrypted chat with Prezzi Tours (+1 876-216-5284).',
       },
       {
         heading: '4. Data Retention & Deletion Requests',
-        body: 'In accordance with Jamaica’s Data Protection Act, you may request access to, correction of, or deletion of your trip inquiry details at any time by messaging +1 876-790-1243 on WhatsApp. Clearing your trip wallet removes only the copy stored in your browser.',
+        body: 'In accordance with Jamaica’s Data Protection Act, you may request access to, correction of, or deletion of your trip inquiry details at any time by messaging +1 876-216-5284 on WhatsApp. Clearing your trip wallet removes only the copy stored in your browser.',
       },
     ],
   },

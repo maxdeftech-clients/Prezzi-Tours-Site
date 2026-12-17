@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="island-wordmark"
           aria-label="Prezzi Tours home"
         >
-          <OptimizedImage loading="eager" className="official-nav-logo" src="/assets/prezzi-logo-transparent.png" alt="Prezzi Tours" />
+          <OptimizedImage loading="eager" className="official-nav-logo" src="/assets/prezzi-tours.png" alt="Prezzi Tours" />
         </button>
         <nav aria-label="Primary navigation" className="island-desktop-links">
           {links}

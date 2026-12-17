@@ -94,7 +94,7 @@ const index = [
   entry(
     "Help",
     "Contact Prezzi Tours",
-    "telephone phone number call whatsapp 18767901243 instagram tiktok social media",
+    "telephone phone number call whatsapp 18762165284 18767901243 contact form message instagram tiktok social media",
     (a) => a.contact(),
   ),
   entry("Help", "Plan a trip", "concierge custom inquiry quote", (a) =>

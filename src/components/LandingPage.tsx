@@ -290,7 +290,7 @@ export function LandingPage({
             <div className="hero-stamp" aria-hidden="true">
               <OptimizedImage
                 className="hero-stamp-logo"
-                src="/assets/prezzi-logo-transparent.png"
+                src="/assets/prezzi-tours.png"
                 alt=""
               />
               <span>

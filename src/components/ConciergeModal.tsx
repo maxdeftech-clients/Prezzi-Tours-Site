@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { Label } from "./ui/label";
 import { useRef, useState, type FormEvent } from "react";
 import { ChevronDown, Phone, Pencil, MessageCircle } from "lucide-react";
-import { PORT_HUBS, TOURS, WHATSAPP_NUMBER_E164 } from "../data/toursData";
+import { PORT_HUBS, TOURS, CONTACT_LINES } from "../data/toursData";
 import {
   Dialog,
   DialogContent,
@@ -19,10 +19,8 @@ interface ConciergeModalProps {
   prefilledTour?: string;
   onClose: () => void;
 }
-const displayPhone = WHATSAPP_NUMBER_E164.replace(
-  /^(\d)(\d{3})(\d{3})(\d{4})$/,
-  "+$1 $2 $3 $4",
-);
+const formatLine = (number: string) =>
+  number.replace(/^(\d)(\d{3})(\d{3})(\d{4})$/, "+$1 $2 $3 $4");
 const topics = [
   "Tour pricing",
   "Custom activity combo",
@@ -69,7 +67,8 @@ export const ConciergeModal = ({
   const [review, setReview] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  const url = "https://wa.me/" + WHATSAPP_NUMBER_E164;
+  const [line, setLine] = useState(CONTACT_LINES[0].number);
+  const url = "https://wa.me/" + line;
   const draft = [
     "Hi Prezzi Tours!",
     topic,
@@ -219,10 +218,22 @@ export const ConciergeModal = ({
                 </Button>
               </form>
             )}
+            <div className="mt-4">
+              <Choice
+                label="Call or WhatsApp"
+                value={CONTACT_LINES.find((l) => l.number === line)!.display}
+                change={(value) =>
+                  setLine(
+                    CONTACT_LINES.find((l) => l.display === value)!.number,
+                  )
+                }
+                options={CONTACT_LINES.map((l) => l.display)}
+              />
+            </div>
             <footer>
-              <a href={"tel:+" + WHATSAPP_NUMBER_E164}>
+              <a href={"tel:+" + line}>
                 <Phone size={15} />
-                {displayPhone}
+                {formatLine(line)}
               </a>
               <a href={url} target="_blank" rel="noopener noreferrer">
                 <MessageCircle size={18} />

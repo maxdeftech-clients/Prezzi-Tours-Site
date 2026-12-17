@@ -163,3 +163,53 @@ test("production release rejects staging and validates both services without rea
   await import(check.href + "?right");
   assert.equal(calls.length, 3);
 });
+
+test("contact submissions are validated and separate from reservations", async (t) => {
+  const env = {
+    SUPABASE_URL: "https://db.example.org",
+    SUPABASE_SECRET_KEY: "sb_secret_dummy",
+    APP_URL: "https://example.org",
+    CLERK_SECRET_KEY: "sk_live_dummy",
+  };
+  const endpoint = url + "?scope=messages";
+  const contact = {
+    id: crypto.randomUUID(),
+    name: "Guest",
+    email: "guest@example.org",
+    phone: "+1 876 555 5555",
+    message: "Tour availability",
+  };
+  let writes = 0;
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (path: string, opts: RequestInit) => {
+      assert.equal(new URL(path).pathname, "/rest/v1/prezzi_messages");
+      assert.deepEqual(JSON.parse(String(opts.body)), contact);
+      writes++;
+      return new Response(null, { status: 201 });
+    },
+  );
+  const post = (payload: object) =>
+    bookings(
+      new Request(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...contact, ...payload }),
+      }),
+      env,
+    );
+  for (const method of ["GET", "PATCH"])
+    assert.equal(
+      (await bookings(new Request(endpoint, { method }), env)).status,
+      401,
+    );
+  assert.equal((await post({ message: "   " })).status, 400);
+  assert.equal((await post({ email: "invalid" })).status, 400);
+  assert.equal(
+    (await post({ status: "Resolved", internal: "override", website: "" }))
+      .status,
+    201,
+  );
+  assert.equal(writes, 1);
+});

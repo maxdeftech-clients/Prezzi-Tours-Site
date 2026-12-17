@@ -1,3 +1,5 @@
+import { ContactForm } from "./ContactForm";
+import { CONTACT_LINES } from "../data/toursData";
 import { OptimizedImage } from "./OptimizedImage";
 import { useState } from "react";
 import { Phone, MapPin, FileCheck2, MessageCircle } from "lucide-react";
@@ -116,51 +118,59 @@ export function AboutScreen({
             Reach us directly to talk dates, pickup details, or your perfect mix
             of adventures.
           </p>
-        </div>
-        <div className="contact-links">
-          <a href="tel:+18767901243">
-            <Phone />
-            <span>
-              <small>CALL PREZZI TOURS</small>+1 876 790 1243
-            </span>
-          </a>
-          <a
-            href="https://wa.me/qr/OCNPF3ESB4FQM1"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle />
-            <span>
-              <small>WHATSAPP</small>Plan your trip with us
-            </span>
-          </a>
-          <a
-            href="https://www.instagram.com/prezzitours/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Camera />
-            <span>
-              <small>INSTAGRAM</small>@prezzitours
-            </span>
-          </a>
-          <a
-            href="https://www.tiktok.com/@prezzitourss"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Clapperboard />
-            <span>
-              <small>TIKTOK</small>@prezzitourss
-            </span>
-          </a>
-          <div>
-            <MapPin />
-            <span>
-              <small>BASED IN</small>Montego Bay, Saint James, Jamaica
-            </span>
+          <div className="contact-links mt-6">
+            {CONTACT_LINES.map((line) => (
+              <div key={line.number} className="flex flex-wrap gap-3">
+                <a
+                  className="flex gap-2 items-center"
+                  href={"tel:+" + line.number}
+                >
+                  <Phone size={18} />
+                  <span>
+                    <small>{line.label.toUpperCase()}</small>
+                    {line.display}
+                  </span>
+                </a>
+                <a
+                  className="flex gap-2 items-center"
+                  href={"https://wa.me/" + line.number}
+                  aria-label={"WhatsApp " + line.display}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={18} /> WhatsApp
+                </a>
+              </div>
+            ))}
+            <a
+              href="https://www.instagram.com/prezzitours/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Camera />
+              <span>
+                <small>INSTAGRAM</small>@prezzitours
+              </span>
+            </a>
+            <a
+              href="https://www.tiktok.com/@prezzitourss"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Clapperboard />
+              <span>
+                <small>TIKTOK</small>@prezzitourss
+              </span>
+            </a>
+            <div>
+              <MapPin />
+              <span>
+                <small>BASED IN</small>Montego Bay, Saint James, Jamaica
+              </span>
+            </div>
           </div>
         </div>
+        <ContactForm />
       </section>
       <section
         className="island-container about-registration"

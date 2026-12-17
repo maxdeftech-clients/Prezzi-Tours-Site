@@ -158,6 +158,26 @@ export default function App() {
 
 function AccountSite() {
   const session = useAuth();
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (!session.isSignedIn || !url.searchParams.has('signedIn')) return;
+    let active = true;
+    async function routeAccount() {
+      const token = await session.getToken();
+      if (!token) throw new Error();
+      const response = await fetch('/api/bookings?scope=role', {headers:{ Authorization:'Bearer '+token }});
+      if (!response.ok) throw new Error();
+      const {admin} = await response.json();
+      if (!active) return;
+      if (admin) location.replace('/admin');
+      else {
+        url.searchParams.delete('signedIn');
+        history.replaceState(history.state, '', url);
+      }
+    }
+    void routeAccount().catch(() => console.warn('Unable to verify account role.'));
+    return () => {active = false};
+  }, [session.userId, session.isSignedIn]);
   return <Site key={session.userId ?? 'guest'} session={session} />;
 }
 
@@ -165,7 +185,15 @@ function Site({session}: {session: Session}) {
   const { currency, toggleCurrency, formatPrice, exchangeRate } = useCurrency();
   const [faqTarget, setFaqTarget] = useState<{ id: string }>();
   const [portTarget, setPortTarget] = useState<{ id: Exclude<PortId, 'all'> }>();
-  const [activeScreen, setActiveScreen] = useState<ScreenView>(() => new URLSearchParams(location.search).get('view') === 'bookings' ? 'bookings' : 'home');
+  const [activeScreen, setActiveScreen] = useState<ScreenView>(() => {
+    const view = new URLSearchParams(location.search).get('view');
+    return view === 'bookings' ? 'bookings' : view === 'contact' ? 'about' : 'home';
+  });
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('view') === 'contact') {
+      document.getElementById('contact-form')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  }, []);
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [posterOpen, setPosterOpen] = useState(false);
   const [heroMediaMode, setHeroMediaMode] = useState<'video' | 'mosaic'>('video');

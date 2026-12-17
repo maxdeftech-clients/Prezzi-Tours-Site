@@ -18,7 +18,7 @@ export function CenteredFooter({
           aria-label="Prezzi Tours home"
         >
           <OptimizedImage
-            src="/assets/prezzi-logo-transparent.png"
+            src="/assets/prezzi-tours.png"
             alt="Prezzi Tours"
             width="180"
             height="150"
@@ -34,6 +34,18 @@ export function CenteredFooter({
           </button>
           <button onClick={() => onNavigate("ports")}>Ports & Pickups</button>
           <button onClick={() => onNavigate("bookings")}>My Bookings</button>
+          <button
+            onClick={() => {
+              onNavigate("about");
+              requestAnimationFrame(() =>
+                document
+                  .getElementById("contact-form")
+                  ?.scrollIntoView({ block: "center" }),
+              );
+            }}
+          >
+            Contact us
+          </button>
           <button onClick={() => onOpenPolicy("privacy")}>Privacy</button>
           <button onClick={() => onOpenPolicy("terms")}>Terms</button>
           <button onClick={() => onOpenPolicy("refund")}>Refunds</button>
@@ -61,12 +73,19 @@ export function CenteredFooter({
               <span>TikTok</span>
             </a>
             <a
-              href="https://wa.me/qr/OCNPF3ESB4FQM1"
+              href="https://wa.me/18762165284"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with Prezzi Tours on WhatsApp"
             >
-              <span>WhatsApp</span>
+              <span>WhatsApp business</span>
+            </a>
+            <a
+              href="https://wa.me/18767901243"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp dispatch
             </a>
           </nav>
         </div>

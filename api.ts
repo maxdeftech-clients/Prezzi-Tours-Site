@@ -1,3 +1,22 @@
+import { z } from "zod";
+const contact = z.object({
+  id: z.uuid(),
+  name: z.string().trim().min(1).max(100),
+  email: z.email().max(254),
+  phone: z
+    .string()
+    .trim()
+    .max(32)
+    .regex(/^(?:[+() .0-9-]{7,32})?$/)
+    .refine((v) => !v || /^\d{7,15}$/.test(v.replace(/\D/g, "")))
+    .default(""),
+  message: z.string().trim().min(1).max(3000),
+  website: z.literal("").optional(),
+});
+const updateMessage = z.object({
+  id: z.uuid(),
+  status: z.enum(["New", "Read", "Resolved"]),
+});
 import { createClerkClient, verifyToken } from "@clerk/backend";
 import { customerTrip } from "./customerTrip.ts";
 import { inquiry, change } from "./src/bookings.ts";
@@ -24,6 +43,9 @@ export async function bookings(req: Request, env: Env) {
   if (new URL(req.url).pathname !== "/api/bookings") return reply({}, 404);
   const method = req.method;
   if (!["POST", "GET", "PATCH"].includes(method)) return reply({}, 405);
+  const scope = new URL(req.url).searchParams.get("scope");
+  const messages = scope === "messages";
+  const role = scope === "role" && method === "GET";
   const mine =
     method === "GET" && new URL(req.url).searchParams.get("scope") === "mine";
   let owner: string | undefined;
@@ -40,7 +62,10 @@ export async function bookings(req: Request, env: Env) {
         !claims.sid ||
         claims.azp !== APP_URL ||
         !/^user_[a-zA-Z0-9]+$/.test(claims.sub) ||
-        (!mine && method !== "POST" && claims.sub !== ADMIN_CLERK_ID) ||
+        (!mine &&
+          !role &&
+          method !== "POST" &&
+          claims.sub !== ADMIN_CLERK_ID) ||
         claims.sts === "pending"
       )
         return reply({}, 403);
@@ -49,9 +74,12 @@ export async function bookings(req: Request, env: Env) {
       return reply({}, 401);
     }
   }
+  if (role) return reply({ admin: !!owner && owner === ADMIN_CLERK_ID });
   if (!SUPABASE_URL?.startsWith("https://") || !key?.startsWith("sb_secret_"))
     return reply({}, 503);
-  const url = SUPABASE_URL + "/rest/v1/prezzi_bookings";
+  const url =
+    SUPABASE_URL +
+    (messages ? "/rest/v1/prezzi_messages" : "/rest/v1/prezzi_bookings");
   const headers = {
     apikey: key,
     "Content-Type": "application/json",
@@ -140,7 +168,7 @@ export async function bookings(req: Request, env: Env) {
       return reply({}, 400);
     }
     if (method === "POST") {
-      const result = inquiry.safeParse(body);
+      const result = (messages ? contact : inquiry).safeParse(body);
       if (!result.success) return reply({}, 400);
       const x = result.data;
       const r = await fetch(url + "?on_conflict=id", {
@@ -149,9 +177,26 @@ export async function bookings(req: Request, env: Env) {
           ...headers,
           Prefer: "resolution=ignore-duplicates,return=minimal",
         },
-        body: JSON.stringify({ ...x, clerk_user_id: owner }),
+        body: JSON.stringify(
+          messages
+            ? { ...x, website: undefined }
+            : { ...x, clerk_user_id: owner },
+        ),
       });
       return r.ok ? reply({ id: x.id }, 201) : reply({}, 502);
+    }
+    if (messages) {
+      const result = updateMessage.safeParse(body);
+      if (!result.success) return reply({}, 400);
+      const { id, status } = result.data;
+      const r = await fetch(url + "?id=eq." + id, {
+        method,
+        headers,
+        body: JSON.stringify({ status }),
+      });
+      if (!r.ok) return reply({}, 502);
+      const [row] = await r.json();
+      return row ? reply(row) : reply({}, 404);
     }
     const result = change.safeParse(body);
     if (!result.success) return reply({}, 400);

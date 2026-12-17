@@ -5,7 +5,7 @@ import "./auth.css";
 export default function Auth({ admin = false }: { admin?: boolean }) {
   const signup = location.pathname.startsWith("/sign-up");
   const wallet = new URLSearchParams(location.search).get("view") === "bookings";
-  const afterAuth = wallet ? "/?view=bookings" : "/";
+  const afterAuth = wallet ? "/?signedIn=1&view=bookings" : "/?signedIn=1";
   return (
     <main className="island-landing account-page">
       <a href="/" className="account-back island-text-link">
@@ -15,7 +15,7 @@ Back to Prezzi Tours
         <section className="account-intro">
           <OptimizedImage
             className="account-logo"
-            src="/assets/prezzi-logo-transparent.png"
+            src="/assets/prezzi-tours.png"
             alt="Prezzi Tours"
             loading="eager"
           />

@@ -813,7 +813,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     </Label>
                     <Input
                       type="tel"
-                      placeholder="+1 (876) 790-1243"
+                      placeholder="+1 (876) 216-5284"
                       value={guestPhone}
                       onChange={(e) => setGuestPhone(e.target.value)}
                       className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
