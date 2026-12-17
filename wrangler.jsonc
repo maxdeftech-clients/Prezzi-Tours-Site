@@ -2,8 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "prezzi-tours-site",
   "compatibility_date": "2026-11-29",
+  "main": "api.ts",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": { "SUPABASE_URL": "https://bbxatwncldjnqslwbzpv.supabase.co" },
+  "env": {
+    "staging": {
+      "name": "prezzi-tours-site-staging",
+      "vars": { "SUPABASE_URL": "https://wwcgyyxgdgjbbcedsftm.supabase.co" },
+    },
+  },
   "assets": {
+    "run_worker_first": ["/api/bookings"],
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
 }
