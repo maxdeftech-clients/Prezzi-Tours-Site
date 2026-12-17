@@ -83,7 +83,7 @@ export function DonutChart({
   const [hover, set] = useState("");
   const data = statuses.map((label, i) => ({
     label,
-    color: ["#eaae37", "#7c89d5", "#429ec4", "#13ae86", "#13564e", "#db8578"][
+    color: ["#c29b55", "#8798ac", "#7e8161", "#499882", "#123f38", "#b96c58"][
       i
     ],
     value: rows.filter((x) => x.status === label).length,

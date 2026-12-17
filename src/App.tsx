@@ -105,6 +105,8 @@ const ProTravelerTipsDrawer = React.lazy(() =>
 
 export default function App() {
   const { currency, toggleCurrency, formatPrice, exchangeRate } = useCurrency();
+  const [faqTarget, setFaqTarget] = useState<{id:string}>();
+  const [portTarget, setPortTarget] = useState<{id:Exclude<PortId, 'all'>}>();
   const [activeScreen, setActiveScreen] = useState<ScreenView>('home');
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [posterOpen, setPosterOpen] = useState(false);
@@ -246,6 +248,14 @@ export default function App() {
   return (
     <div className="island-site-canvas min-h-screen flex flex-col text-[#151a16]">
       <Navbar
+        searchActions={{
+          page: handleNavigate, policy: handleOpenPolicy, tour: handleOpenTourDetail,
+          port: id => { setPortTarget({id}); handleNavigate('ports'); },
+          faq: id => { setFaqTarget({id}); setActiveScreen('excursions'); },
+          tips: id => { setSelectedPort(id); setTipsDrawerOpen(true); },
+          contact: () => { setActiveScreen('about'); requestAnimationFrame(() => document.getElementById('contact-title')?.scrollIntoView({block:'center'})); },
+          plan: () => { setConciergeTourPrefill(undefined); setConciergeOpen(true); },
+        }}
         activeScreen={activeScreen}
         bookingCount={bookings.length + charters.length}
         onNavigate={handleNavigate}
@@ -841,7 +851,7 @@ export default function App() {
               </div>
             </section>
 
-            <FaqSection
+            <FaqSection target={faqTarget} clearTarget={() => setFaqTarget(undefined)}
               onOpenConcierge={() => {
                 setConciergeTourPrefill(undefined);
                 setConciergeOpen(true);
@@ -870,7 +880,7 @@ export default function App() {
 
         {activeScreen === 'ports' && (
           <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading ports guide...</div>}>
-            <PortsHubScreen
+            <PortsHubScreen target={portTarget} clearTarget={() => setPortTarget(undefined)}
               onSelectPortTours={handleSelectPortTours}
               onSelectTour={handleOpenTourDetail}
             />

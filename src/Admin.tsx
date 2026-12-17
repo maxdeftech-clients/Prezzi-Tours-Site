@@ -2,7 +2,15 @@ import "./admin.css";
 import { UserButton, useAuth } from "@clerk/react";
 import Auth from "./Auth";
 import { useEffect, useState } from "react";
-import { RefreshCw, ArrowUpRight, ChevronRight } from "lucide-react";
+import {
+  RefreshCw,
+  ArrowUpRight,
+  ChevronRight,
+  ChevronLeft,
+  Search,
+  ArrowUpDown,
+  CalendarDays,
+} from "lucide-react";
 import {
   childCount,
   services,
@@ -20,24 +28,20 @@ import {
 } from "./components/ui/sheet";
 import { DonutChart, UsageMeter } from "./Charts";
 
+import {
+  Table,
+  TableHeader,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableCell,
+} from "./components/ui/table";
+import { LineChart } from "./components/ui/line-chart";
 export default function Admin() {
   const auth = useAuth();
   if (!auth.isLoaded) return <p className="wrap py-10">Loading sign-in…</p>;
   if (!auth.isSignedIn) return <Auth admin />;
-  return (
-    <div className="admin-area bg-[#f3f6f4] min-h-screen pb-20 text-sm text-[#153c35]">
-      <header className="bg-[#093e35] text-white">
-        <div className="wrap flex items-center gap-3 py-4">
-          <img src="/assets/prezzi-favicon.png" className="size-10" alt="" />
-          <b className="text-lg">Prezzi Tours</b> / Admin{" "}
-          <a className="ml-auto flex gap-1" href="/">
-            View site <ArrowUpRight size={16} />
-          </a>
-        </div>
-      </header>
-      <Gate />
-    </div>
-  );
+  return <Gate />;
 }
 function Gate() {
   const auth = useAuth();
@@ -125,259 +129,471 @@ export function Dashboard({
   const results = range.filter(
     (x) =>
       (!status ||
-        (status === "Needs pricing"
-          ? pending.includes(x)
-          : status === "Today’s pickups"
-            ? pickups.includes(x)
-            : status === x.status)) &&
+        (status === "Priced"
+          ? x.status !== "Cancelled" && x.amount !== null
+          : status === "Needs pricing"
+            ? pending.includes(x)
+            : status === "Booked"
+              ? booked.includes(x)
+              : status === "Active"
+                ? active.includes(x)
+                : status === "Today’s pickups"
+                  ? pickups.includes(x)
+                  : status === x.status)) &&
       [x.name, x.phone, x.email, x.id, x.notes, x.pickup]
         .join(" ")
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
   );
-  if (sort === "Trip date")
-    results.sort((a, b) => a.date.localeCompare(b.date));
+  const [tab, switchTab] = useState("Overview"),
+    [page, go] = useState(0),
+    [reverse, flip] = useState(false);
+  useEffect(() => go(0), [q, status, from, to, service, sort, reverse, tab]);
+  const title = (x: Booking) => services[x.service]?.title ?? x.service;
+  const value = (x: Booking) =>
+    sort === "Guest"
+      ? x.name
+      : sort === "Experience"
+        ? title(x)
+        : sort === "Trip date"
+          ? x.date
+          : sort === "Status"
+            ? x.status
+            : sort === "Amount"
+              ? (x.amount ?? -1)
+              : x.created_at;
+  results.sort((a, b) => {
+    const left = value(a),
+      right = value(b);
+    const diff =
+      typeof left === "number" && typeof right === "number"
+        ? left - right
+        : String(left).localeCompare(String(right), "en", { numeric: true });
+    return (
+      diff *
+      (reverse ? -1 : 1) *
+      (sort === "Newest" || sort === "Amount" ? -1 : 1)
+    );
+  });
+  const pages = Math.max(1, Math.ceil(results.length / 8)),
+    current = Math.min(page, pages - 1);
   function drill(s: string) {
     filter(s);
     search("");
-    document.getElementById("requests")?.scrollIntoView();
+    switchTab("Bookings");
+    go(0);
+    window.scrollTo(0, 0);
   }
+  const dates = range.map((x) => x.date).sort();
+  const first = from || dates[0] || day,
+    last = to || dates.at(-1) || day;
+  const span = Math.max(
+    1,
+    1 + (Date.parse(last) - Date.parse(first)) / 86400000,
+  );
+  const step = Math.ceil(span / 12);
+  const formatDate = (d: string) =>
+    new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+      ...(span > 365 ? { year: "2-digit" } : {}),
+    });
+  const trend = active.length
+    ? Array.from({ length: Math.ceil(span / step) }, (_, i) => {
+        const date = new Date(Date.parse(first) + i * step * 86400000)
+          .toISOString()
+          .slice(0, 10);
+        const inBucket = (x: Booking) =>
+          x.date >= date &&
+          Date.parse(x.date) < Date.parse(date) + step * 86400000;
+        const total = (list: Booking[]) =>
+          list.filter(inBucket).reduce((n, x) => n + (x.amount ?? 0), 0);
+        return {
+          date: formatDate(date),
+          estimated: total(active),
+          confirmed: total(booked),
+        };
+      })
+    : [];
+  const metrics = [
+    [
+      "Estimated revenue",
+      sum(active),
+      active.length - pending.length + " priced trips",
+      "Priced",
+    ],
+    [
+      "Confirmed revenue",
+      sum(booked),
+      booked.length + " confirmed or completed",
+      "Booked",
+    ],
+    [
+      "Booking requests",
+      String(range.length),
+      active.reduce((n, x) => n + x.adults + childCount(x), 0) +
+        " active guests",
+      "",
+    ],
+    [
+      "Today’s pickups",
+      String(pickups.length),
+      "Montego Bay time",
+      "Today’s pickups",
+    ],
+  ];
+  const overview = tab === "Overview";
   return (
-    <main className="wrap space-y-5 py-8">
-      <div className="flex gap-4 items-center">
-        <h1 className="mr-auto">Booking overview</h1>
-        <button
-          className="flex gap-2"
-          disabled={busy || !!selected}
-          onClick={refresh}
-        >
-          <RefreshCw size={17} className={busy ? "animate-spin" : ""} />
-          Refresh
-        </button>
-        {account}
-      </div>
-      {error && <p role="alert">{error}</p>}
-      {rows && (
-        <>
-          <div className="flex flex-wrap items-end gap-3">
-            <label>
-              Trip from
-              <input
-                type="date"
-                value={from}
-                max={to}
-                onChange={(e) => start(e.target.value)}
-              />
-            </label>
-            <label>
-              Through
-              <input
-                type="date"
-                value={to}
-                min={from}
-                onChange={(e) => end(e.target.value)}
-              />
-            </label>
-            <select
-              aria-label="Service"
-              className="max-w-xs"
-              value={service}
-              onChange={(e) => choose(e.target.value)}
-            >
-              <option value="">All services</option>
-              {keys.map((k) => (
-                <option value={k} key={k}>
-                  {services[k].title}
-                </option>
-              ))}
-            </select>
-            <button
-              className="py-3 underline"
-              onClick={() => {
-                start(today());
-                end("");
-              }}
-            >
-              Upcoming
-            </button>
-            <button
-              className="py-3"
-              onClick={() => {
-                start("");
-                end("");
-                choose("");
-                filter("");
-                search("");
-              }}
-            >
-              Reset
-            </button>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              [
-                "Estimated revenue",
-                sum(active),
-                "All active estimates & quotes",
-              ],
-              ["Booked revenue", sum(booked), "Confirmed & completed"],
-              ["Needs pricing", pending.length, "Excluded from estimates"],
-              [
-                "Guests",
-                active.reduce((n, x) => n + x.adults + childCount(x), 0),
-                "Across " + active.length + " active trips",
-              ],
-            ].map(([title, num, sub], i) => (
-              <div
-                key={title}
-                className={
-                  "panel " + (i === 0 ? "!bg-[#09493d] text-white" : "")
-                }
-              >
-                {title}
-                <div className="text-3xl font-bold my-2">{num}</div>
-                <small className="opacity-75">{sub}</small>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs">
-            USD · Excludes cancellations and separately paid entry. Amounts
-            reflect estimates. Payment collection is outside this dashboard.
-          </p>
-          <section className="panel">
-            <h2>Daily operations</h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              {[
-                [
-                  "New",
-                  range.filter((x) => x.status === "New").length,
-                  "Awaiting first contact",
-                ],
-                ["Needs pricing", pending.length, "Trips without a quote"],
-                ["Today’s pickups", pickups.length, "Confirmed · Jamaica time"],
-              ].map(([label, value, hint]) => (
-                <button
-                  key={label}
-                  className="rounded-xl p-3 bg-emerald-50 text-left hover:bg-emerald-100"
-                  onClick={() => drill(String(label))}
-                >
-                  <span className="flex justify-between gap-1">
-                    {label}
-                    <ArrowUpRight size={16} />
-                  </span>
-                  <strong className="block text-2xl my-1">{value}</strong>
-                  <small>{hint}</small>
-                </button>
-              ))}
-              <div className="p-3">
-                Booking conversion
-                <strong className="block text-2xl my-1">
-                  {range.length
-                    ? Math.round((booked.length * 100) / range.length) + "%"
-                    : "—"}
-                </strong>
-                <small>
-                  {booked.length} confirmed or completed out of {range.length}{" "}
-                  requests
-                </small>
-              </div>
-            </div>
-          </section>
-          <div className="grid lg:grid-cols-2 gap-4">
-            <section className="panel">
-              <h2>Booking status</h2>
-              <DonutChart rows={range} select={drill} />
-            </section>
-            <section className="panel">
-              <h2>Revenue by service</h2>
-              {keys
-                .filter((k) => active.some((x) => x.service === k))
-                .map((k) => {
-                  const list = active.filter((x) => x.service === k);
-                  const total = (arr: Booking[]) =>
-                    arr.reduce((n, x) => n + (x.amount || 0), 0);
-                  return (
-                    <button
-                      className="block w-full mb-3 text-left"
-                      key={k}
-                      onClick={() => choose(k)}
-                    >
-                      <b className="float-right">{sum(list)}</b>
-                      {services[k].title} · {list.length}
-                      <UsageMeter value={total(list)} max={total(active)} />
-                    </button>
-                  );
-                })}
-              {!active.length && <p>No active trips in this period.</p>}
-            </section>
-          </div>
-          <section className="panel" id="requests">
-            <h2>Booking requests ({results.length})</h2>
-            <div className="flex flex-wrap sm:flex-nowrap gap-2 mb-4">
-              <input
-                type="search"
-                placeholder="Search guest, contact, pickup or reference"
-                value={q}
-                onChange={(e) => search(e.target.value)}
-              />
-              <select
-                aria-label="Status"
-                className="sm:max-w-44"
-                value={status}
-                onChange={(e) => filter(e.target.value)}
-              >
-                <option value="">All statuses</option>
-                <option>Needs pricing</option>
-                <option>Today’s pickups</option>
-                {statuses.map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-              <select
-                aria-label="Sort"
-                className="sm:max-w-40"
-                value={sort}
-                onChange={(e) => order(e.target.value)}
-              >
-                <option>Newest</option>
-                <option>Trip date</option>
-              </select>
-            </div>
-            {results.map((x) => (
+    <div className="admin-area office">
+      <header>
+        <div className="frame mast">
+          <img
+            src="/assets/prezzi-logo-transparent.png"
+            alt="Prezzi Tours"
+            width="83"
+          />
+          <nav>
+            {["Overview", "Bookings", "Analytics"].map((t) => (
               <button
-                key={x.id}
-                disabled={busy}
-                onClick={() => open(x)}
-                className="grid grid-cols-2 lg:grid-cols-[1fr_1.5fr_1fr_1fr_1fr_auto] items-center text-left gap-2 py-4 border-t border-stone-200 w-full hover:bg-emerald-50 break-words"
+                key={t}
+                aria-current={tab === t ? "page" : undefined}
+                onClick={() => {
+                  switchTab(t);
+                  filter("");
+                  search("");
+                }}
               >
-                <b>{x.name}</b>
-                <span>{services[x.service]?.title ?? x.service}</span>
-                <span>{x.date}</span>
-                <span className="rounded-full bg-stone-100 w-fit px-3 py-1">
-                  {x.status}
-                </span>
-                <b>{money(x.amount)}</b>
-                <ChevronRight size={16} />
+                {t}
               </button>
             ))}
-            {!results.length && (
-              <p className="py-8 text-center">No matching requests.</p>
+          </nav>
+          <a href="/">
+            View site <ArrowUpRight size={15} />
+          </a>
+          {account}
+        </div>
+      </header>
+      <main className="frame">
+        <div className="headline">
+          <h1>{tab}</h1>
+          <div className="dates">
+            <CalendarDays size={16} />
+            <span>Trip dates</span>
+            <input
+              aria-label="From"
+              type="date"
+              value={from}
+              max={to}
+              onChange={(e) => start(e.target.value)}
+            />
+            –
+            <input
+              aria-label="Until"
+              type="date"
+              min={from}
+              value={to}
+              onChange={(e) => end(e.target.value)}
+            />
+            {(from || to) && (
+              <button
+                onClick={() => {
+                  start("");
+                  end("");
+                }}
+              >
+                Clear
+              </button>
             )}
-          </section>
-        </>
-      )}
-      {selected && (
-        <Editor
-          x={selected}
-          request={request}
-          close={() => open(undefined)}
-          saved={(updated) => {
-            set(rows?.map((x) => (x.id === updated.id ? updated : x)));
-            open(undefined);
-          }}
-        />
-      )}
-    </main>
+          </div>
+          <button
+            className="reload"
+            aria-label="Refresh bookings"
+            disabled={busy}
+            onClick={refresh}
+          >
+            <RefreshCw size={16} className={busy ? "animate-spin" : ""} />
+          </button>
+        </div>
+        {error && <p role="alert">{error}</p>}
+        {!rows && !error && <p>Loading bookings…</p>}
+        {rows && (
+          <>
+            <div className="tools">
+              <select
+                aria-label="Experience"
+                value={service}
+                onChange={(e) => choose(e.target.value)}
+              >
+                <option value="">All experiences</option>
+                {keys.map((k) => (
+                  <option value={k} key={k}>
+                    {services[k].title}
+                  </option>
+                ))}
+              </select>
+              <span>USD · Jamaica</span>
+            </div>
+            {tab !== "Bookings" && (
+              <>
+                <section className="totals">
+                  {metrics.map(([label, n, detail, target]) => (
+                    <button key={label} onClick={() => drill(target)}>
+                      <span>{label}</span>
+                      <strong>{n}</strong>
+                      <small>
+                        {detail} <ChevronRight size={13} />
+                      </small>
+                    </button>
+                  ))}
+                </section>
+                <div className="plots">
+                  <section className="paper">
+                    <h2>Revenue by trip date</h2>
+                    <p>
+                      {step > 1
+                        ? step + "-day intervals from " + formatDate(first)
+                        : "Daily totals"}{" "}
+                      · Excludes cancellations and unpriced trips
+                    </p>
+                    {trend.length === 1 ? (
+                      <div className="single">
+                        {trend[0].date} · {sum(active)} estimated ·{" "}
+                        {sum(booked)} confirmed
+                      </div>
+                    ) : (
+                      <LineChart
+                        label="Revenue by trip date in USD"
+                        className="mt-5"
+                        data={trend}
+                        xKey="date"
+                        height={148}
+                        area
+                        zero
+                        formatValue={money}
+                        emptyLabel="No active trips in this range"
+                        series={[
+                          {
+                            key: "estimated",
+                            label: "Estimated",
+                            className: "text-[#166255]",
+                          },
+                          {
+                            key: "confirmed",
+                            label: "Confirmed",
+                            className: "text-[#b48438]",
+                            variant: "dashed",
+                          },
+                        ]}
+                      />
+                    )}
+                  </section>
+                  <section className="paper">
+                    <h2>Booking status</h2>
+                    <p>Select a status to view requests</p>
+                    <div className="mt-7">
+                      <DonutChart rows={range} select={drill} />
+                    </div>
+                  </section>
+                </div>
+              </>
+            )}
+            {tab === "Analytics" ? (
+              <section className="paper">
+                <h2>Experience performance</h2>
+                <p>Ranked by estimated revenue · Active requests only</p>
+                {keys
+                  .map((k) => ({
+                    k,
+                    list: active.filter((x) => x.service === k),
+                  }))
+                  .filter((a) => a.list.length)
+                  .map((a) => ({
+                    ...a,
+                    total: a.list.reduce((n, x) => n + (x.amount ?? 0), 0),
+                  }))
+                  .sort((a, b) => b.total - a.total)
+                  .map(({ k, list }) => (
+                    <button
+                      className="rank"
+                      key={k}
+                      onClick={() => {
+                        choose(k);
+                        drill("Active");
+                      }}
+                    >
+                      <span>
+                        {services[k].title}
+                        <UsageMeter value={list.length} max={active.length} />
+                      </span>
+                      <span>{list.length} requests</span>
+                      <b>{sum(list)}</b>
+                    </button>
+                  ))}
+                {!active.length && <p>No active bookings.</p>}
+              </section>
+            ) : (
+              <section className="paper ledger">
+                <div className="bar">
+                  <h2>{overview ? "Recent bookings" : "Booking register"}</h2>
+                  <label>
+                    <Search size={16} />
+                    <input
+                      type="search"
+                      aria-label="Search bookings"
+                      placeholder="Guest, phone or reference"
+                      value={q}
+                      onChange={(e) => search(e.target.value)}
+                    />
+                  </label>
+                  <select
+                    aria-label="Booking status"
+                    value={status}
+                    onChange={(e) => filter(e.target.value)}
+                  >
+                    <option value="">All statuses</option>
+                    {[
+                      ...statuses,
+                      "Needs pricing",
+                      "Priced",
+                      "Today’s pickups",
+                      "Booked",
+                      "Active",
+                    ].map((s) => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      {[
+                        "Guest",
+                        "Experience",
+                        "Trip date",
+                        "Status",
+                        "Amount",
+                      ].map((s) => (
+                        <TableHead
+                          key={s}
+                          aria-sort={
+                            sort === s
+                              ? reverse !== (s === "Amount")
+                                ? "descending"
+                                : "ascending"
+                              : "none"
+                          }
+                        >
+                          <button
+                            onClick={() => {
+                              flip(sort === s ? !reverse : false);
+                              order(s);
+                            }}
+                          >
+                            {s}
+                            <ArrowUpDown size={12} />
+                          </button>
+                        </TableHead>
+                      ))}
+                      <TableHead>
+                        <span className="sr-only">Open</span>
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {results.slice(current * 8, current * 8 + 8).map((x) => (
+                      <TableRow key={x.id} onClick={() => open(x)}>
+                        <TableCell>
+                          <button onClick={() => open(x)}>
+                            <b>{x.name}</b>
+                            <small>
+                              {x.notes.match(/^PT-(?:CB-)?\d{4}/)?.[0] ||
+                                x.email}
+                            </small>
+                          </button>
+                        </TableCell>
+                        <TableCell>
+                          {title(x)}
+                          <small>{x.adults + childCount(x)} guests</small>
+                        </TableCell>
+                        <TableCell>
+                          {new Date(x.date + "T12:00Z").toLocaleDateString(
+                            "en-GB",
+                            {
+                              day: "numeric",
+                              month: "short",
+                              year: "numeric",
+                              timeZone: "UTC",
+                            },
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          <span className="badge" data-state={x.status}>
+                            {x.status}
+                          </span>
+                        </TableCell>
+                        <TableCell>
+                          <b>{money(x.amount)}</b>
+                        </TableCell>
+                        <TableCell>
+                          <ChevronRight size={15} />
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+                {!results.length && (
+                  <div className="single">
+                    {rows.length
+                      ? "No bookings match these filters."
+                      : "New requests will appear here."}
+                  </div>
+                )}
+                <footer>
+                  {results.length} bookings{" "}
+                  {sort !== "Newest" && (
+                    <button
+                      onClick={() => {
+                        order("Newest");
+                        flip(false);
+                      }}
+                    >
+                      Reset sort
+                    </button>
+                  )}
+                  <button
+                    aria-label="Previous page"
+                    disabled={!current}
+                    onClick={() => go(current - 1)}
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  {current + 1} / {pages}
+                  <button
+                    aria-label="Next page"
+                    disabled={current + 1 >= pages}
+                    onClick={() => go(current + 1)}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </footer>
+              </section>
+            )}
+          </>
+        )}
+        {selected && (
+          <Editor
+            x={selected}
+            request={request}
+            close={() => open(undefined)}
+            saved={(updated) => {
+              set(rows?.map((x) => (x.id === updated.id ? updated : x)));
+              open(undefined);
+            }}
+          />
+        )}
+      </main>
+    </div>
   );
 }
 function Editor({

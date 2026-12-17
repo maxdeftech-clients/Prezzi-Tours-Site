@@ -1,0 +1,100 @@
+.island-nav .island-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  right: calc(100% + 16px);
+}
+.search-site {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 34px;
+  color: #1c583d;
+  border-radius: 50%;
+}
+.search-site:hover {
+  background: #e8f4e7;
+}
+body:has(.island-search[open]) {
+  overflow: hidden;
+}
+.island-search {
+  margin: 10vh auto auto;
+  width: min(560px, 94vw);
+  border: 0;
+  padding: 0;
+  border-radius: 22px;
+  color: #193c2a;
+  background: #fffefa;
+  box-shadow: 0 24px 80px #102a2030;
+  font:
+    15px/1.4 "DM Sans",
+    sans-serif;
+}
+.island-search::backdrop {
+  background: #0a291d66;
+  backdrop-filter: blur(5px);
+}
+.island-search form,
+.island-search li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+}
+.island-search form {
+  padding: 20px;
+  border-bottom: 1px solid #e7eae1;
+}
+.island-search input {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  outline: none;
+}
+.island-search svg {
+  flex-shrink: 0;
+}
+.island-search p {
+  font-size: 13px;
+  padding: 14px 22px 4px;
+  color: #637168;
+}
+.island-search ul {
+  overflow-y: auto;
+  max-height: 55dvh;
+  padding: 8px;
+}
+.island-search li {
+  padding: 10px 14px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+.island-search li:is([aria-selected="true"], :hover) {
+  background: #edf5e8;
+}
+.island-search small {
+  display: block;
+  color: #007b35;
+  font-size: 11px;
+  font-weight: 600;
+}
+@media (max-width: 1050px) {
+  .island-nav .island-account {
+    gap: 3px;
+    right: calc(100% + 9px);
+  }
+}
+@media (max-width: 365px) {
+  .island-nav .island-wordmark,
+  .island-nav .official-nav-logo {
+    width: 50px;
+  }
+  .island-nav .island-account {
+    right: calc(100% + 5px);
+    gap: 1px;
+  }
+  .search-site {
+    width: 25px;
+  }
+}

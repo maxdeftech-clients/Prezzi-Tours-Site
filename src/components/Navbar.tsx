@@ -1,3 +1,4 @@
+import { SiteSearch, type SearchActions } from "./SiteSearch";
 import { UserButton, useAuth } from "@clerk/react";
 import { OptimizedImage } from "./OptimizedImage";
 import React, { useState } from "react";
@@ -20,6 +21,7 @@ function AccountControl() {
 }
 
 interface NavbarProps {
+  searchActions: SearchActions;
   activeScreen: ScreenView;
   bookingCount: number;
   onNavigate: (screen: ScreenView) => void;
@@ -27,6 +29,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
+  searchActions,
   activeScreen,
   bookingCount,
   onNavigate,
@@ -83,9 +86,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {links}
         </nav>
         <div className="island-nav-actions">
-          {import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.startsWith("pk_live_") && (
-            <div className="island-account"><AccountControl /></div>
-          )}
+          <div className="island-account">
+            <SiteSearch actions={searchActions} />
+            {import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.startsWith("pk_live_") && <AccountControl />}
+          </div>
         <Button
           onClick={onOpenConcierge}
           variant="outline"

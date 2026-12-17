@@ -4,6 +4,8 @@ import { FAQ_ITEMS, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164 } from '../dat
 import { FaqCategory, PolicySectionId } from '../types/tours';
 
 interface FaqSectionProps {
+  target?: {id: string};
+  clearTarget: () => void;
   onOpenConcierge: () => void;
   onOpenPolicies?: (section: PolicySectionId) => void;
 }
@@ -16,11 +18,23 @@ const FAQ_TABS: { id: FaqCategory; label: string }[] = [
 ];
 
 export const FaqSection: React.FC<FaqSectionProps> = ({
+  target, clearTarget,
   onOpenConcierge,
   onOpenPolicies,
 }) => {
   const [activeCategory, setActiveCategory] = useState<FaqCategory>('all');
   const [openId, setOpenId] = useState<string>(FAQ_ITEMS[0].id);
+
+  React.useEffect(() => {
+    if (!target) return;
+    if (activeCategory !== 'all' || openId !== target.id) {
+      setActiveCategory('all');
+      setOpenId(target.id);
+      return;
+    }
+    document.getElementById('faq-panel-' + target.id)?.scrollIntoView({block: 'center', behavior: 'instant'});
+    clearTarget();
+  }, [target, activeCategory, openId, clearTarget]);
 
   const visibleFaqs = useMemo(() => {
     if (activeCategory === 'all') return FAQ_ITEMS;

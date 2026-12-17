@@ -6,16 +6,25 @@ import { PortId, Tour } from '../types/tours';
 import { JamaicaPickupMap } from './JamaicaPickupMap';
 
 interface PortsHubScreenProps {
+  target?: {id: Exclude<PortId, 'all'>};
+  clearTarget: () => void;
   onSelectPortTours: (portId: Exclude<PortId, 'all'>) => void;
   onSelectTour: (tour: Tour) => void;
 }
 
 export const PortsHubScreen: React.FC<PortsHubScreenProps> = ({
+  target, clearTarget,
   onSelectPortTours,
   onSelectTour,
 }) => {
   const { formatPrice } = useCurrency();
   const [selectedPortId, setSelectedPortId] = useState<Exclude<PortId, 'all'>>('ocho-rios');
+
+  React.useEffect(() => {
+    if (!target) return;
+    setSelectedPortId(target.id);
+    clearTarget();
+  }, [target]);
 
   const activeHub = PORT_HUBS.find((h) => h.id === selectedPortId) || PORT_HUBS[0];
   const portTours = TOURS.filter((t) => t.ports.includes(activeHub.id));
