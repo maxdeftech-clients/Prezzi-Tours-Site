@@ -340,7 +340,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
 
     const attribution =
       baseLayer === 'satellite'
-        ? 'Imagery &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
+        ? 'Imagery &copy; Esri · Source: Esri, Maxar, Earthstar Geographics'
         : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
     const layer = L.tileLayer(tileUrl, {

@@ -29,19 +29,19 @@ const createChapters = (
     start: 4.5,
     tourId: 'dunns-river-falls',
     label: 'Dunn’s River Falls',
-    caption: `Climb 600ft cascades — ${formatPrice(100, { includeCode: true })} Adult (entry & transport included).`,
+    caption: `Climb 600ft cascades · ${formatPrice(100, { includeCode: true })} Adult (entry & transport included).`,
   },
   {
     start: 7.8,
     tourId: 'blue-hole-secret-falls',
     label: 'Blue Hole & Secret Falls',
-    caption: `Swim turquoise mineral pools & rope swings — ${formatPrice(100, { includeCode: true })} pp.`,
+    caption: `Swim turquoise mineral pools & rope swings · ${formatPrice(100, { includeCode: true })} pp.`,
   },
   {
     start: 11.1,
     tourId: 'atv-adventure',
     label: 'ATV Off Road Adventure',
-    caption: `Carve rugged rainforest mountain trails — ${formatPrice(150, { includeCode: true })} pp.`,
+    caption: `Carve rugged rainforest mountain trails · ${formatPrice(150, { includeCode: true })} pp.`,
   },
   {
     start: 14.7,
@@ -53,7 +53,7 @@ const createChapters = (
     start: 18.3,
     tourId: 'bamboo-river-rafting',
     label: 'Bamboo River Rafting',
-    caption: `Drift emerald waters with your river captain — ${formatPrice(100, { includeCode: true })} pp.`,
+    caption: `Drift emerald waters with your river captain · ${formatPrice(100, { includeCode: true })} pp.`,
   },
   {
     start: 21.35,
@@ -77,7 +77,7 @@ const createChapters = (
     start: 28.2,
     tourId: 'bird-sanctuary-adventure',
     label: 'Bird Sanctuary Tour',
-    caption: `Hand-feed Doctor Birds — ${formatPrice(100, { includeCode: true })} pp · Kids under 5 free.`,
+    caption: `Hand-feed Doctor Birds · ${formatPrice(100, { includeCode: true })} pp · Kids under 5 free.`,
   },
   {
     start: 30.1,
@@ -119,7 +119,7 @@ const createChapters = (
     start: 45.7,
     tourId: 'mystic-luminous-lagoon',
     label: 'Mystic Luminous Lagoon',
-    caption: `Evening bioluminescent boat swim in Falmouth — ${formatPrice(75, { includeCode: true })} pp.`,
+    caption: `Evening bioluminescent boat swim in Falmouth · ${formatPrice(75, { includeCode: true })} pp.`,
   },
   {
     start: 49.3,
@@ -246,7 +246,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
       ref={containerRef}
       className="w-full rounded-2xl overflow-hidden bg-[#002617] border border-[#00843d]/25 shadow-emerald-mid flex flex-col justify-between"
     >
-      {/* Uncropped 16:9 Video Stage — zero bottom overlay blocking baked-in lower-thirds */}
+      {/* Uncropped 16:9 Video Stage · zero bottom overlay blocking baked-in lower-thirds */}
       <div className="relative w-full aspect-video bg-[#001F12] flex-1 min-h-0 flex items-center justify-center">
         <video
           ref={videoRef}

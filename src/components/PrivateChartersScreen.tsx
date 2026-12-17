@@ -1,3 +1,4 @@
+import { Checkbox } from './ui/checkbox';
 import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number';
 import { useReducedMotion } from 'motion/react';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from './ui/card';
@@ -52,6 +53,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [underFive, setUnderFive] = useState(0);
+  const [selectedOnly, showSelected] = useState(false);
   const [selectedTourIds, setSelectedTourIds] = useState<string[]>([
     'dunns-river-falls',
     'blue-hole-secret-falls',
@@ -67,6 +69,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
   const totalPassengers = adults + children + underFive;
 
   const toggleTour = (tourId: string) => {
+    if (selectedTourIds.length === 1 && selectedTourIds[0] === tourId) showSelected(false);
     setSelectedTourIds((prev) =>
       prev.includes(tourId) ? prev.filter((id) => id !== tourId) : [...prev, tourId],
     );
@@ -466,49 +469,72 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               <div>
                 <h3 className="text-xl font-bold text-[#151a16] flex items-center gap-2">
                   <Compass className="w-5 h-5 text-[#00843d]" />
-                  <span>1. Select Activities to Combine</span>
+                  <span>Choose your activities</span>
                 </h3>
                 <p className="text-xs text-[#505b52] mt-1">
-                  Fixed-rate tours calculate instantly in your estimated bill; inquiry-only tours
-                  are flagged separately for a custom quote.
+                  Fixed rates update your estimate immediately. We’ll quote the other activities
+                  separately.
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                {TOURS.map((tour) => {
-                  const active = selectedTourIds.includes(tour.id);
-                  const priceTag =
-                    tour.pricingType === 'fixed' ? formatPrice(tour.priceAdult) : 'Inquire';
-                  return (
-                    <Button
-                      variant="ghost"
-                      size="auto"
-                      key={tour.id}
-                      type="button"
-                      onClick={() => toggleTour(tour.id)}
-                      aria-pressed={active}
-                      className={`px-3.5 py-2 prezzi-filter text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
-                        active
-                          ? 'bg-[var(--pt-ink)] text-white'
-                          : 'bg-[#edf5e8] text-[#151a16] hover:bg-[#cfe0ca]'
-                      }`}
-                    >
-                      <span>
-                        {active && (
-                          <Check size={14} aria-hidden="true" className="inline-block mr-1" />
-                        )}
-                        {tour.title}
-                      </span>
-                      <span
-                        className={`font-mono text-[11px] ${
-                          active ? 'text-[#f4cf24]' : 'text-[#00843d]'
-                        }`}
-                      >
-                        · {priceTag}
-                      </span>
-                    </Button>
-                  );
-                })}
+              <div className="activity-picker">
+                <div className="flex flex-wrap items-center justify-between gap-1 px-3 py-2">
+                  <span className="text-sm font-medium" role="status">
+                    {selectedTourIds.length} of {TOURS.length} selected
+                  </span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="link"
+                    aria-pressed={selectedOnly}
+                    disabled={!selectedTourIds.length}
+                    onClick={() => showSelected(!selectedOnly)}
+                  >
+                    {selectedOnly ? 'Show all' : 'View selected'}
+                  </Button>
+                </div>
+                <Table aria-label="Activities to combine">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>
+                        <span className="sr-only">Select</span>
+                      </TableHead>
+                      <TableHead>Activity</TableHead>
+                      <TableHead className="text-right">Adult rate</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {TOURS.filter((t) => !selectedOnly || selectedTourIds.includes(t.id)).map(
+                      (tour) => {
+                        const active = selectedTourIds.includes(tour.id);
+                        return (
+                          <TableRow
+                            key={tour.id}
+                            data-state={active ? 'selected' : undefined}
+                            onClick={(e) => {
+                              if (!(e.target as HTMLElement).closest('[data-slot=checkbox],input'))
+                                toggleTour(tour.id);
+                            }}
+                          >
+                            <TableCell>
+                              <Checkbox
+                                aria-label={tour.title}
+                                checked={active}
+                                onCheckedChange={() => toggleTour(tour.id)}
+                              />
+                            </TableCell>
+                            <TableCell className="whitespace-normal">{tour.title}</TableCell>
+                            <TableCell className="text-right tabular-nums">
+                              {tour.pricingType === 'fixed'
+                                ? formatPrice(tour.priceAdult)
+                                : 'On request'}
+                            </TableCell>
+                          </TableRow>
+                        );
+                      },
+                    )}
+                  </TableBody>
+                </Table>
               </div>
 
               {/* Date, Port & Party Steppers */}
@@ -717,7 +743,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                           <span className="font-mono font-bold tabular-nums">
                             {formatPrice(billCalculation.estimatedTotal, { includeCode: true })}
                           </span>{' '}
-                          estimated total below—we will quote them for your group.
+                          estimated total below. We will quote them for your group.
                         </p>
                       </div>
                     )}

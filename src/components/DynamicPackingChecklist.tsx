@@ -1,4 +1,9 @@
-import { Input } from "./ui/input";
+import { Checkbox } from './ui/checkbox';
+import { FileText } from './ui/file-text-icon';
+import { Button } from './ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from './ui/card';
+
+import { Input } from './ui/input';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Anchor,
@@ -7,7 +12,6 @@ import {
   Camera,
   Check,
   Copy,
-  FileText,
   Plus,
   RotateCcw,
   Sun,
@@ -68,7 +72,7 @@ const buildGeneratedItems = (
   underFiveCount: number,
   arrivalMode: 'cruise' | 'resort',
   extraSunCare: boolean,
-  photoGear: boolean
+  photoGear: boolean,
 ): PackingChecklistItem[] => {
   const items: PackingChecklistItem[] = [];
   const totalGuests = adults + childrenCount + underFiveCount;
@@ -109,7 +113,7 @@ const buildGeneratedItems = (
         label: 'Small USD bills ($5, $20) for lockers & tips',
         reason: 'Convenient for park lockers, water shoe rental & guides',
         sourceLabel: 'Park Tip',
-      }
+      },
     );
   } else if (tour.id === 'bamboo-river-rafting') {
     items.push(
@@ -130,7 +134,7 @@ const buildGeneratedItems = (
         label: 'Small cash for limestone massage or coconut stop',
         reason: 'Optional riverside artisan craft and fresh jelly coconut vendors',
         sourceLabel: 'River Tip',
-      }
+      },
     );
   } else if (tour.category === 'marine' || tour.id === 'jet-car-jamaica') {
     items.push(
@@ -145,7 +149,7 @@ const buildGeneratedItems = (
         label: 'Sunglasses with retainer strap & quick dry towel',
         reason: 'Prevents frames from slipping off during boat rides or waves',
         sourceLabel: 'Marine Gear',
-      }
+      },
     );
 
     if (tour.id === 'catamaran-snorkelling' || tour.id === 'dolphin-cove') {
@@ -177,7 +181,7 @@ const buildGeneratedItems = (
         label: 'Bandana / buff & dark trail clothes',
         reason: 'Shields face from red dirt dust or rainforest mud splashes',
         sourceLabel: 'Trail Gear',
-      }
+      },
     );
   } else if (tour.category === 'culture') {
     items.push(
@@ -192,7 +196,7 @@ const buildGeneratedItems = (
         label: 'Refillable insulated water bottle',
         reason: 'Stay hydrated during guided walking tours',
         sourceLabel: 'Comfort',
-      }
+      },
     );
   } else if (tour.category === 'nightlife') {
     items.push({
@@ -227,7 +231,7 @@ const buildGeneratedItems = (
         label: 'Kid friendly snacks & spill proof water cup',
         reason: 'Great between hotel/port pickup and activity check in',
         sourceLabel: 'Family Gear',
-      }
+      },
     );
   }
 
@@ -353,7 +357,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
       underFiveCount,
       savedState.arrivalMode,
       savedState.extraSunCare,
-      savedState.photoGear
+      savedState.photoGear,
     );
     const custom: PackingChecklistItem[] = savedState.customItems.map((c) => ({
       id: c.id,
@@ -388,7 +392,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
         reason: item.reason,
         sourceLabel: item.sourceLabel,
         checked: checkedSet.has(item.id),
-      }))
+      })),
     );
   }, [checklistItems, checkedSet, onSnapshotChange]);
 
@@ -430,7 +434,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
 
   const handleCopyList = () => {
     const lines = [
-      `Prezzitours Packing Checklist — ${tour.title}`,
+      `Prezzitours Packing Checklist · ${tour.title}`,
       `Party: ${adults} Adult${adults > 1 ? 's' : ''}${
         childrenCount > 0 ? `, ${childrenCount} Child(ren)` : ''
       }${underFiveCount > 0 ? `, ${underFiveCount} Under 5` : ''} (${
@@ -438,7 +442,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
       })`,
       '',
       ...checklistItems.map(
-        (item) => `${checkedSet.has(item.id) ? '[x]' : '[ ]'} ${item.label} — ${item.reason}`
+        (item) => `${checkedSet.has(item.id) ? '[x]' : '[ ]'} ${item.label} · ${item.reason}`,
       ),
     ];
     navigator.clipboard?.writeText(lines.join('\n')).catch(() => {});
@@ -447,220 +451,228 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
   };
 
   return (
-    <section
-      aria-labelledby="packing-checklist-heading"
-      className="p-6 rounded-2xl bg-[#edf5e8] border border-[#00843d]/12 space-y-5"
-    >
-      {/* Header & Progress */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#00843d]">
-            <Backpack className="w-4 h-4" />
-            <span>Personalized Excursion Packing Checklist</span>
+    <Card aria-labelledby="packing-checklist-heading">
+      <CardContent className="space-y-5">
+        {/* Header & Progress */}
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#00843d]">
+              <Backpack className="w-4 h-4" />
+              <span>Personalized Excursion Packing Checklist</span>
+            </div>
+            <h3 id="packing-checklist-heading" className="text-xl font-bold text-[#151a16]">
+              What to Pack for {tour.title}
+            </h3>
+            <p className="text-xs text-[#505b52] tabular-nums">
+              Tailored for {adults} adult{adults > 1 ? 's' : ''}
+              {childrenCount > 0 ? `, ${childrenCount} child${childrenCount > 1 ? 'ren' : ''}` : ''}
+              {underFiveCount > 0 ? `, ${underFiveCount} under 5` : ''} ·{' '}
+              {savedState.arrivalMode === 'cruise' ? 'Cruise Ship Gate' : 'Resort Lobby'} pickup
+            </p>
           </div>
-          <h3 id="packing-checklist-heading" className="text-xl font-bold text-[#151a16]">
-            What to Pack for {tour.title}
-          </h3>
-          <p className="text-xs text-[#505b52] tabular-nums">
-            Tailored for {adults} adult{adults > 1 ? 's' : ''}
-            {childrenCount > 0
-              ? `, ${childrenCount} child${childrenCount > 1 ? 'ren' : ''}`
-              : ''}
-            {underFiveCount > 0 ? `, ${underFiveCount} under 5` : ''} ·{' '}
-            {savedState.arrivalMode === 'cruise' ? 'Cruise Ship Gate' : 'Resort Lobby'} pickup
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {onOpenPdfPreview && (
-            <button
+          <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+            {onOpenPdfPreview && (
+              <Button
+                variant="ghost"
+                size="auto"
+                type="button"
+                onClick={onOpenPdfPreview}
+                className="px-3 py-1.5 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <FileText animateOnHover size={16} className="w-3.5 h-3.5" />
+                <span>Preview &amp; Export PDF</span>
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              size="auto"
               type="button"
-              onClick={onOpenPdfPreview}
-              className="px-3 py-1.5 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              onClick={handleCopyList}
+              className="px-3 py-1.5 text-xs font-semibold text-[#00843d] bg-white hover:bg-[#e0f2d9] border border-[#00843d]/20 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Preview &amp; Export PDF</span>
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={handleCopyList}
-            className="px-3 py-1.5 text-xs font-semibold text-[#00843d] bg-white hover:bg-[#e0f2d9] border border-[#00843d]/20 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied' : 'Copy List'}</span>
-          </button>
-          {packedCount > 0 && (
-            <button
-              type="button"
-              onClick={handleResetChecked}
-              className="px-3 py-1.5 text-xs font-semibold text-[#505b52] bg-white hover:bg-[#cfe0ca]/60 border border-[#cfe0ca] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Uncheck All</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Personalization Controls */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div
-          role="group"
-          aria-label="Arrival type for packing items"
-          className="inline-flex items-center p-1 bg-white rounded-xl border border-[#00843d]/10"
-        >
-          <button
-            type="button"
-            onClick={() => setSavedState((p) => ({ ...p, arrivalMode: 'cruise' }))}
-            aria-pressed={savedState.arrivalMode === 'cruise'}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              savedState.arrivalMode === 'cruise'
-                ? 'bg-[var(--pt-ink)] text-white'
-                : 'text-[#505b52] hover:text-[#151a16]'
-            }`}
-          >
-            <Anchor className="w-3.5 h-3.5" />
-            <span>Cruise Guest</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSavedState((p) => ({ ...p, arrivalMode: 'resort' }))}
-            aria-pressed={savedState.arrivalMode === 'resort'}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              savedState.arrivalMode === 'resort'
-                ? 'bg-[var(--pt-ink)] text-white'
-                : 'text-[#505b52] hover:text-[#151a16]'
-            }`}
-          >
-            <Building2 className="w-3.5 h-3.5" />
-            <span>Resort Guest</span>
-          </button>
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy List'}</span>
+            </Button>
+            {packedCount > 0 && (
+              <Button
+                variant="ghost"
+                size="auto"
+                type="button"
+                onClick={handleResetChecked}
+                className="px-3 py-1.5 text-xs font-semibold text-[#505b52] bg-white hover:bg-[#cfe0ca]/60 border border-[#cfe0ca] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Uncheck All</span>
+              </Button>
+            )}
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setSavedState((p) => ({ ...p, extraSunCare: !p.extraSunCare }))}
-          aria-pressed={savedState.extraSunCare}
-          className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-            savedState.extraSunCare
-              ? 'bg-[#f5efd9] border-[#f4cf24] text-[#695200]'
-              : 'bg-white border-[#00843d]/10 text-[#3f5445] hover:bg-[#e0f2d9]'
-          }`}
-        >
-          <Sun className="w-3.5 h-3.5" />
-          <span>Extra Sun Care</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setSavedState((p) => ({ ...p, photoGear: !p.photoGear }))}
-          aria-pressed={savedState.photoGear}
-          className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-            savedState.photoGear
-              ? 'bg-[#e0f2d9] border-[#00843d] text-[#063b21]'
-              : 'bg-white border-[#00843d]/10 text-[#3f5445] hover:bg-[#e0f2d9]'
-          }`}
-        >
-          <Camera className="w-3.5 h-3.5" />
-          <span>Photo &amp; Power</span>
-        </button>
-      </div>
-
-      {/* Packing Progress Bar */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
-          <span className="text-[#3f5445]">Packing Progress</span>
-          <span className="text-[#00843d] font-mono">
-            {packedCount} / {totalCount} packed ({progressPct}%)
-          </span>
-        </div>
-        <div className="w-full h-2 rounded-full bg-white overflow-hidden border border-[#00843d]/10">
+        {/* Personalization Controls */}
+        <div className="flex flex-wrap items-center gap-2">
           <div
-            className="h-full bg-[#00843d] transition-all duration-200"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-      </div>
-
-      {/* Checklist Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-        {checklistItems.map((item) => {
-          const isChecked = checkedSet.has(item.id);
-          return (
-            <div
-              key={item.id}
-              className={`p-3 rounded-xl border transition-colors flex items-start gap-3 ${
-                isChecked
-                  ? 'bg-[#e0f2d9]/75 border-[#00843d]/30'
-                  : 'bg-white border-[#00843d]/10 hover:border-[#00843d]/25'
+            role="group"
+            aria-label="Arrival type for packing items"
+            className="inline-flex flex-wrap items-center p-1 bg-white rounded-xl border border-[#00843d]/10"
+          >
+            <Button
+              variant="ghost"
+              size="auto"
+              type="button"
+              onClick={() => setSavedState((p) => ({ ...p, arrivalMode: 'cruise' }))}
+              aria-pressed={savedState.arrivalMode === 'cruise'}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                savedState.arrivalMode === 'cruise'
+                  ? 'bg-[var(--pt-ink)] text-white'
+                  : 'text-[#505b52] hover:text-[#151a16]'
               }`}
             >
-              <button
-                type="button"
-                role="checkbox"
-                aria-checked={isChecked}
-                onClick={() => toggleItem(item.id)}
-                className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
+              <Anchor className="w-3.5 h-3.5" />
+              <span>Cruise Guest</span>
+            </Button>
+            <Button
+              variant="ghost"
+              size="auto"
+              type="button"
+              onClick={() => setSavedState((p) => ({ ...p, arrivalMode: 'resort' }))}
+              aria-pressed={savedState.arrivalMode === 'resort'}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                savedState.arrivalMode === 'resort'
+                  ? 'bg-[var(--pt-ink)] text-white'
+                  : 'text-[#505b52] hover:text-[#151a16]'
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>Resort Guest</span>
+            </Button>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="auto"
+            type="button"
+            onClick={() => setSavedState((p) => ({ ...p, extraSunCare: !p.extraSunCare }))}
+            aria-pressed={savedState.extraSunCare}
+            className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              savedState.extraSunCare
+                ? 'bg-[#f5efd9] border-[#f4cf24] text-[#695200]'
+                : 'bg-white border-[#00843d]/10 text-[#3f5445] hover:bg-[#e0f2d9]'
+            }`}
+          >
+            <Sun className="w-3.5 h-3.5" />
+            <span>Extra Sun Care</span>
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="auto"
+            type="button"
+            onClick={() => setSavedState((p) => ({ ...p, photoGear: !p.photoGear }))}
+            aria-pressed={savedState.photoGear}
+            className={`px-3 py-2 text-xs font-semibold rounded-xl border inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              savedState.photoGear
+                ? 'bg-[#e0f2d9] border-[#00843d] text-[#063b21]'
+                : 'bg-white border-[#00843d]/10 text-[#3f5445] hover:bg-[#e0f2d9]'
+            }`}
+          >
+            <Camera className="w-3.5 h-3.5" />
+            <span>Photo &amp; Power</span>
+          </Button>
+        </div>
+
+        {/* Packing Progress Bar */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
+            <span className="text-[#3f5445]">Packing Progress</span>
+            <span className="text-[#00843d] font-mono">
+              {packedCount} / {totalCount} packed ({progressPct}%)
+            </span>
+          </div>
+          <div className="w-full h-2 rounded-full bg-white overflow-hidden border border-[#00843d]/10">
+            <div
+              className="h-full bg-[#00843d] transition-all duration-200"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Checklist Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {checklistItems.map((item) => {
+            const isChecked = checkedSet.has(item.id);
+            return (
+              <div
+                key={item.id}
+                className={`p-3 rounded-xl border transition-colors flex items-start gap-3 ${
                   isChecked
-                    ? 'bg-[#00843d] border-[#00843d] text-white'
-                    : 'bg-white border-[#929b88] hover:border-[#00843d]'
+                    ? 'bg-[#e0f2d9]/75 border-[#00843d]/30'
+                    : 'bg-white border-[#00843d]/10 hover:border-[#00843d]/25'
                 }`}
               >
-                {isChecked && <Check className="w-3.5 h-3.5" />}
-              </button>
+                <Checkbox
+                  className="mt-1"
+                  aria-label={item.label}
+                  checked={isChecked}
+                  onCheckedChange={() => toggleItem(item.id)}
+                />
 
-              <div
-                onClick={() => toggleItem(item.id)}
-                className="flex-1 min-w-0 cursor-pointer space-y-0.5"
-              >
-                <p
-                  className={`text-sm font-semibold leading-snug ${
-                    isChecked ? 'line-through text-[#505b52]' : 'text-[#151a16]'
-                  }`}
+                <div
+                  onClick={() => toggleItem(item.id)}
+                  className="flex-1 min-w-0 cursor-pointer space-y-0.5"
                 >
-                  {item.label}
-                </p>
-                <p className="text-[11px] text-[#505b52] leading-snug">
-                  <span className="font-semibold text-[#00843d]">{item.sourceLabel}</span>
-                  <span aria-hidden="true"> · </span>
-                  <span>{item.reason}</span>
-                </p>
+                  <p
+                    className={`text-sm font-semibold leading-snug ${
+                      isChecked ? 'line-through text-[#505b52]' : 'text-[#151a16]'
+                    }`}
+                  >
+                    {item.label}
+                  </p>
+                  <p className="text-[11px] text-[#505b52] leading-snug">
+                    <span className="font-semibold text-[#00843d]">{item.sourceLabel}</span>
+                    <span aria-hidden="true"> · </span>
+                    <span>{item.reason}</span>
+                  </p>
+                </div>
+
+                {item.isCustom && (
+                  <Button
+                    variant="ghost"
+                    size="auto"
+                    type="button"
+                    aria-label={`Remove ${item.label}`}
+                    onClick={() => handleRemoveCustomItem(item.id)}
+                    className="p-1 text-[#657567] hover:text-[#BA1A1A] rounded cursor-pointer shrink-0"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </Button>
+                )}
               </div>
+            );
+          })}
+        </div>
 
-              {item.isCustom && (
-                <button
-                  type="button"
-                  aria-label={`Remove ${item.label}`}
-                  onClick={() => handleRemoveCustomItem(item.id)}
-                  className="p-1 text-[#657567] hover:text-[#BA1A1A] rounded cursor-pointer shrink-0"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Add Custom Item Row */}
-      <form onSubmit={handleAddCustomItem} className="flex flex-col sm:flex-row gap-2 pt-1">
-        <Input
-          type="text"
-          value={newItemText}
-          onChange={(e) => setNewItemText(e.target.value)}
-          placeholder="Add a personal item (e.g., prescription snorkel mask, GoPro)..."
-          aria-label="Add custom packing item"
-          className="flex-1 px-3.5 py-2 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-        />
-        <button
-          type="submit"
-          className="px-4 py-2 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>Add Item</span>
-        </button>
-      </form>
-    </section>
+        {/* Add Custom Item Row */}
+        <form onSubmit={handleAddCustomItem} className="flex flex-col sm:flex-row gap-2 pt-1">
+          <Input
+            type="text"
+            value={newItemText}
+            onChange={(e) => setNewItemText(e.target.value)}
+            placeholder="Add a personal item (e.g., prescription snorkel mask, GoPro)..."
+            aria-label="Add custom packing item"
+            className="flex-1 px-3.5 py-2 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
+          />
+          <Button
+            variant="ghost"
+            size="auto"
+            type="submit"
+            className="px-4 py-2 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Add Item</span>
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 };

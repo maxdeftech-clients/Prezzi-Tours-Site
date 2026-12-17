@@ -346,7 +346,7 @@ export default function App() {
         )}
         {activeScreen === 'excursions' && (
           <div className="trip-planner">
-            {/* Hero Section — Balanced 2-column split */}
+            {/* Hero Section · Balanced 2-column split */}
             <section className="max-w-[1280px] mx-auto px-4 md:px-8 pt-8 pb-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                 {/* Left Hero Copy */}
@@ -589,7 +589,7 @@ export default function App() {
                         ? 'Select a port or resort zone above to get tailored packing & timing tips.'
                         : `Viewing ${
                             PORT_OPTIONS.find((p) => p.id === selectedPort)?.label || selectedPort
-                          } pickups — see local packing & timing advice.`}
+                          } pickups. See local packing & timing advice.`}
                     </span>
                     <Button
                       variant="ghost"

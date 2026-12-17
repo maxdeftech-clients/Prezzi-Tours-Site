@@ -332,7 +332,7 @@ export function LandingPage({
           <Reveal delay={0.12}>
             <p>
               There’s the Jamaica you see on a postcard. And then there’s the
-              one you feel. We’re here to take you a little closer—with local
+              one you feel. We’re here to take you a little closer with local
               know-how, room for a detour, and a day that feels like yours.
             </p>
             <div className="intro-promises">
@@ -513,7 +513,7 @@ export function LandingPage({
               more stop before sunset.
             </p>
             <p>
-              Tell us what a good day looks like. We’ll connect the dots—from
+              Tell us what a good day looks like. We’ll connect the dots, from
               your hotel or cruise port to the places you’ll be talking about
               long after you’re home.
             </p>

@@ -88,7 +88,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
       });
       await navigator.share({
         files: [file],
-        title: `${data.headline} — Prezzi Tours`,
+        title: `${data.headline} · Prezzi Tours`,
         text: data.whatsappSummary,
       });
       setShareFeedback('PDF shared successfully.');
@@ -109,7 +109,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
   )}`;
 
   return (
-    <OverlayPanel variant="document" title={`PDF Preview — ${data.headline}`} onClose={onClose}>
+    <OverlayPanel variant="document" title={`PDF Preview · ${data.headline}`} onClose={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
         className="pt-document-body"
@@ -372,7 +372,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                 onClick={() => {
                   triggerDownload();
                   setShareFeedback(
-                    `Downloaded ${generated?.filename || 'PDF'} — tap the attach icon in WhatsApp to send it.`
+                    `Downloaded ${generated?.filename || 'PDF'}. Tap the attach icon in WhatsApp to send it.`
                   );
                 }}
                 className="px-4 py-2.5 text-xs font-bold prezzi-secondary rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"

@@ -143,7 +143,7 @@ const getExcursionPlanningTip = (region: RegionCoords, data: RegionWeatherData):
   }
   if (isRainy) {
     if (region.id === 'ocho-rios') {
-      return `Passing showers in Ocho Rios: Dunn's River Falls & Blue Hole stay active—pack water shoes and a waterproof pouch.`;
+      return `Passing showers in Ocho Rios: Dunn's River Falls & Blue Hole stay active. Pack water shoes and a waterproof pouch.`;
     }
     if (region.id === 'falmouth') {
       return `Brief rain possible around Falmouth: Martha Brae rafting & Luminous Lagoon run smoothly; bring a light dry layer.`;
@@ -159,11 +159,11 @@ const getExcursionPlanningTip = (region: RegionCoords, data: RegionWeatherData):
 
   switch (region.id) {
     case 'ocho-rios':
-      return "Clear skies in Ocho Rios—prime conditions for Dunn's River Falls, Blue Hole, Dolphin Cove & Mystic Mountain.";
+      return "Clear skies in Ocho Rios, prime conditions for Dunn's River Falls, Blue Hole, Dolphin Cove & Mystic Mountain.";
     case 'falmouth':
       return 'Calm Falmouth conditions, ideal for Martha Brae bamboo rafting and clear evening glow at Luminous Lagoon.';
     case 'negril':
-      return "Smooth Negril coastline—great visibility for Seven Mile Beach lounging, snorkelling, and Rick's Café sunsets.";
+      return "Smooth Negril coastline, great visibility for Seven Mile Beach lounging, snorkelling, and Rick's Café sunsets.";
     default:
       return 'Ideal Montego Bay conditions, great for Rose Hall, Bird Sanctuary, catamaran reef sails, and coastal drives.';
   }
