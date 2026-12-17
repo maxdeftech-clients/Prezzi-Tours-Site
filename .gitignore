@@ -7,6 +7,3 @@ coverage/
 *.log
 .env*
 !.env.example
-.dev.vars*
-
-.vercel/

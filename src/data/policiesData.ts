@@ -45,7 +45,7 @@ export const TOUR_POLICIES: PolicyDocument[] = [
       },
       {
         heading: '2. Fixed Rate Excursions vs. Inquiry Only Quotes',
-        body: 'Transportation rates cover one to four guests. Bamboo River Rafting is priced per person and includes admission. Other entry fees are paid separately. Prices vary by pickup location. Larger parties require a quote and additional fee. Private transfers are quoted individually.',
+        body: 'Published fixed rates (e.g., Dunn’s River Falls USD $100 adult / $17 child 4–12 entry, ATV USD $150 pp, Bamboo River Rafting USD $100 pp, Blue Hole USD $100 pp, Bird Sanctuary USD $100 pp, Mystic Luminous Lagoon USD $75 pp) apply to standard departures. Activities labeled "Inquire About Price" are quoted individually based on pickup hub, group size, and selected pass tier. In the Combos & Charters Calculator, inquiry-only stops are explicitly excluded from the instant estimated total until quoted by dispatch.',
       },
       {
         heading: '3. Pickup Punctuality & Itinerary Adjustments',
@@ -96,24 +96,24 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     title: 'Privacy & Data Protection Policy',
     shortLabel: 'Privacy Policy',
     summary:
-      'How traveler booking details, WhatsApp inquiries, and booking records are handled in alignment with the Jamaica Data Protection Act.',
+      'How traveler booking details, WhatsApp inquiries, and local itinerary records are handled in alignment with the Jamaica Data Protection Act.',
     lastUpdated: 'November 2026',
     clauses: [
       {
         heading: '1. Information We Collect',
-        body: 'We collect the name, contact information, travel date, pickup and destination, service, party size, child ages and notes you submit.',
+        body: 'When you reserve an activity, calculate a combo, or submit an inquiry, we collect only the details required to coordinate pickup and pricing: your name, email address, WhatsApp/mobile number, preferred date, pickup port or resort name, and guest age group counts.',
       },
       {
         heading: '2. Purpose & Use of Traveler Data',
         body: 'Your contact details are used solely to dispatch your driver, confirm resort/port gate clearance, prepare custom excursion quotes, and notify you of weather or schedule updates. Prezzi Tours never sells, rents, or trades traveler personal data to third party marketers.',
       },
       {
-        heading: '3. Booking Storage & Direct WhatsApp Messaging',
-        body: 'Booking inquiries are stored in Supabase for review by Prezzi Tours. WhatsApp inquiries go directly to +1 876-790-1243.',
+        heading: '3. Local Trip Wallet & Direct WhatsApp Messaging',
+        body: 'Reservations and combo estimates saved in "My Bookings" are stored locally in your browser storage for quick reference. Sending a reservation or inquiry via WhatsApp opens a direct encrypted chat with Prezzi Tours (+1 876-790-1243).',
       },
       {
         heading: '4. Data Retention & Deletion Requests',
-        body: 'In accordance with Jamaica’s Data Protection Act, you may request access to, correction of, or deletion of your trip inquiry details at any time by messaging +1 876-790-1243 on WhatsApp.',
+        body: 'In accordance with Jamaica’s Data Protection Act, you may request access to, correction of, or deletion of your trip inquiry details at any time by messaging +1 876-790-1243 on WhatsApp or clearing your browser’s local trip wallet.',
       },
     ],
   },
@@ -127,7 +127,7 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     clauses: [
       {
         heading: '1. Published Child & Infant Rates',
-        body: 'Dunn’s River Falls entry costs USD $17 for ages 4–12. Blue Hole entry costs USD $15 for ages 10 and under. Tell us all child ages so we can confirm applicable fees and restrictions.',
+        body: 'At Dunn’s River Falls, children ages 4 to 12 pay the USD $17 park entry fee when riding with ticketed adults (children under 4 enter free). On the Bird Sanctuary Adventure Tour, kids under 5 enter FREE. All other fixed rate tours apply standard per person seat/ticket rates unless quoted otherwise for infants.',
       },
       {
         heading: '2. Supervision & Minimum Age Restrictions',
