@@ -33,7 +33,7 @@ import { slugifyFilename, TripPdfDocumentData } from '../utils/pdfGenerator';
 import { PdfPreviewModal } from './PdfPreviewModal';
 
 interface PrivateChartersScreenProps {
-  onSubmitInquiry: (inquiry: CharterInquiry) => void;
+  onSubmitInquiry: (inquiry: CharterInquiry) => Promise<CharterInquiry>;
 }
 
 interface BillLineItem {
@@ -61,6 +61,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
   const [guestName, setGuestName] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
   const [guestPhone, setGuestPhone] = useState('');
+  const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [confirmedRef, setConfirmedRef] = useState<CharterInquiry | null>(null);
   const [pdfOpen, setPdfOpen] = useState(false);
@@ -137,8 +138,9 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
     return { fixedItems, inquiryTours, estimatedTotal };
   }, [selectedTourIds, adults, children, underFive, formatPrice]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (saving) return;
     if (!guestName.trim() || !guestEmail.includes('@') || guestPhone.trim().length < 7) {
       setErrorMsg('Please enter your name, a valid email address, and a WhatsApp/phone number.');
       return;
@@ -169,8 +171,14 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
       isCustomCombo: true,
       createdAt: new Date().toLocaleDateString(),
     };
-    setConfirmedRef(inquiry);
-    onSubmitInquiry(inquiry);
+    setSaving(true);
+    try {
+      setConfirmedRef(await onSubmitInquiry(inquiry));
+    } catch {
+      setErrorMsg('We could not verify your submission. Check your details and connection, then retry.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const buildComboWhatsAppHref = (inq: CharterInquiry) => {
@@ -822,10 +830,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                 <Button
                   variant="ghost"
                   size="auto"
-                  type="submit"
+                  type="submit" disabled={saving}
                   className="w-full py-3 px-4 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low cursor-pointer"
                 >
-                  {billCalculation.inquiryTours.length > 0
+                  {saving ? 'Saving…' : billCalculation.inquiryTours.length > 0
                     ? 'Submit Combo & Request Quote'
                     : `Save Combo Estimate · ${formatPrice(billCalculation.estimatedTotal, {
                         includeCode: true,

@@ -64,7 +64,7 @@ if (
 const rows = await read(
   "Supabase bookings",
   database +
-    "/rest/v1/prezzi_bookings?select=id,service,date,status,amount,version,internal&limit=0",
+    "/rest/v1/prezzi_bookings?select=id,service,date,status,amount,version,internal,clerk_user_id,guest_email,trip_details&limit=0",
   { apikey: env.SUPABASE_SECRET_KEY },
 );
 if (!Array.isArray(rows)) throw Error("Unexpected Supabase response");

@@ -1,3 +1,5 @@
+import { useAuth } from '@clerk/react';
+import { useTrips, type Session } from './useTrips';
 import { Card, CardHeader, CardContent } from './components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/ui/tabs';
 import { Calendar } from './components/ui/calendar-icon';
@@ -149,10 +151,21 @@ const ProTravelerTipsDrawer = React.lazy(() =>
 );
 
 export default function App() {
+  return import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.startsWith('pk_live_')
+    ? <AccountSite />
+    : <Site session={{ isLoaded: true, getToken: async () => null }} />;
+}
+
+function AccountSite() {
+  const session = useAuth();
+  return <Site key={session.userId ?? 'guest'} session={session} />;
+}
+
+function Site({session}: {session: Session}) {
   const { currency, toggleCurrency, formatPrice, exchangeRate } = useCurrency();
   const [faqTarget, setFaqTarget] = useState<{ id: string }>();
   const [portTarget, setPortTarget] = useState<{ id: Exclude<PortId, 'all'> }>();
-  const [activeScreen, setActiveScreen] = useState<ScreenView>('home');
+  const [activeScreen, setActiveScreen] = useState<ScreenView>(() => new URLSearchParams(location.search).get('view') === 'bookings' ? 'bookings' : 'home');
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [posterOpen, setPosterOpen] = useState(false);
   const [heroMediaMode, setHeroMediaMode] = useState<'video' | 'mosaic'>('video');
@@ -181,9 +194,12 @@ export default function App() {
   const [conciergeTourPrefill, setConciergeTourPrefill] = useState<string | undefined>();
   const [tipsDrawerOpen, setTipsDrawerOpen] = useState(false);
 
-  // Persistent Bookings
-  const [bookings, setBookings] = useState<BookingRecord[]>(() => {
+  const trips = useTrips(session, activeScreen === 'bookings');
+  const account = Boolean(session.userId);
+  // Local copies belong only to guest checkout.
+  const [localBookings, setBookings] = useState<BookingRecord[]>(() => {
     try {
+      if (account) return [];
       const saved = localStorage.getItem(BOOKINGS_STORAGE_KEY);
       return saved ? JSON.parse(saved) : [];
     } catch {
@@ -191,8 +207,9 @@ export default function App() {
     }
   });
 
-  const [charters, setCharters] = useState<CharterInquiry[]>(() => {
+  const [localCharters, setCharters] = useState<CharterInquiry[]>(() => {
     try {
+      if (account) return [];
       const saved = localStorage.getItem(CHARTERS_STORAGE_KEY);
       return saved ? JSON.parse(saved) : [];
     } catch {
@@ -202,20 +219,24 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(bookings));
+      if (account || !session.isLoaded) return;
+      localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(localBookings));
     } catch {
       // ignore storage errors
     }
-  }, [bookings]);
+  }, [localBookings, account, session.isLoaded]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(CHARTERS_STORAGE_KEY, JSON.stringify(charters));
+      if (account || !session.isLoaded) return;
+      localStorage.setItem(CHARTERS_STORAGE_KEY, JSON.stringify(localCharters));
     } catch {
       // ignore storage errors
     }
-  }, [charters]);
+  }, [localCharters, account, session.isLoaded]);
 
+  const bookings = account ? trips.tours : session.isLoaded ? localBookings : [];
+  const charters = account ? trips.combos : session.isLoaded ? localCharters : [];
   const filteredTours = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = TOURS.filter((tour) => {
@@ -892,9 +913,10 @@ export default function App() {
             }
           >
             <PrivateChartersScreen
-              onSubmitInquiry={(inquiry) => {
-                setCharters((prev) => [inquiry, ...prev]);
-                forwardInquiry(inquiry);
+              onSubmitInquiry={async (inquiry) => {
+                const saved = { ...inquiry, ...await trips.save(inquiry) };
+                if (!account) setCharters((prev) => [saved, ...prev]);
+                return saved;
               }}
             />
           </React.Suspense>
@@ -909,6 +931,10 @@ export default function App() {
             }
           >
             <BookingsScreen
+              account={account}
+              loading={trips.loading}
+              error={trips.error}
+              refresh={trips.refresh}
               bookings={bookings}
               charters={charters}
               onCancelBooking={(ref) =>
@@ -965,9 +991,10 @@ export default function App() {
           <CheckoutDrawer
             selection={checkoutSelection}
             onClose={() => setCheckoutSelection(null)}
-            onConfirmBooking={(booking) => {
-              setBookings((prev) => [booking, ...prev]);
-              forwardInquiry(booking);
+            onConfirmBooking={async (booking) => {
+              const saved = { ...booking, ...await trips.save(booking) };
+              if (!account) setBookings((prev) => [saved, ...prev]);
+              return saved;
             }}
             onViewBookings={() => handleNavigate('bookings')}
           />
@@ -1022,24 +1049,4 @@ export default function App() {
       )}
     </div>
   );
-}
-
-// Keep the existing local booking flow independent of network availability.
-async function forwardInquiry(record: object) {
-  const body = JSON.stringify({ ...record, id: crypto.randomUUID() });
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const response = await fetch('/api/bookings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body,
-        keepalive: true,
-      });
-      if (response.ok) return;
-      if (response.status < 500) break;
-    } catch {
-      /* Retry with the same ID to avoid duplicate records. */
-    }
-  }
-  console.warn('Booking saved locally but delivery to Prezzi Tours could not be verified.');
 }

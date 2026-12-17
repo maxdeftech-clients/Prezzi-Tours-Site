@@ -38,7 +38,7 @@ async function startServer() {
   app.use(express.json({ limit: '1mb' }));
 
   app.all('/api/bookings', async (req,res)=>{
-    const result=await bookings(new Request('http://localhost/api/bookings',{
+    const result=await bookings(new Request('http://localhost'+req.originalUrl,{
       method:req.method,headers:{authorization:req.get('authorization')||'','content-type':req.get('content-type')||''},
       body:['POST','PATCH'].includes(req.method)?JSON.stringify(req.body):undefined
     }),process.env as Parameters<typeof bookings>[1])

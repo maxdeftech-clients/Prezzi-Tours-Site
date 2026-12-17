@@ -28,7 +28,7 @@ interface CheckoutSelection {
 interface CheckoutDrawerProps {
   selection: CheckoutSelection | null;
   onClose: () => void;
-  onConfirmBooking: (booking: BookingRecord) => void;
+  onConfirmBooking: (booking: BookingRecord) => Promise<BookingRecord>;
   onViewBookings: () => void;
 }
 
@@ -44,6 +44,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
   const [guestPhone, setGuestPhone] = useState('');
   const [resortOrShip, setResortOrShip] = useState('');
   const [notes, setNotes] = useState('');
+  const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [confirmed, setConfirmed] = useState<BookingRecord | null>(null);
   const drawer = React.useRef<HTMLDivElement>(null);
@@ -125,8 +126,9 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
 
   const isInquire = selection.tour.pricingType === 'inquire';
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (saving) return;
     if (!guestName.trim()) {
       setErrorMsg('Please enter the lead traveler’s full name.');
       return;
@@ -163,11 +165,17 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
       guestPhone: guestPhone.trim(),
       notes: notes.trim(),
       createdAt: new Date().toLocaleDateString(),
-      status: isInquire ? 'Price Inquiry Sent' : 'Confirmed',
+      status: isInquire ? 'Price Inquiry Sent' : 'New',
     };
 
-    setConfirmed(record);
-    onConfirmBooking(record);
+    setSaving(true);
+    try {
+      setConfirmed(await onConfirmBooking(record));
+    } catch {
+      setErrorMsg('We could not verify your submission. Check your details and connection, then retry.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleResetAndClose = () => {
@@ -198,7 +206,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
               {confirmed
                 ? isInquire
                   ? 'Price Inquiry Saved'
-                  : 'Reservation Confirmed'
+                  : 'Reservation received'
                 : isInquire
                   ? 'Inquire About Pricing'
                   : 'Complete your reservation'}
@@ -221,12 +229,12 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     <h3 className="font-extrabold text-[#063b21] text-base">
                       {isInquire
                         ? `Price inquiry saved for ${confirmed.guestName}`
-                        : `You’re booked for Jamaica, ${confirmed.guestName}!`}
+                        : `Thanks for your reservation request, ${confirmed.guestName}!`}
                     </h3>
                     <p className="text-sm text-[#3f5445] mt-1">
                       {isInquire
                         ? `Use WhatsApp to share your request directly with Prezzi Tours (${WHATSAPP_NUMBER_DISPLAY}) for a quote.`
-                        : `Your excursion voucher and pickup details are saved under `}
+                        : `We’ll confirm your pickup details. Your reference is `}
                       {!isInquire && (
                         <span className="font-mono font-bold text-[#151a16]">
                           {confirmed.reference}
@@ -502,12 +510,12 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     <Button
                       variant="ghost"
                       size="auto"
-                      type="submit"
+                      type="submit" disabled={saving}
                       className={`w-full py-3.5 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer ${
                         isInquire ? 'prezzi-secondary' : 'prezzi-primary'
                       }`}
                     >
-                      {isInquire
+                      {saving ? 'Saving…' : isInquire
                         ? 'Submit Price Inquiry'
                         : `Confirm Reservation · ${formatPrice(selection.totalPrice, {
                             includeCode: true,

@@ -38,18 +38,15 @@ export const inquiry = z
       ctx.addIssue({ code: "custom", message: "Unknown tour" });
       return z.NEVER;
     }
+    const estimate = tours.reduce((total, t) => {
+      if (t.pricingType === "inquire") return total;
+      const childRate =
+        x.stops && t.id !== "dunns-river-falls" ? t.priceAdult : t.priceChild;
+      return total + x.adults * t.priceAdult + x.children * childRate;
+    }, 0);
     const amount = tours.some((t) => t.pricingType === "inquire")
       ? null
-      : tours.reduce(
-          (sum, t) =>
-            sum +
-            x.adults * t.priceAdult +
-            x.children *
-              (x.stops && t.id !== "dunns-river-falls"
-                ? t.priceAdult
-                : t.priceChild),
-          0,
-        );
+      : estimate;
     const free = x.stops ? x.underFive : x.underFiveCount;
     const notes = [
       x.reference,
@@ -62,6 +59,15 @@ export const inquiry = z
       .join("\n");
     return {
       id: x.id,
+      trip_details: {
+        reference: x.reference,
+        children: x.children,
+        free,
+        tier: x.stops ? (x.tierName ?? "Custom combo") : "",
+        stops: x.stops ?? [],
+        notes: x.notes,
+        estimate,
+      },
       service: x.stops ? "combo" : tours[0].id,
       date: x.date,
       name: x.guestName,

@@ -110,6 +110,18 @@ export function Dashboard({
   useEffect(() => {
     void refresh();
   }, []);
+  useEffect(() => {
+    if (!rows || selected || busy) return;
+    const sync = () => {
+      if (!document.hidden) void refresh();
+    };
+    const timer = window.setInterval(sync, 60000);
+    window.addEventListener("focus", sync);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", sync);
+    };
+  }, [rows, selected, busy]);
   const range = (rows || []).filter(
     (x) =>
       (!from || x.date >= from) &&

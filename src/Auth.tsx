@@ -4,6 +4,8 @@ import "./auth.css";
 
 export default function Auth({ admin = false }: { admin?: boolean }) {
   const signup = location.pathname.startsWith("/sign-up");
+  const wallet = new URLSearchParams(location.search).get("view") === "bookings";
+  const afterAuth = wallet ? "/?view=bookings" : "/";
   return (
     <main className="island-landing account-page">
       <a href="/" className="account-back island-text-link">
@@ -57,16 +59,16 @@ Back to Prezzi Tours
             <SignUp
               routing="path"
               path="/sign-up"
-              signInUrl="/sign-in"
-              forceRedirectUrl="/"
+              signInUrl={wallet ? "/sign-in?view=bookings" : "/sign-in"}
+              forceRedirectUrl={afterAuth}
             />
           ) : (
             <SignIn
               {...(admin
                 ? { routing: "hash" as const }
                 : { routing: "path" as const, path: "/sign-in" })}
-              signUpUrl="/sign-up"
-              forceRedirectUrl={admin ? "/admin" : "/"}
+              signUpUrl={wallet ? "/sign-up?view=bookings" : "/sign-up"}
+              forceRedirectUrl={admin ? "/admin" : afterAuth}
             />
           )}
         </section>

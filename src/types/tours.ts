@@ -113,10 +113,14 @@ export interface BookingRecord {
   guestPhone: string;
   notes: string;
   createdAt: string;
-  status: 'Confirmed' | 'Price Inquiry Sent';
+  id?: string;
+  status: 'Price Inquiry Sent' | typeof import('../bookings').statuses[number];
 }
 
 export interface CharterInquiry {
+  id?: string;
+  status?: typeof import('../bookings').statuses[number];
+  quoted?: boolean;
   reference: string;
   tierName: string;
   date: string;

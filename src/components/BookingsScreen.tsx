@@ -14,6 +14,10 @@ import { slugifyFilename, TripPdfDocumentData } from '../utils/pdfGenerator';
 import { PdfPreviewModal } from './PdfPreviewModal';
 
 interface BookingsScreenProps {
+  account: boolean;
+  loading: boolean;
+  error: boolean;
+  refresh: () => void;
   bookings: BookingRecord[];
   charters: CharterInquiry[];
   onCancelBooking: (reference: string) => void;
@@ -21,6 +25,7 @@ interface BookingsScreenProps {
 }
 
 export const BookingsScreen: React.FC<BookingsScreenProps> = ({
+  account, loading, error, refresh,
   bookings,
   charters,
   onCancelBooking,
@@ -97,7 +102,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
       filename: `Prezzi-Tours-${c.reference}.pdf`,
       documentTitle: 'Custom Combo & Charter Estimate',
       referenceCode: c.reference,
-      statusLabel: 'Estimate Saved',
+      statusLabel: c.status ?? 'Estimate Saved',
       headline: c.tierName,
       subheadline: `Prepared for ${c.guestName} (${c.guestPhone})`,
       generatedDate: `Created ${c.createdAt}`,
@@ -108,7 +113,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
         { label: 'Lead Guest', value: `${c.guestName} (${c.guestEmail})` },
       ],
       pricing: {
-        label: 'Estimated Total (Fixed Items)',
+        label: c.quoted ? 'Trip total' : 'Estimated Total (Fixed Items)',
         totalLabel: formatPrice(c.estimatedTotal, { includeCode: true }),
         breakdownLines: c.stops.map((s) => ({
           label: s,
@@ -152,13 +157,25 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
         <div className="space-y-3">
           <span className="planner-label">Prezzi Tours</span>
           <h1>My bookings</h1>
-          <p>Reservations, price inquiries and estimates saved in this browser.</p>
+          {account ? (
+            <p>Your account bookings and guest requests made with your verified primary email.</p>
+          ) : !loading && (
+            <p>Showing trips saved in this browser. <a href="/sign-in?view=bookings" className="underline">Sign in</a> to see bookings across devices.</p>
+          )}
         </div>
         <Button className="prezzi-primary" onClick={onExploreExcursions}>
           Browse all activities
         </Button>
       </header>
-      {records.length === 0 ? (
+      {error && (
+        <Card role="alert">
+          <CardContent className="flex flex-wrap gap-4 items-center">
+            We couldn't refresh your bookings. {records.length > 0 && 'Details may be out of date.'}
+            <Button variant="outline" onClick={refresh}>Try again</Button>
+          </CardContent>
+        </Card>
+      )}
+      {loading ? <p role="status">Loading your bookings…</p> : error && !records.length ? null : records.length === 0 ? (
         <Card className="wallet-empty">
           <CardContent className="space-y-4">
             <Compass size={30} />
@@ -191,11 +208,11 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
               const count = t ? t.adults + t.children + (t.underFiveCount || 0) : c?.passengers;
               const image = t?.tourImage ?? TOURS.find((x) => x.title === c?.stops[0])?.image;
               return (
-                <Card key={reference} className="trip-record">
+                <Card key={row.item.id ?? reference} className="trip-record">
                   <CardHeader>
                     {image && <OptimizedImage alt="" loading="lazy" src={image} sizes="96px" />}
                     <div>
-                      <span className="record-status">{t?.status ?? 'Combo estimate'}</span>
+                      <span className="record-status">{row.item.status ?? 'Combo estimate'}</span>
                       <CardTitle>{title}</CardTitle>
                       <Button
                         size="sm"
@@ -252,7 +269,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                   </CardContent>
                   <CardFooter className="flex-col items-stretch gap-4">
                     <div className="flex justify-between items-center gap-3 flex-wrap">
-                      <span>{c ? 'Fixed-price estimate' : 'Trip total'}</span>
+                      <span>{c && !c.quoted ? 'Fixed-price estimate' : 'Trip total'}</span>
                       <strong>
                         {t?.pricingType === 'inquire'
                           ? 'Quote pending'
@@ -296,7 +313,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                           WhatsApp
                         </a>
                       </Button>
-                      {t && (
+                      {t && !account && (
                         <Button variant="ghost" size="sm" onClick={() => askRemove(reference)}>
                           <Trash2 />
                           Remove

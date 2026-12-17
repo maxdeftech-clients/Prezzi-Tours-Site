@@ -1,4 +1,5 @@
-import { verifyToken } from "@clerk/backend";
+import { createClerkClient, verifyToken } from "@clerk/backend";
+import { customerTrip } from "./customerTrip.ts";
 import { inquiry, change } from "./src/bookings.ts";
 type Env = Partial<
   Record<
@@ -23,9 +24,11 @@ export async function bookings(req: Request, env: Env) {
   if (new URL(req.url).pathname !== "/api/bookings") return reply({}, 404);
   const method = req.method;
   if (!["POST", "GET", "PATCH"].includes(method)) return reply({}, 405);
-  if (method !== "POST") {
-    if (!secretKey?.startsWith("sk_live_") || !ADMIN_CLERK_ID || !APP_URL)
-      return reply({}, 503);
+  const mine =
+    method === "GET" && new URL(req.url).searchParams.get("scope") === "mine";
+  let owner: string | undefined;
+  if (method !== "POST" || req.headers.get("authorization")) {
+    if (!secretKey?.startsWith("sk_live_") || !APP_URL) return reply({}, 503);
     const token = req.headers.get("authorization")?.match(/^Bearer (.+)$/)?.[1];
     if (!token) return reply({}, 401);
     try {
@@ -36,10 +39,12 @@ export async function bookings(req: Request, env: Env) {
       if (
         !claims.sid ||
         claims.azp !== APP_URL ||
-        claims.sub !== ADMIN_CLERK_ID ||
+        !/^user_[a-zA-Z0-9]+$/.test(claims.sub) ||
+        (!mine && method !== "POST" && claims.sub !== ADMIN_CLERK_ID) ||
         claims.sts === "pending"
       )
         return reply({}, 403);
+      owner = claims.sub;
     } catch {
       return reply({}, 401);
     }
@@ -54,6 +59,53 @@ export async function bookings(req: Request, env: Env) {
   };
   try {
     if (method === "GET") {
+      if (mine && owner) {
+        const clerk = createClerkClient({ secretKey });
+        const user = await clerk.users.getUser(owner);
+        const primary = user.primaryEmailAddress;
+        const email =
+          primary?.verification?.status === "verified"
+            ? primary.emailAddress.trim().toLowerCase()
+            : undefined;
+        const select =
+          "id,created_at,service,date,name,email,phone,pickup,destination,adults,notes,status,amount,trip_details,clerk_user_id";
+        const trips = [];
+        const filters: Record<string, string>[] = [
+          { clerk_user_id: "eq." + owner },
+        ];
+        if (email)
+          filters.push({
+            clerk_user_id: "is.null",
+            guest_email: "eq." + email,
+          });
+        for (const filter of filters) {
+          let offset = 0;
+          for (;;) {
+            const params = new URLSearchParams({
+              ...filter,
+              select,
+              order: "created_at.desc,id.asc",
+              limit: "500",
+              offset: String(offset),
+            });
+            const r = await fetch(url + "?" + params, { headers });
+            if (!r.ok) return reply({}, 502);
+            const page = await r.json();
+            if (!page.length) break;
+            for (const row of page) {
+              if (
+                row.clerk_user_id === owner ||
+                (row.clerk_user_id === null &&
+                  email &&
+                  row.email.trim().toLowerCase() === email)
+              )
+                trips.push(customerTrip(row));
+            }
+            offset += page.length;
+          }
+        }
+        return reply(trips);
+      }
       const rows = [];
       for (;;) {
         const r = await fetch(
@@ -97,7 +149,7 @@ export async function bookings(req: Request, env: Env) {
           ...headers,
           Prefer: "resolution=ignore-duplicates,return=minimal",
         },
-        body: JSON.stringify(x),
+        body: JSON.stringify({ ...x, clerk_user_id: owner }),
       });
       return r.ok ? reply({ id: x.id }, 201) : reply({}, 502);
     }
