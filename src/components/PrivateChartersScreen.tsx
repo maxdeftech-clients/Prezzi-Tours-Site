@@ -1,12 +1,19 @@
-import { Label } from "./ui/label";
-import { Input, Select } from "./ui/input";
+import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number';
+import { useReducedMotion } from 'motion/react';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from './ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
+import { Calendar } from './ui/calendar-icon';
+import { FileText } from './ui/file-text-icon';
+import { Button } from './ui/button';
+
+import { Label } from './ui/label';
+import { Input, Select } from './ui/input';
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
   Check,
   CheckCircle2,
   Compass,
-  FileText,
   MessageCircle,
   Minus,
   Plus,
@@ -38,6 +45,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
   onSubmitInquiry,
 }) => {
   const { currency, formatPrice } = useCurrency();
+  const reduced = useReducedMotion();
   const [selectedTierId, setSelectedTierId] = useState(CHARTER_TIERS[0].id);
   const [date, setDate] = useState('2026-12-18');
   const [pickupHub, setPickupHub] = useState(PORT_HUBS[0].name);
@@ -60,7 +68,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
   const toggleTour = (tourId: string) => {
     setSelectedTourIds((prev) =>
-      prev.includes(tourId) ? prev.filter((id) => id !== tourId) : [...prev, tourId]
+      prev.includes(tourId) ? prev.filter((id) => id !== tourId) : [...prev, tourId],
     );
   };
 
@@ -182,7 +190,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
     current: number,
     delta: number,
     min: number,
-    setter: React.Dispatch<React.SetStateAction<number>>
+    setter: React.Dispatch<React.SetStateAction<number>>,
   ) => {
     const next = current + delta;
     if (next < min) return;
@@ -209,7 +217,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
           { label: 'Preferred Date', value: confirmedRef.date },
           { label: 'Pickup Hub', value: confirmedRef.pickupHub },
           { label: 'Party Breakdown', value: partySummary },
-          { label: 'Lead Contact', value: `${confirmedRef.guestName} (${confirmedRef.guestPhone})` },
+          {
+            label: 'Lead Contact',
+            value: `${confirmedRef.guestName} (${confirmedRef.guestPhone})`,
+          },
         ],
         pricing: {
           label: 'Estimated Total (Fixed Price Items)',
@@ -305,45 +316,41 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
   ]);
 
   return (
-    <div className="max-w-[1280px] mx-auto px-4 md:px-8 py-10 space-y-10">
+    <div className="trip-planner max-w-[1280px] mx-auto px-4 md:px-8 py-10 space-y-6">
       <div className="max-w-2xl space-y-3">
-        <span className="text-xs font-bold text-[#00843d] tracking-wide">
-          Custom Combos & Group Charters
-        </span>
+        <span className="text-xs font-bold text-[#00843d] tracking-wide">Plan your day</span>
         <h1 className="text-3xl md:text-4xl font-extrabold text-[#151a16] tracking-tight">
-          Combo Calculator & Private Charters
+          Combos &amp; charters
         </h1>
         <p className="text-base text-[#505b52] leading-relaxed">
-          Combine any activities you want to do and calculate an instant estimated bill from our
-          published rates. Inquiry-only activities are itemized separately for a custom quote.
+          Choose a private charter or combine activities. The estimate includes published rates and
+          lists activities that need a quote separately.
         </p>
       </div>
 
       {/* Tier Selection Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_1fr] gap-5">
         {CHARTER_TIERS.map((tier) => {
           const isSelected = tier.id === selectedTierId;
           return (
-            <button
-              key={tier.id}
-              type="button"
-              onClick={() => setSelectedTierId(tier.id)}
-              className={`text-left p-6 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
-                isSelected
-                  ? 'bg-white border-2 border-[#00843d] shadow-emerald-mid'
-                  : 'bg-white/85 border-[#00843d]/10 shadow-emerald-low hover:border-[#00843d]/35'
-              }`}
-            >
-              <div>
+            <Card key={tier.id} className="tier-card" data-selected={isSelected}>
+              <CardHeader>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-semibold text-[#169447]">{tier.capacityLabel}</span>
+                  <span className="text-xs font-semibold text-[var(--pt-ink)]">
+                    {tier.capacityLabel}
+                  </span>
                   {isSelected && (
-                    <span className="text-xs font-bold text-[#00843d]">Selected</span>
+                    <CheckCircle2
+                      size={18}
+                      aria-label="Selected"
+                      className="text-[var(--pt-ink)]"
+                    />
                   )}
                 </div>
-                <h2 className="text-xl font-bold text-[#151a16]">{tier.name}</h2>
-                <p className="text-xs text-[#505b52] mt-1 mb-4">{tier.vehicleType}</p>
-
+                <CardTitle>{tier.name}</CardTitle>
+                <p className="text-sm">{tier.vehicleType}</p>
+              </CardHeader>
+              <CardContent className="flex-1">
                 <ul className="space-y-2 text-sm text-[#3f5445] mb-6">
                   {tier.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
@@ -352,15 +359,21 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </CardContent>
 
-              <div className="pt-4 border-t border-[#00843d]/10 flex items-baseline justify-between">
-                <span className="text-xs text-[#505b52]">{tier.durationLabel}</span>
-                <span className="text-sm font-extrabold text-[#00843d]">
-                  {tier.id === 'custom-combo' ? 'Live Combo Calculator' : 'Inquire for Charter'}
-                </span>
-              </div>
-            </button>
+              <CardFooter>
+                <Button
+                  type="button"
+                  aria-pressed={isSelected}
+                  variant={isSelected ? 'default' : 'outline'}
+                  className="w-full"
+                  aria-label={'Select ' + tier.name}
+                  onClick={() => setSelectedTierId(tier.id)}
+                >
+                  {isSelected ? 'Selected' : 'Select option'} · {tier.durationLabel}
+                </Button>
+              </CardFooter>
+            </Card>
           );
         })}
       </div>
@@ -378,9 +391,10 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
             </div>
           </div>
           <p className="text-sm text-[#3f5445] leading-relaxed">
-            Thank you, <span className="font-semibold text-[#151a16]">{confirmedRef.guestName}</span>.
-            Send your itemized combo directly on WhatsApp ({WHATSAPP_NUMBER_DISPLAY}) to confirm
-            pickup times and any inquiry-only pricing.
+            Thank you,{' '}
+            <span className="font-semibold text-[#151a16]">{confirmedRef.guestName}</span>. Send
+            your itemized combo directly on WhatsApp ({WHATSAPP_NUMBER_DISPLAY}) to confirm pickup
+            times and any inquiry-only pricing.
           </p>
           <div className="p-4 rounded-xl bg-white border border-[#00843d]/10 text-sm space-y-2 tabular-nums">
             <div className="flex justify-between">
@@ -411,14 +425,16 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
             )}
           </div>
           <div className="flex flex-wrap gap-3">
-            <button
+            <Button
+              variant="ghost"
+              size="auto"
               type="button"
               onClick={() => setPdfOpen(true)}
               className="px-4 py-2.5 text-sm font-bold text-[#00843d] bg-white hover:bg-[#edf5e8] border border-[#00843d]/25 rounded-lg inline-flex items-center gap-2 cursor-pointer"
             >
-              <FileText className="w-4 h-4" />
+              <FileText animateOnHover size={16} />
               <span>Preview &amp; Download PDF</span>
-            </button>
+            </Button>
             <a
               href={buildComboWhatsAppHref(confirmedRef)}
               target="_blank"
@@ -428,354 +444,386 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               <MessageCircle className="w-4 h-4" />
               <span>Message on WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>
             </a>
-            <button
+            <Button
+              variant="ghost"
+              size="auto"
               type="button"
               onClick={() => setConfirmedRef(null)}
               className="px-4 py-2.5 text-sm font-semibold text-[#00843d] bg-white border border-[#00843d]/25 rounded-lg hover:bg-[#edf5e8] cursor-pointer"
             >
               Build Another Combo
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8 rounded-2xl bg-white border border-[#00843d]/10 shadow-emerald-low"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"
         >
           {/* Left Side: Activity Picker + Party Steppers */}
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <h3 className="text-xl font-bold text-[#151a16] flex items-center gap-2">
-                <Compass className="w-5 h-5 text-[#00843d]" />
-                <span>1. Select Activities to Combine</span>
-              </h3>
-              <p className="text-xs text-[#505b52] mt-1">
-                Fixed-rate tours calculate instantly in your estimated bill; inquiry-only tours are
-                flagged separately for a custom quote.
-              </p>
-            </div>
+          <Card className="lg:col-span-7">
+            <CardContent className="space-y-6">
+              <div>
+                <h3 className="text-xl font-bold text-[#151a16] flex items-center gap-2">
+                  <Compass className="w-5 h-5 text-[#00843d]" />
+                  <span>1. Select Activities to Combine</span>
+                </h3>
+                <p className="text-xs text-[#505b52] mt-1">
+                  Fixed-rate tours calculate instantly in your estimated bill; inquiry-only tours
+                  are flagged separately for a custom quote.
+                </p>
+              </div>
 
-            <div className="flex flex-wrap gap-2">
-              {TOURS.map((tour) => {
-                const active = selectedTourIds.includes(tour.id);
-                const priceTag =
-                  tour.pricingType === 'fixed' ? formatPrice(tour.priceAdult) : 'Inquire';
-                return (
-                  <button
-                    key={tour.id}
-                    type="button"
-                    onClick={() => toggleTour(tour.id)}
-                    aria-pressed={active}
-                    className={`px-3.5 py-2 prezzi-filter text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
-                      active
-                        ? 'bg-[var(--pt-ink)] text-white'
-                        : 'bg-[#edf5e8] text-[#151a16] hover:bg-[#cfe0ca]'
-                    }`}
-                  >
-                    <span>
-                      {active && <Check size={14} aria-hidden="true" className="inline-block mr-1" />}
-                      {tour.title}
-                    </span>
-                    <span
-                      className={`font-mono text-[11px] ${
-                        active ? 'text-[#f4cf24]' : 'text-[#00843d]'
+              <div className="flex flex-wrap gap-2">
+                {TOURS.map((tour) => {
+                  const active = selectedTourIds.includes(tour.id);
+                  const priceTag =
+                    tour.pricingType === 'fixed' ? formatPrice(tour.priceAdult) : 'Inquire';
+                  return (
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      key={tour.id}
+                      type="button"
+                      onClick={() => toggleTour(tour.id)}
+                      aria-pressed={active}
+                      className={`px-3.5 py-2 prezzi-filter text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                        active
+                          ? 'bg-[var(--pt-ink)] text-white'
+                          : 'bg-[#edf5e8] text-[#151a16] hover:bg-[#cfe0ca]'
                       }`}
                     >
-                      · {priceTag}
+                      <span>
+                        {active && (
+                          <Check size={14} aria-hidden="true" className="inline-block mr-1" />
+                        )}
+                        {tour.title}
+                      </span>
+                      <span
+                        className={`font-mono text-[11px] ${
+                          active ? 'text-[#f4cf24]' : 'text-[#00843d]'
+                        }`}
+                      >
+                        · {priceTag}
+                      </span>
+                    </Button>
+                  );
+                })}
+              </div>
+
+              {/* Date, Port & Party Steppers */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div>
+                  <Label
+                    htmlFor="combo-date"
+                    className="block text-xs font-semibold text-[#151a16] mb-1.5"
+                  >
+                    <Calendar animateOnHover className="inline mr-1" size={15} />
+                    Preferred date
+                  </Label>
+                  <Input
+                    id="combo-date"
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="w-full px-3 py-2.5 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d] tabular-nums"
+                  />
+                </div>
+
+                <div>
+                  <Label className="block text-xs font-semibold text-[#151a16] mb-1.5">
+                    Pickup Port / Resort
+                  </Label>
+                  <Select
+                    value={pickupHub}
+                    onChange={(e) => setPickupHub(e.target.value)}
+                    className="w-full px-3 py-2.5 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
+                  >
+                    {PORT_HUBS.map((h) => (
+                      <option key={h.id} value={h.name}>
+                        {h.name}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+              </div>
+
+              {/* Guest Steppers for Exact Bill Math */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#edf5e8]">
+                <div className="flex items-center justify-between sm:block space-y-1">
+                  <div>
+                    <span className="text-xs font-bold text-[#151a16] block">Adults (13+)</span>
+                    <span className="text-[11px] text-[#505b52]">Standard rate</span>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      type="button"
+                      aria-label="Decrease adults"
+                      onClick={() => adjustCount(adults, -1, 1, setAdults)}
+                      className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </Button>
+                    <span className="w-6 text-center text-sm font-bold tabular-nums">
+                      {reduced ? adults : <SlidingNumber initiallyStable number={adults} />}
                     </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Date, Port & Party Steppers */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div>
-                <Label className="block text-xs font-semibold text-[#151a16] mb-1.5">
-                  Preferred Date
-                </Label>
-                <Input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-3 py-2.5 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d] tabular-nums"
-                />
-              </div>
-
-              <div>
-                <Label className="block text-xs font-semibold text-[#151a16] mb-1.5">
-                  Pickup Port / Resort
-                </Label>
-                <Select
-                  value={pickupHub}
-                  onChange={(e) => setPickupHub(e.target.value)}
-                  className="w-full px-3 py-2.5 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                >
-                  {PORT_HUBS.map((h) => (
-                    <option key={h.id} value={h.name}>
-                      {h.name}
-                    </option>
-                  ))}
-                </Select>
-              </div>
-            </div>
-
-            {/* Guest Steppers for Exact Bill Math */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-[#edf5e8]">
-              <div className="flex items-center justify-between sm:block space-y-1">
-                <div>
-                  <span className="text-xs font-bold text-[#151a16] block">Adults (13+)</span>
-                  <span className="text-[11px] text-[#505b52]">Standard rate</span>
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      type="button"
+                      aria-label="Increase adults"
+                      onClick={() => adjustCount(adults, 1, 1, setAdults)}
+                      className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    aria-label="Decrease adults"
-                    onClick={() => adjustCount(adults, -1, 1, setAdults)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-6 text-center text-sm font-bold tabular-nums">{adults}</span>
-                  <button
-                    type="button"
-                    aria-label="Increase adults"
-                    onClick={() => adjustCount(adults, 1, 1, setAdults)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
 
-              <div className="flex items-center justify-between sm:block space-y-1">
-                <div>
-                  <span className="text-xs font-bold text-[#151a16] block">
-                    Children (4–12)
-                  </span>
-                  <span className="text-[11px] text-[#505b52] tabular-nums">
-                    {formatPrice(17)} Dunn’s River
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    aria-label="Decrease children"
-                    onClick={() => adjustCount(children, -1, 0, setChildren)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-6 text-center text-sm font-bold tabular-nums">{children}</span>
-                  <button
-                    type="button"
-                    aria-label="Increase children"
-                    onClick={() => adjustCount(children, 1, 0, setChildren)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between sm:block space-y-1">
-                <div>
-                  <span className="text-xs font-bold text-[#151a16] block">
-                    Kids Under 5
-                  </span>
-                  <span className="text-[11px] text-[#00843d] font-semibold">
-                    Bird Sanctuary free
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    aria-label="Decrease kids under 5"
-                    onClick={() => adjustCount(underFive, -1, 0, setUnderFive)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-6 text-center text-sm font-bold tabular-nums">
-                    {underFive}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Increase kids under 5"
-                    onClick={() => adjustCount(underFive, 1, 0, setUnderFive)}
-                    className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side: Live Estimated Bill Calculator + Traveler Details */}
-          <div className="lg:col-span-5 space-y-5 lg:border-l lg:border-[#00843d]/10 lg:pl-8">
-            {/* Estimated Bill Calculator */}
-            <div className="p-5 rounded-2xl bg-[#fbfaf6] border border-[#00843d]/15 space-y-3">
-              <div className="flex items-center justify-between border-b border-[#00843d]/10 pb-2.5">
-                <h3 className="text-base font-extrabold text-[#151a16] flex items-center gap-2">
-                  <Receipt className="w-4 h-4 text-[#00843d]" />
-                  <span>Estimated Combo Bill</span>
-                </h3>
-                <span className="text-xs font-semibold text-[#505b52] tabular-nums">
-                  {totalPassengers} Guest{totalPassengers > 1 ? 's' : ''}
-                </span>
-              </div>
-
-              {selectedTourIds.length === 0 ? (
-                <p className="text-xs text-[#505b52] py-2">
-                  Select one or more activities on the left to calculate your estimated bill.
-                </p>
-              ) : (
-                <>
-                  {billCalculation.fixedItems.length > 0 && (
-                    <div className="space-y-2">
-                      {billCalculation.fixedItems.map(({ tour, subtotal, breakdownLabel }) => (
-                        <div
-                          key={tour.id}
-                          className="flex items-start justify-between gap-3 text-xs"
-                        >
-                          <div>
-                            <span className="font-bold text-[#151a16] block">{tour.title}</span>
-                            <span className="text-[#505b52] tabular-nums">{breakdownLabel}</span>
-                          </div>
-                          <span className="font-mono font-bold text-[#151a16] tabular-nums shrink-0">
-                            {formatPrice(subtotal)}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {billCalculation.inquiryTours.length > 0 && (
-                    <div className="p-3 rounded-xl bg-[#f5efd9] border border-[#f4cf24]/50 space-y-1.5">
-                      <div className="flex items-start gap-2 text-xs font-bold text-[#695200]">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#695200]" />
-                        <span>
-                          Inquiry Activities Not Included in Estimated Total
-                        </span>
-                      </div>
-                      <ul className="pl-6 space-y-0.5 text-xs text-[#695200]">
-                        {billCalculation.inquiryTours.map((t) => (
-                          <li key={t.id} className="flex justify-between gap-2">
-                            <span>{t.title}</span>
-                            <span className="font-semibold shrink-0">Inquire</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="pl-6 text-[11px] text-[#695200] leading-snug">
-                        Prices for the inquiry-only activities above are not included in the{' '}
-                        <span className="font-mono font-bold tabular-nums">
-                          {formatPrice(billCalculation.estimatedTotal, { includeCode: true })}
-                        </span>{' '}
-                        estimated total below—we will quote them for your group.
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="pt-3 border-t border-[#00843d]/15 flex items-baseline justify-between">
-                    <div>
-                      <span className="text-sm font-extrabold text-[#151a16] block">
-                        Estimated Total
-                      </span>
-                      <span className="text-[11px] text-[#505b52]">
-                        {billCalculation.inquiryTours.length > 0
-                          ? 'Fixed price activities only (excludes inquiry items)'
-                          : 'Based on published per person rates'}
-                      </span>
-                    </div>
-                    <span className="text-2xl font-extrabold font-mono text-[#00843d] tabular-nums">
-                      {formatPrice(billCalculation.estimatedTotal, { includeCode: true })}
+                <div className="flex items-center justify-between sm:block space-y-1">
+                  <div>
+                    <span className="text-xs font-bold text-[#151a16] block">Children (4–12)</span>
+                    <span className="text-[11px] text-[#505b52] tabular-nums">
+                      {formatPrice(17)} Dunn’s River
                     </span>
                   </div>
-                </>
-              )}
-            </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      type="button"
+                      aria-label="Decrease children"
+                      onClick={() => adjustCount(children, -1, 0, setChildren)}
+                      className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </Button>
+                    <span className="w-6 text-center text-sm font-bold tabular-nums">
+                      {reduced ? children : <SlidingNumber initiallyStable number={children} />}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      type="button"
+                      aria-label="Increase children"
+                      onClick={() => adjustCount(children, 1, 0, setChildren)}
+                      className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between sm:block space-y-1">
+                  <div>
+                    <span className="text-xs font-bold text-[#151a16] block">Kids Under 5</span>
+                    <span className="text-[11px] text-[#00843d] font-semibold">
+                      Bird Sanctuary free
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      type="button"
+                      aria-label="Decrease kids under 5"
+                      onClick={() => adjustCount(underFive, -1, 0, setUnderFive)}
+                      className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </Button>
+                    <span className="w-6 text-center text-sm font-bold tabular-nums">
+                      {reduced ? underFive : <SlidingNumber initiallyStable number={underFive} />}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      type="button"
+                      aria-label="Increase kids under 5"
+                      onClick={() => adjustCount(underFive, 1, 0, setUnderFive)}
+                      className="w-8 h-8 rounded-lg bg-white border border-[#cfe0ca] flex items-center justify-center hover:bg-[#cfe0ca] cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Right Side: Live Estimated Bill Calculator + Traveler Details */}
+          <div className="lg:col-span-5 min-w-0 space-y-5">
+            {/* Estimated Bill Calculator */}
+            <Card>
+              <CardContent className="space-y-3">
+                <div className="flex items-center justify-between border-b border-[#00843d]/10 pb-2.5">
+                  <h3 className="text-base font-extrabold text-[#151a16] flex items-center gap-2">
+                    <Receipt className="w-4 h-4 text-[#00843d]" />
+                    <span>Estimated Combo Bill</span>
+                  </h3>
+                  <span className="text-xs font-semibold text-[#505b52] tabular-nums">
+                    {totalPassengers} Guest{totalPassengers > 1 ? 's' : ''}
+                  </span>
+                </div>
+
+                {selectedTourIds.length === 0 ? (
+                  <p className="text-xs text-[#505b52] py-2">
+                    Select an activity to see your estimate.
+                  </p>
+                ) : (
+                  <>
+                    {billCalculation.fixedItems.length > 0 && (
+                      <Table aria-label="Combo estimate">
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Activity</TableHead>
+                            <TableHead className="text-right">Subtotal</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {billCalculation.fixedItems.map(({ tour, subtotal, breakdownLabel }) => (
+                            <TableRow key={tour.id}>
+                              <TableCell className="whitespace-normal">
+                                <strong>{tour.title}</strong>
+                                <small className="block">{breakdownLabel}</small>
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {formatPrice(subtotal)}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    )}
+
+                    {billCalculation.inquiryTours.length > 0 && (
+                      <div className="p-3 rounded-xl bg-[#f5efd9] border border-[#f4cf24]/50 space-y-1.5">
+                        <div className="flex items-start gap-2 text-xs font-bold text-[#695200]">
+                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#695200]" />
+                          <span>Inquiry Activities Not Included in Estimated Total</span>
+                        </div>
+                        <ul className="pl-6 space-y-0.5 text-xs text-[#695200]">
+                          {billCalculation.inquiryTours.map((t) => (
+                            <li key={t.id} className="flex justify-between gap-2">
+                              <span>{t.title}</span>
+                              <span className="font-semibold shrink-0">Inquire</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="pl-6 text-[11px] text-[#695200] leading-snug">
+                          Prices for the inquiry-only activities above are not included in the{' '}
+                          <span className="font-mono font-bold tabular-nums">
+                            {formatPrice(billCalculation.estimatedTotal, { includeCode: true })}
+                          </span>{' '}
+                          estimated total below—we will quote them for your group.
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="pt-3 border-t border-[#00843d]/15 flex items-baseline justify-between">
+                      <div>
+                        <span className="text-sm font-extrabold text-[#151a16] block">
+                          Estimated Total
+                        </span>
+                        <span className="text-[11px] text-[#505b52]">
+                          {billCalculation.inquiryTours.length > 0
+                            ? 'Fixed price activities only (excludes inquiry items)'
+                            : 'Based on published per person rates'}
+                        </span>
+                      </div>
+                      <span className="text-2xl font-extrabold font-mono text-[#00843d] tabular-nums">
+                        {formatPrice(billCalculation.estimatedTotal, { includeCode: true })}
+                      </span>
+                    </div>
+                  </>
+                )}
+              </CardContent>
+            </Card>
 
             {/* Contact Form */}
-            <div className="space-y-3">
-              <h3 className="text-base font-bold text-[#151a16]">2. Your Contact Info</h3>
+            <Card>
+              <CardContent className="space-y-3">
+                <h3 className="text-base font-bold text-[#151a16]">2. Your Contact Info</h3>
 
-              <div>
-                <Label className="block text-xs font-semibold text-[#151a16] mb-1">
-                  Full Name
-                </Label>
-                <Input
-                  type="text"
-                  placeholder="e.g., Jordan Campbell"
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <Label className="block text-xs font-semibold text-[#151a16] mb-1">
-                    Email Address
+                    Full Name
                   </Label>
                   <Input
-                    type="email"
-                    placeholder="you@example.com"
-                    value={guestEmail}
-                    onChange={(e) => setGuestEmail(e.target.value)}
+                    type="text"
+                    placeholder="e.g., Jordan Campbell"
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
                     className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
                   />
                 </div>
-                <div>
-                  <Label className="block text-xs font-semibold text-[#151a16] mb-1">
-                    WhatsApp / Mobile
-                  </Label>
-                  <Input
-                    type="tel"
-                    placeholder="+1 (876) 790-1243"
-                    value={guestPhone}
-                    onChange={(e) => setGuestPhone(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                  />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <Label className="block text-xs font-semibold text-[#151a16] mb-1">
+                      Email Address
+                    </Label>
+                    <Input
+                      type="email"
+                      placeholder="you@example.com"
+                      value={guestEmail}
+                      onChange={(e) => setGuestEmail(e.target.value)}
+                      className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
+                    />
+                  </div>
+                  <div>
+                    <Label className="block text-xs font-semibold text-[#151a16] mb-1">
+                      WhatsApp / Mobile
+                    </Label>
+                    <Input
+                      type="tel"
+                      placeholder="+1 (876) 790-1243"
+                      value={guestPhone}
+                      onChange={(e) => setGuestPhone(e.target.value)}
+                      className="w-full px-3 py-2 text-sm border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {errorMsg && (
-                <p className="text-xs font-semibold text-[#BA1A1A] bg-[#FFDAD6] px-3 py-2 rounded-lg">
-                  {errorMsg}
-                </p>
-              )}
+                {errorMsg && (
+                  <p className="text-xs font-semibold text-[#BA1A1A] bg-[#FFDAD6] px-3 py-2 rounded-lg">
+                    {errorMsg}
+                  </p>
+                )}
 
-              <button
-                type="submit"
-                className="w-full py-3 px-4 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low cursor-pointer"
-              >
-                {billCalculation.inquiryTours.length > 0
-                  ? 'Submit Combo & Request Quote'
-                  : `Save Combo Estimate · ${formatPrice(billCalculation.estimatedTotal, {
-                      includeCode: true,
-                    })}`}
-              </button>
-
-              {selectedTourIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setPdfOpen(true)}
-                  className="w-full py-2.5 px-4 text-xs font-bold text-[#00843d] bg-[#edf5e8] hover:bg-[#e0f2d9] border border-[#00843d]/20 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                <Button
+                  variant="ghost"
+                  size="auto"
+                  type="submit"
+                  className="w-full py-3 px-4 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low cursor-pointer"
                 >
-                  <FileText className="w-4 h-4" />
-                  <span>Preview &amp; Download Combo PDF</span>
-                </button>
-              )}
-            </div>
+                  {billCalculation.inquiryTours.length > 0
+                    ? 'Submit Combo & Request Quote'
+                    : `Save Combo Estimate · ${formatPrice(billCalculation.estimatedTotal, {
+                        includeCode: true,
+                      })}`}
+                </Button>
+
+                {selectedTourIds.length > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="auto"
+                    type="button"
+                    onClick={() => setPdfOpen(true)}
+                    className="w-full py-2.5 px-4 text-xs font-bold text-[#00843d] bg-[#edf5e8] hover:bg-[#e0f2d9] border border-[#00843d]/20 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <FileText animateOnHover size={16} />
+                    <span>Preview &amp; Download Combo PDF</span>
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
           </div>
         </form>
       )}
-      <PdfPreviewModal
-        isOpen={pdfOpen}
-        data={comboPdfData}
-        onClose={() => setPdfOpen(false)}
-      />
+      <PdfPreviewModal isOpen={pdfOpen} data={comboPdfData} onClose={() => setPdfOpen(false)} />
     </div>
   );
 };

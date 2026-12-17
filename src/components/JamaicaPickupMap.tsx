@@ -1,19 +1,14 @@
+import { Card } from './ui/card';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs';
+import { Button } from './ui/button';
+
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
-import {
-  Anchor,
-  Clock,
-  Compass,
-  Globe,
-  Info,
-  Layers,
-  MapPin,
-  Navigation,
-} from 'lucide-react';
+import { Anchor, Clock, Compass, Globe, Info, Layers, MapPin, Navigation } from 'lucide-react';
 import { PORT_HUBS, TOURS } from '../data/toursData';
 import { PortId, Tour } from '../types/tours';
 
@@ -364,7 +359,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
           {
             attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
             maxZoom: 19,
-          }
+          },
         );
         cartoFallback.addTo(map);
         tileLayerRef.current = cartoFallback;
@@ -399,8 +394,8 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
             isSelected
               ? 'bg-[#063b21] text-[#f4cf24] border-[#f4cf24]'
               : isResortHub
-              ? 'bg-white/95 text-[#00843d] border-[#169447]/40'
-              : 'bg-white/95 text-[#151a16] border-[#00843d]/30'
+                ? 'bg-white/95 text-[#00843d] border-[#169447]/40'
+                : 'bg-white/95 text-[#151a16] border-[#00843d]/30'
           }">${escapeHtml(region.shortLabel)}${isHQ ? ' · HQ' : ''}</span>
           <span class="mt-1 w-4 h-4 rounded-full border-2 border-white shadow-md transition-transform ${dotColorClass} ${selectedRingClass}"></span>
         </div>
@@ -435,8 +430,8 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
         spot.spotType === 'cruise-port'
           ? 'bg-[#00843d] border-white'
           : spot.spotType === 'resort-zone'
-          ? 'bg-[#169447] border-white'
-          : 'bg-[#f4cf24] border-[#151a16]';
+            ? 'bg-[#169447] border-white'
+            : 'bg-[#f4cf24] border-[#151a16]';
 
       const spotIcon = L.divIcon({
         className: 'prezzi-div-icon',
@@ -535,261 +530,270 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-[#00843d]/12 shadow-emerald-low overflow-hidden">
-      {/* Top Bar: Region Quick-Select Controls */}
-      <div className="px-5 py-4 md:px-7 border-b border-[#00843d]/10 flex flex-wrap items-center justify-between gap-4 bg-[#fbfaf6]">
-        <div className="flex items-center gap-2.5">
-          <Compass className="w-5 h-5 text-[#00843d] shrink-0" />
-          <div>
-            <h3 className="text-base font-bold text-[#151a16] leading-tight">
-              Interactive Jamaica Pickup Map
-            </h3>
-            <p className="text-xs text-[#505b52]">
-              Zoom, pan, and click any region pin to inspect pickup gates &amp; excursion locations
-            </p>
+    <Card className="map-card">
+      <Tabs value={selectedRegion} onValueChange={(v) => handleSelectRegionTab(v as RegionId)}>
+        {/* Top Bar: Region Quick-Select Controls */}
+        <div className="px-5 py-4 md:px-7 border-b border-[#00843d]/10 flex flex-wrap items-center justify-between gap-4 bg-[#fbfaf6]">
+          <div className="flex items-center gap-2.5">
+            <Compass className="w-5 h-5 text-[#00843d] shrink-0" />
+            <div>
+              <h3 className="text-base font-bold text-[#151a16] leading-tight">Pickup map</h3>
+              <p className="text-xs text-[#505b52]">
+                Zoom, pan, and click any region pin to inspect pickup gates &amp; excursion
+                locations
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setViewMode('island')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              viewMode === 'island'
-                ? 'bg-[#063b21] text-white'
-                : 'bg-white text-[#151a16] border border-[#cfe0ca] hover:border-[#00843d]/40'
-            }`}
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>All Jamaica</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="ghost"
+              size="auto"
+              type="button"
+              onClick={() => setViewMode('island')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                viewMode === 'island'
+                  ? 'bg-[#063b21] text-white'
+                  : 'bg-white text-[#151a16] border border-[#cfe0ca] hover:border-[#00843d]/40'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>All Jamaica</span>
+            </Button>
 
-          <div
-            role="tablist"
-            aria-label="Pickup regions on map"
-            className="flex flex-wrap items-center gap-1.5"
-          >
-            {REGION_MAP_DATA.map((region) => {
-              const isActive = region.id === selectedRegion;
-              return (
-                <button
+            <TabsList className="planner-tabs" aria-label="Pickup regions on map">
+              {REGION_MAP_DATA.map((region) => (
+                <TabsTrigger
+                  value={region.id}
                   key={region.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleSelectRegionTab(region.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
-                    isActive
-                      ? 'bg-[var(--pt-ink)] text-white shadow-emerald-low'
-                      : 'bg-white text-[#151a16] border border-[#cfe0ca] hover:border-[#00843d]/40'
-                  }`}
+                  onClick={() => {
+                    if (region.id === selectedRegion) handleSelectRegionTab(region.id);
+                  }}
                 >
                   {region.shortLabel}
-                </button>
-              );
-            })}
+                </TabsTrigger>
+              ))}
+            </TabsList>
           </div>
         </div>
-      </div>
 
-      {/* Main Real Map + Active Region Panel Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Leaflet Real Map Viewport (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-r border-[#00843d]/10">
-          <div className="relative isolate z-0 w-full flex-1 min-h-[360px] sm:min-h-[420px] bg-[#cfe0ca]">
-            <div ref={mapContainerRef} className="absolute inset-0 w-full h-full" />
+        {/* Main Real Map + Active Region Panel Split */}
+        <TabsContent value={selectedRegion} className="grid grid-cols-1 lg:grid-cols-12 mt-0">
+          {/* Leaflet Real Map Viewport (7 cols) */}
+          <div className="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-r border-[#00843d]/10">
+            <div className="relative isolate z-0 w-full flex-1 min-h-[360px] sm:min-h-[420px] bg-[#cfe0ca]">
+              <div ref={mapContainerRef} className="absolute inset-0 w-full h-full" />
 
-            {/* Map Layer Switcher (Street vs Satellite) */}
-            <div className="absolute top-3 right-3 z-[450] flex items-center gap-1 p-1 rounded-lg bg-white/95 border border-[#00843d]/15 shadow-emerald-low">
-              <Layers className="w-3.5 h-3.5 text-[#00843d] ml-1.5 mr-0.5" />
-              <button
-                type="button"
-                onClick={() => setBaseLayer('street')}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                  baseLayer === 'street'
-                    ? 'bg-[var(--pt-ink)] text-white'
-                    : 'text-[#3f5445] hover:bg-[#edf5e8]'
-                }`}
-              >
-                Map
-              </button>
-              <button
-                type="button"
-                onClick={() => setBaseLayer('satellite')}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                  baseLayer === 'satellite'
-                    ? 'bg-[var(--pt-ink)] text-white'
-                    : 'text-[#3f5445] hover:bg-[#edf5e8]'
-                }`}
-              >
-                Satellite
-              </button>
+              {/* Map Layer Switcher (Street vs Satellite) */}
+              <div className="absolute top-3 right-3 z-[450] flex items-center gap-1 p-1 rounded-lg bg-white/95 border border-[#00843d]/15 shadow-emerald-low">
+                <Layers className="w-3.5 h-3.5 text-[#00843d] ml-1.5 mr-0.5" />
+                <Button
+                  variant="ghost"
+                  size="auto"
+                  type="button"
+                  onClick={() => setBaseLayer('street')}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    baseLayer === 'street'
+                      ? 'bg-[var(--pt-ink)] text-white'
+                      : 'text-[#3f5445] hover:bg-[#edf5e8]'
+                  }`}
+                >
+                  Map
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="auto"
+                  type="button"
+                  onClick={() => setBaseLayer('satellite')}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    baseLayer === 'satellite'
+                      ? 'bg-[var(--pt-ink)] text-white'
+                      : 'text-[#3f5445] hover:bg-[#edf5e8]'
+                  }`}
+                >
+                  Satellite
+                </Button>
+              </div>
+              {/* Floating Map Legend Overlay (Bottom-Left) */}
+              <div className="absolute bottom-3 left-3 z-[450] max-w-[240px] rounded-xl bg-white/95 backdrop-blur-xs border border-[#00843d]/15 shadow-emerald-low text-[#151a16]">
+                <Button
+                  variant="ghost"
+                  size="auto"
+                  type="button"
+                  aria-expanded={legendExpanded}
+                  onClick={() => setLegendExpanded((prev) => !prev)}
+                  className="w-full px-3 py-2 flex items-center justify-between gap-3 text-xs font-bold text-[#151a16] cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5 text-[#00843d]" />
+                    <span>Map Key</span>
+                  </span>
+                  <span>{legendExpanded ? 'Hide' : 'Show'}</span>
+                </Button>
+
+                {legendExpanded && (
+                  <div className="px-3 pb-2.5 pt-1 border-t border-[#00843d]/10 space-y-1.5 text-[11px] text-[#3f5445]">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#00843d] border-2 border-white shadow-xs shrink-0 inline-block" />
+                      <span>Cruise Port Terminals</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#169447] border-2 border-white shadow-xs shrink-0 inline-block" />
+                      <span>Resort Zones &amp; Corridors</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#f4cf24] border border-[#151a16] shrink-0 inline-block" />
+                      <span>Excursion Pickup Spots</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#00843d] ring-2 ring-[#f4cf24] shrink-0 inline-block" />
+                      <span>Active Selected Region</span>
+                    </div>
+                    <div className="flex items-center gap-2 pt-0.5">
+                      <span className="w-3.5 border-t-2 border-dashed border-[#00843d] shrink-0 inline-block" />
+                      <span>North Coast Pickup Route</span>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
-            {/* Floating Map Legend Overlay (Bottom-Left) */}
-            <div className="absolute bottom-3 left-3 z-[450] max-w-[240px] rounded-xl bg-white/95 backdrop-blur-xs border border-[#00843d]/15 shadow-emerald-low text-[#151a16]">
-              <button
-                type="button"
-                aria-expanded={legendExpanded}
-                onClick={() => setLegendExpanded((prev) => !prev)}
-                className="w-full px-3 py-2 flex items-center justify-between gap-3 text-xs font-bold text-[#151a16] cursor-pointer"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-[#00843d]" />
-                  <span>Map Key</span>
-                </span>
-                <span>{legendExpanded ? 'Hide' : 'Show'}</span>
-              </button>
 
-              {legendExpanded && (
-                <div className="px-3 pb-2.5 pt-1 border-t border-[#00843d]/10 space-y-1.5 text-[11px] text-[#3f5445]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#00843d] border-2 border-white shadow-xs shrink-0 inline-block" />
-                    <span>Cruise Port Terminals</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#169447] border-2 border-white shadow-xs shrink-0 inline-block" />
-                    <span>Resort Zones &amp; Corridors</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#f4cf24] border border-[#151a16] shrink-0 inline-block" />
-                    <span>Excursion Pickup Spots</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#00843d] ring-2 ring-[#f4cf24] shrink-0 inline-block" />
-                    <span>Active Selected Region</span>
-                  </div>
-                  <div className="flex items-center gap-2 pt-0.5">
-                    <span className="w-3.5 border-t-2 border-dashed border-[#00843d] shrink-0 inline-block" />
-                    <span>North Coast Pickup Route</span>
+            {/* Compact Map Footer Bar */}
+            <div className="px-4 py-2.5 bg-[#fbfaf6] border-t border-[#00843d]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#505b52]">
+              <span>
+                Viewing <strong className="text-[#151a16]">{activeMapRegion.shortLabel}</strong> ·
+                Click any pin to focus or open tour details
+              </span>
+              <span className="font-mono font-semibold text-[#00843d] tabular-nums">
+                {matchingTours.length} tours served
+              </span>
+            </div>
+          </div>
+
+          {/* Selected Region Breakdown Panel (5 cols) */}
+          <div className="lg:col-span-5 p-6 md:p-7 flex flex-col justify-between space-y-5 bg-white">
+            <div className="space-y-4">
+              <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#00843d]/10">
+                <div>
+                  <span className="text-xs font-semibold text-[#169447]">{activeHub.region}</span>
+                  <h4 className="text-2xl font-extrabold text-[#151a16] mt-0.5">
+                    {activeHub.name}
+                  </h4>
+                  <p className="text-xs text-[#505b52] mt-1">{activeHub.terminalName}</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00843d] shrink-0">
+                  <Anchor className="w-3.5 h-3.5" />
+                  Active Hub
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 text-xs">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-[#00843d] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold text-[#151a16] block">
+                      Verified Meeting Point
+                    </span>
+                    <span className="text-[#505b52]">{activeHub.meetingPoint}</span>
                   </div>
                 </div>
+                <div className="flex items-start gap-2.5">
+                  <Clock className="w-4 h-4 text-[#169447] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold text-[#151a16] block">Dispatch Window</span>
+                    <span className="text-[#505b52]">{activeHub.pickupWindow}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Pickup Points in Active Region */}
+              <div className="pt-2 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#151a16] inline-flex items-center gap-1.5">
+                    <Navigation className="w-3.5 h-3.5 text-[#00843d]" />
+                    <span>Pickup &amp; Excursion Points in {activeHub.name}</span>
+                  </span>
+                </div>
+                <div className="divide-y divide-[#00843d]/10 border-y border-[#00843d]/10">
+                  {activeMapRegion.pickupSpots.map((spot) => {
+                    const hasTour = Boolean(spot.tourId && onSelectTour);
+                    const dotColor =
+                      spot.spotType === 'cruise-port'
+                        ? 'bg-[#00843d]'
+                        : spot.spotType === 'resort-zone'
+                          ? 'bg-[#169447]'
+                          : 'bg-[#f4cf24] border border-[#151a16]';
+                    return (
+                      <div
+                        key={spot.id}
+                        onClick={() => handleFocusSpot(spot)}
+                        className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#fbfaf6] -mx-2 px-2 rounded-lg transition-colors"
+                      >
+                        <div className="flex items-start gap-2.5 min-w-0">
+                          <span
+                            aria-hidden="true"
+                            className={`w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 ${dotColor}`}
+                          />
+                          <div className="min-w-0">
+                            <span className="text-sm font-semibold text-[#151a16] block truncate">
+                              {spot.label}
+                            </span>
+                            <span className="text-xs text-[#505b52] block">{spot.sublabel}</span>
+                          </div>
+                        </div>
+                        {hasTour ? (
+                          <Button
+                            variant="ghost"
+                            size="auto"
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleOpenSpotTour(spot.tourId);
+                            }}
+                            className="px-2.5 py-1 text-xs font-semibold text-[#00843d] hover:bg-[#e0f2d9] rounded-md inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                          >
+                            <span>Tour</span>
+                          </Button>
+                        ) : (
+                          <MapPin className="w-4 h-4 text-[#169447] shrink-0" />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+              {onFilterByRegion && (
+                <Button
+                  variant="ghost"
+                  size="auto"
+                  type="button"
+                  onClick={() => onFilterByRegion(selectedRegion)}
+                  className="flex-1 py-2.5 px-4 text-xs font-bold prezzi-secondary rounded-lg transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <span>
+                    Show {activeMapRegion.shortLabel} Tours ({matchingTours.length})
+                  </span>
+                </Button>
+              )}
+              {compactMode && onOpenPortsPage && (
+                <Button
+                  variant="ghost"
+                  size="auto"
+                  type="button"
+                  onClick={onOpenPortsPage}
+                  className="py-2.5 px-4 text-xs font-semibold text-[#00843d] border border-[#00843d]/25 hover:bg-[#e0f2d9] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Drive Times &amp; Gates
+                </Button>
               )}
             </div>
           </div>
-
-          {/* Compact Map Footer Bar */}
-          <div className="px-4 py-2.5 bg-[#fbfaf6] border-t border-[#00843d]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#505b52]">
-            <span>
-              Viewing <strong className="text-[#151a16]">{activeMapRegion.shortLabel}</strong> · Click
-              any pin to focus or open tour details
-            </span>
-            <span className="font-mono font-semibold text-[#00843d] tabular-nums">
-              {matchingTours.length} tours served
-            </span>
-          </div>
-        </div>
-
-        {/* Selected Region Breakdown Panel (5 cols) */}
-        <div className="lg:col-span-5 p-6 md:p-7 flex flex-col justify-between space-y-5 bg-white">
-          <div className="space-y-4">
-            <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#00843d]/10">
-              <div>
-                <span className="text-xs font-semibold text-[#169447]">{activeHub.region}</span>
-                <h4 className="text-2xl font-extrabold text-[#151a16] mt-0.5">{activeHub.name}</h4>
-                <p className="text-xs text-[#505b52] mt-1">{activeHub.terminalName}</p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00843d] shrink-0">
-                <Anchor className="w-3.5 h-3.5" />
-                Active Hub
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 text-xs">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#00843d] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-[#151a16] block">Verified Meeting Point</span>
-                  <span className="text-[#505b52]">{activeHub.meetingPoint}</span>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-[#169447] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-[#151a16] block">Dispatch Window</span>
-                  <span className="text-[#505b52]">{activeHub.pickupWindow}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Pickup Points in Active Region */}
-            <div className="pt-2 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#151a16] inline-flex items-center gap-1.5">
-                  <Navigation className="w-3.5 h-3.5 text-[#00843d]" />
-                  <span>Pickup &amp; Excursion Points in {activeHub.name}</span>
-                </span>
-              </div>
-              <div className="divide-y divide-[#00843d]/10 border-y border-[#00843d]/10">
-                {activeMapRegion.pickupSpots.map((spot) => {
-                  const hasTour = Boolean(spot.tourId && onSelectTour);
-                  const dotColor =
-                    spot.spotType === 'cruise-port'
-                      ? 'bg-[#00843d]'
-                      : spot.spotType === 'resort-zone'
-                      ? 'bg-[#169447]'
-                      : 'bg-[#f4cf24] border border-[#151a16]';
-                  return (
-                    <div
-                      key={spot.id}
-                      onClick={() => handleFocusSpot(spot)}
-                      className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#fbfaf6] -mx-2 px-2 rounded-lg transition-colors"
-                    >
-                      <div className="flex items-start gap-2.5 min-w-0">
-                        <span
-                          aria-hidden="true"
-                          className={`w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 ${dotColor}`}
-                        />
-                        <div className="min-w-0">
-                          <span className="text-sm font-semibold text-[#151a16] block truncate">
-                            {spot.label}
-                          </span>
-                          <span className="text-xs text-[#505b52] block">{spot.sublabel}</span>
-                        </div>
-                      </div>
-                      {hasTour ? (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleOpenSpotTour(spot.tourId);
-                          }}
-                          className="px-2.5 py-1 text-xs font-semibold text-[#00843d] hover:bg-[#e0f2d9] rounded-md inline-flex items-center gap-1 shrink-0 cursor-pointer"
-                        >
-                          <span>Tour</span>
-                        </button>
-                      ) : (
-                        <MapPin className="w-4 h-4 text-[#169447] shrink-0" />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="pt-2 flex flex-wrap items-center gap-2.5">
-            {onFilterByRegion && (
-              <button
-                type="button"
-                onClick={() => onFilterByRegion(selectedRegion)}
-                className="flex-1 py-2.5 px-4 text-xs font-bold prezzi-secondary rounded-lg transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
-              >
-                <span>Show {activeMapRegion.shortLabel} Tours ({matchingTours.length})</span>
-              </button>
-            )}
-            {compactMode && onOpenPortsPage && (
-              <button
-                type="button"
-                onClick={onOpenPortsPage}
-                className="py-2.5 px-4 text-xs font-semibold text-[#00843d] border border-[#00843d]/25 hover:bg-[#e0f2d9] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-              >
-                Drive Times &amp; Gates
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
+        </TabsContent>
+      </Tabs>
+    </Card>
   );
 };

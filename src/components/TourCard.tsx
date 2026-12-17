@@ -1,4 +1,7 @@
-import { OptimizedImage } from "./OptimizedImage";
+import { Card, CardContent, CardFooter } from './ui/card';
+import { Button } from './ui/button';
+
+import { OptimizedImage } from './OptimizedImage';
 import React, { useState } from 'react';
 import { Compass, Landmark, Maximize2, Moon, Star, Sun } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
@@ -30,9 +33,7 @@ const renderEditorialHeader = (tour: Tour) => {
     return (
       <div className="w-full h-full bg-gradient-to-br from-[#063b21] via-[#00843d] to-[#151a16] flex flex-col justify-end p-5 text-white relative">
         <Landmark className="w-9 h-9 text-[#f4cf24] mb-2" />
-        <span className="text-xs font-semibold text-[#c9d8ba]">
-          Montego Bay Heritage Estate
-        </span>
+        <span className="text-xs font-semibold text-[#c9d8ba]">Montego Bay Heritage Estate</span>
         <span className="text-base font-extrabold leading-snug">
           18th-Century Georgian Great House
         </span>
@@ -60,12 +61,12 @@ const renderEditorialHeader = (tour: Tour) => {
   );
 };
 
-export const TourCard: React.FC<TourCardProps> = ({
+export const TourCard = React.memo(function TourCard({
   tour,
   onSelectTour,
   onQuickBook,
   onViewFullImage,
-}) => {
+}: TourCardProps) {
   const [imgError, setImgError] = useState(false);
   const { currency, formatPrice } = useCurrency();
   const { average: reviewAverage, count: reviewCount } = getTourReviewSummary(tour);
@@ -75,8 +76,8 @@ export const TourCard: React.FC<TourCardProps> = ({
       ? tour.id === 'dunns-river-falls'
         ? `${formatPrice(tour.priceAdult, { includeCode: true })} / Adult`
         : tour.id === 'bird-sanctuary-adventure'
-        ? `${formatPrice(tour.priceAdult, { includeCode: true })} pp · Kids <5 Free`
-        : `${formatPrice(tour.priceAdult, { includeCode: true })} pp`
+          ? `${formatPrice(tour.priceAdult, { includeCode: true })} pp · Kids <5 Free`
+          : `${formatPrice(tour.priceAdult, { includeCode: true })} pp`
       : tour.highlightLabel;
 
   const childPolicyText =
@@ -85,7 +86,7 @@ export const TourCard: React.FC<TourCardProps> = ({
       : tour.childPolicyNote;
 
   return (
-    <article className="group flex flex-col bg-white/90 rounded-2xl border border-[#00843d]/10 shadow-emerald-low hover:shadow-emerald-mid hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+    <Card role="article" className="tour-tile group">
       {/* 4:3 Media Viewport */}
       <div
         onClick={() => onSelectTour(tour)}
@@ -93,7 +94,8 @@ export const TourCard: React.FC<TourCardProps> = ({
       >
         {tour.image && !imgError ? (
           <>
-            <OptimizedImage sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px"
+            <OptimizedImage
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 400px"
               src={tour.image}
               alt={tour.title}
               referrerPolicy="no-referrer"
@@ -121,7 +123,9 @@ export const TourCard: React.FC<TourCardProps> = ({
         )}
 
         {tour.image && !imgError && onViewFullImage && (
-          <button
+          <Button
+            variant="ghost"
+            size="auto"
             type="button"
             aria-label={`View full photo of ${tour.title}`}
             title="View full uncropped photo"
@@ -132,12 +136,12 @@ export const TourCard: React.FC<TourCardProps> = ({
             className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <Maximize2 className="w-4 h-4" />
-          </button>
+          </Button>
         )}
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-col flex-1 p-5">
+      <CardContent className="flex flex-col flex-1 px-5">
         <div className="flex items-center justify-between gap-2 text-xs text-[#3f5445] mb-2">
           <span className="font-semibold text-[#169447]">{tour.categoryLabel}</span>
           {reviewCount > 0 && reviewAverage !== null ? (
@@ -158,9 +162,7 @@ export const TourCard: React.FC<TourCardProps> = ({
           {tour.title}
         </h3>
 
-        <p className="text-sm text-[#505b52] leading-relaxed line-clamp-2 mb-3">
-          {tour.subtitle}
-        </p>
+        <p className="text-sm text-[#505b52] leading-relaxed line-clamp-2 mb-3">{tour.subtitle}</p>
 
         {/* Clean Unboxed Metadata */}
         <div className="text-xs text-[#505b52] flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 mt-auto">
@@ -176,52 +178,50 @@ export const TourCard: React.FC<TourCardProps> = ({
         </div>
 
         {/* Footer Price + Dual CTAs */}
-        <div className="pt-4 border-t border-[#00843d]/10 flex items-center justify-between gap-3">
-          <div>
-            {tour.pricingType === 'fixed' ? (
-              <>
-                <span className="text-xs text-[#505b52] block">
-                  {tour.id === 'dunns-river-falls' ? 'Adult (Entry + Ride)' : 'Per Person'}
+      </CardContent>
+      <CardFooter className="flex-wrap justify-between gap-3 border-t px-5 py-4">
+        <div>
+          {tour.pricingType === 'fixed' ? (
+            <>
+              <span className="text-xs text-[#505b52] block">
+                {tour.id === 'dunns-river-falls' ? 'Adult (Entry + Ride)' : 'Per Person'}
+              </span>
+              <div className="flex items-baseline gap-1">
+                <span className="text-xl font-extrabold text-[#151a16] font-mono tabular-nums">
+                  {formatPrice(tour.priceAdult)}
                 </span>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-xl font-extrabold text-[#151a16] font-mono tabular-nums">
-                    {formatPrice(tour.priceAdult)}
-                  </span>
-                  <span className="text-xs text-[#505b52]">{currency}</span>
-                </div>
-              </>
-            ) : (
-              <>
-                <span className="text-xs text-[#505b52] block">Custom Rate</span>
-                <span className="text-sm font-extrabold text-[#00843d]">
-                  Inquire for Price
-                </span>
-              </>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => onSelectTour(tour)}
-              className="px-3.5 py-2 text-xs font-semibold text-[#00843d] border border-[#00843d]/25 hover:bg-[#e0f2d9] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
-            >
-              Details
-            </button>
-            <button
-              type="button"
-              onClick={() => onQuickBook(tour)}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors shadow-emerald-low whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
-                tour.pricingType === 'fixed'
-                  ? 'prezzi-primary'
-                  : 'prezzi-secondary'
-              }`}
-            >
-              {tour.pricingType === 'fixed' ? 'Book Now' : 'Inquire Price'}
-            </button>
-          </div>
+                <span className="text-xs text-[#505b52]">{currency}</span>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="text-xs text-[#505b52] block">Custom Rate</span>
+              <span className="text-sm font-extrabold text-[#00843d]">Inquire for Price</span>
+            </>
+          )}
         </div>
-      </div>
-    </article>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <Button
+            variant="outline"
+            size="sm"
+            type="button"
+            onClick={() => onSelectTour(tour)}
+            className="text-xs border border-stone-200 px-3 py-2"
+          >
+            Details
+          </Button>
+          <Button
+            variant="ghost"
+            size="auto"
+            type="button"
+            onClick={() => onQuickBook(tour)}
+            className="px-4 py-2 text-xs prezzi-primary"
+          >
+            {tour.pricingType === 'fixed' ? 'Book Now' : 'Inquire Price'}
+          </Button>
+        </div>
+      </CardFooter>
+    </Card>
   );
-};
+});

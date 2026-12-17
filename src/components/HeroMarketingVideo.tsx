@@ -1,14 +1,7 @@
+import { Button } from './ui/button';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  Maximize2,
-  Mic,
-  Pause,
-  Play,
-  RotateCcw,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { Maximize2, Mic, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { TOURS } from '../data/toursData';
 import { Tour } from '../types/tours';
@@ -25,7 +18,7 @@ interface VideoChapter {
 }
 
 const createChapters = (
-  formatPrice: (usdAmount: number, options?: { includeCode?: boolean }) => string
+  formatPrice: (usdAmount: number, options?: { includeCode?: boolean }) => string,
 ): VideoChapter[] => [
   {
     start: 0.0,
@@ -163,7 +156,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
 
   const linkedTour = useMemo(
     () => (activeChapter.tourId ? TOURS.find((t) => t.id === activeChapter.tourId) : undefined),
-    [activeChapter.tourId]
+    [activeChapter.tourId],
   );
 
   useEffect(() => {
@@ -275,7 +268,9 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
         />
 
         {/* Compact Top-Right Voiceover Toggle (non-blocking) */}
-        <button
+        <Button
+          size="auto"
+          variant="ghost"
           type="button"
           onClick={handleVoiceoverToggle}
           className={`absolute top-3 right-3 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer whitespace-nowrap ${
@@ -286,7 +281,7 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
         >
           <Mic className="w-3.5 h-3.5" />
           <span>{!isMuted ? 'Voiceover On' : 'Play Voiceover'}</span>
-        </button>
+        </Button>
       </div>
 
       {/* Dedicated Docked Description + Transport Bar Below Video */}
@@ -330,13 +325,15 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
             </div>
 
             {linkedTour && (
-              <button
+              <Button
+                size="auto"
+                variant="ghost"
                 type="button"
                 onClick={() => onSelectTour(linkedTour)}
                 className="self-start px-2.5 py-1.5 rounded-md bg-white/95 hover:bg-white text-[11px] font-bold text-[#063b21] inline-flex items-center gap-1 shadow-sm cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 <span>Explore</span>
-              </button>
+              </Button>
             )}
           </motion.div>
         </AnimatePresence>
@@ -344,43 +341,51 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
         {/* Transport Controls */}
         <div className="flex items-center justify-between gap-2 text-white pt-0.5 border-t border-white/10">
           <div className="flex items-center gap-1.5">
-            <button
+            <Button
+              size="auto"
+              variant="ghost"
               type="button"
               aria-label={isPlaying ? 'Pause video' : 'Play video'}
               onClick={togglePlay}
               className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer transition-colors"
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-            </button>
-            <button
+            </Button>
+            <Button
+              size="auto"
+              variant="ghost"
               type="button"
               aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
               onClick={toggleMute}
               className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer transition-colors"
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
-            <button
+            </Button>
+            <Button
+              size="auto"
+              variant="ghost"
               type="button"
               aria-label="Restart reel"
               onClick={handleRestart}
               className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-            </button>
+            </Button>
             <span className="text-[11px] font-mono text-white/80 pl-1 tabular-nums">
               {Math.floor(currentTime)}s / {Math.round(duration)}s
             </span>
           </div>
 
-          <button
+          <Button
+            size="auto"
+            variant="ghost"
             type="button"
             aria-label="Fullscreen marketing video"
             onClick={handleFullscreen}
             className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer transition-colors"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -1,0 +1,264 @@
+.trip-planner {
+  --color-card: #fff;
+  --color-card-foreground: #1d3029;
+  --color-muted: #f4f6f2;
+  --color-muted-foreground: #52665c;
+  --color-border: #e1e6df;
+  color: #19382e;
+  font-family: 'DM Sans', sans-serif;
+}
+.trip-planner h1 {
+  font:
+    500 clamp(36px, 4vw, 58px)/1.08 'DM Sans',
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: #143e33;
+  text-wrap: balance;
+}
+.trip-planner .planner-label,
+.trip-planner > div:first-child > span:first-child {
+  color: #426559;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.trip-planner [data-slot='card'] {
+  --card-spacing: clamp(18px, 2vw, 28px);
+  background: white;
+  border-radius: 18px;
+  min-width: 0;
+  box-shadow:
+    0 0 0 1px #163e3217,
+    0 4px 10px #163e3205;
+  gap: 18px;
+  padding-block: var(--card-spacing);
+}
+.trip-planner [data-slot='card']:has(> [data-slot='card-footer']) {
+  padding-bottom: 0;
+}
+.trip-planner [data-slot='card-title'] {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.trip-planner [data-slot='card-footer'] {
+  background: #f8f9f6;
+  border-color: #e4e8e2;
+}
+.trip-planner .intro-card {
+  justify-content: center;
+  background: #edf2e9;
+}
+.trip-planner .intro-card p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.trip-planner .media-card {
+  padding: 14px;
+}
+.trip-planner .map-card,
+.trip-planner .tour-tile {
+  padding: 0;
+}
+.trip-planner .tour-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 550px;
+}
+.trip-planner .tier-card {
+  position: relative;
+  transition: box-shadow 0.18s;
+}
+.trip-planner .tier-card[data-selected='true'] {
+  box-shadow: 0 0 0 2px var(--pt-ink);
+}
+.trip-planner .tier-card button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.trip-planner .tier-card button[aria-pressed='true'],
+.trip-planner .port-tours {
+  background: var(--pt-ink);
+  color: white;
+}
+.trip-planner .tier-card button {
+  height: auto;
+  padding: 11px;
+  white-space: normal;
+  line-height: 1.35;
+}
+.trip-planner .tier-card ul {
+  margin-bottom: 0;
+}
+.trip-planner .planner-tabs {
+  height: auto;
+  display: inline-flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  justify-content: start;
+  background: #eef1ec;
+  border-radius: 11px;
+  padding: 4px;
+  max-width: 100%;
+}
+.trip-planner .planner-tabs [role='tab'] {
+  padding: 8px 13px;
+  font-size: 13px;
+  gap: 7px;
+  color: #476056;
+}
+.trip-planner .planner-tabs [role='tab'][data-state='active'] {
+  background: white;
+  color: #0c412f;
+  box-shadow: 0 1px 4px #132f2224;
+}
+.trip-planner .planner-tabs svg {
+  width: 16px;
+  height: 16px;
+}
+.trip-planner button {
+  cursor: pointer;
+}
+.trip-planner [data-slot='table'] :is(td, th) {
+  padding: 12px 6px;
+  font-size: 13px;
+}
+.trip-planner [data-slot='table'] th {
+  color: #556b60;
+  background: #f5f7f3;
+}
+.trip-planner [data-slot='table'] tr {
+  border-color: #e0e7df;
+}
+.trip-planner .prezzi-primary:hover {
+  color: white;
+}
+.trip-planner .prezzi-secondary:hover {
+  color: #302811;
+}
+.trip-planner .port-tours button:not(.prezzi-secondary) {
+  justify-content: flex-start;
+  color: white;
+}
+.trip-planner [role='tabpanel'] {
+  min-width: 0;
+}
+@media (max-width: 620px) {
+  .trip-planner .planner-tabs [role='tab'] {
+    flex: 1;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .trip-planner .media-card {
+    padding: 10px;
+  }
+  .trip-planner .tour-tile [data-slot='card-footer'] {
+    padding: 15px;
+  }
+  .trip-planner .tier-card [data-slot='card-title'] {
+    font-size: 19px;
+  }
+}
+.trip-planner .intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.trip-planner .intro-actions button {
+  height: 42px;
+  padding-inline: 16px;
+  color: var(--pt-ink);
+}
+.trip-planner .intro-actions button:first-child {
+  background: var(--pt-ink);
+  color: white;
+}
+.trip-planner .intro-actions button:first-child:hover {
+  background: var(--pt-hover);
+}
+.trip-planner .intro-actions button:last-child {
+  padding-inline: 4px;
+}
+.trip-planner .media-card [role='tabpanel'] > div {
+  flex: 1;
+}
+.trip-planner .tier-card button[aria-pressed='true']:hover {
+  background: var(--pt-hover);
+}
+.trip-planner .tour-tile [data-slot='card-footer'] > div:last-child {
+  flex-wrap: wrap;
+}
+@media (max-width: 620px) {
+  .trip-planner :is(.map-card, #excursions-grid) .planner-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .trip-planner #excursions-grid .planner-tabs [role='tab'] {
+    white-space: normal;
+    line-height: 1.3;
+    height: 100%;
+  }
+  .trip-planner .intro-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .trip-planner .intro-actions button {
+    padding: 6px;
+    font-size: 13px;
+    white-space: normal;
+  }
+  .trip-planner .intro-actions button:last-child {
+    height: 32px;
+    justify-self: start;
+  }
+  .trip-planner .intro-card [data-slot='card-content'] > div {
+    margin-bottom: 12px;
+  }
+}
+.trip-planner .activity-mosaic {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 400px;
+}
+.activity-mosaic button:first-child,
+.activity-mosaic button:last-child {
+  grid-row: span 2;
+}
+.activity-mosaic button:nth-child(3) {
+  grid-column: 1;
+  grid-row: 3;
+}
+.activity-mosaic button:nth-child(4) {
+  grid-column: 2;
+  grid-row: 2/4;
+}
+.activity-mosaic button {
+  font-size: 13px;
+  line-height: 1.25;
+  isolation: isolate;
+}
+.activity-mosaic small {
+  color: #f9dda0;
+}
+.trip-planner [role='tabpanel'] button:focus-visible {
+  outline: 2px solid #98743e;
+  outline-offset: 1px;
+}
+.trip-planner .tour-tile button[aria-label^='View full']:hover {
+  color: white;
+}
+@media (max-width: 620px) {
+  .trip-planner .activity-mosaic {
+    min-height: 360px;
+  }
+  .activity-mosaic button {
+    font-size: 12px;
+  }
+}

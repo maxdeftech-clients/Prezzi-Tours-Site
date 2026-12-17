@@ -1,10 +1,11 @@
+import { Button } from './ui/button';
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, FileText, MessageCircle } from 'lucide-react';
 import { FAQ_ITEMS, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164 } from '../data/toursData';
 import { FaqCategory, PolicySectionId } from '../types/tours';
 
 interface FaqSectionProps {
-  target?: {id: string};
+  target?: { id: string };
   clearTarget: () => void;
   onOpenConcierge: () => void;
   onOpenPolicies?: (section: PolicySectionId) => void;
@@ -18,7 +19,8 @@ const FAQ_TABS: { id: FaqCategory; label: string }[] = [
 ];
 
 export const FaqSection: React.FC<FaqSectionProps> = ({
-  target, clearTarget,
+  target,
+  clearTarget,
   onOpenConcierge,
   onOpenPolicies,
 }) => {
@@ -32,7 +34,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
       setOpenId(target.id);
       return;
     }
-    document.getElementById('faq-panel-' + target.id)?.scrollIntoView({block: 'center', behavior: 'instant'});
+    document
+      .getElementById('faq-panel-' + target.id)
+      ?.scrollIntoView({ block: 'center', behavior: 'instant' });
     clearTarget();
   }, [target, activeCategory, openId, clearTarget]);
 
@@ -44,9 +48,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   const handleSelectCategory = (category: FaqCategory) => {
     setActiveCategory(category);
     const firstMatch =
-      category === 'all'
-        ? FAQ_ITEMS[0]
-        : FAQ_ITEMS.find((item) => item.category === category);
+      category === 'all' ? FAQ_ITEMS[0] : FAQ_ITEMS.find((item) => item.category === category);
     if (firstMatch) {
       setOpenId(firstMatch.id);
     }
@@ -76,14 +78,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
           </p>
 
           <div className="pt-2 space-y-2.5">
-            <button
+            <Button
+              size="auto"
+              variant="ghost"
               type="button"
               onClick={onOpenConcierge}
               className="px-4 py-2.5 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Ask Prezzitours Concierge</span>
-            </button>
+            </Button>
             <p className="text-xs text-[#505b52]">
               Or message directly on WhatsApp:{' '}
               <a
@@ -97,14 +101,16 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             </p>
             {onOpenPolicies && (
               <div className="pt-2">
-                <button
+                <Button
+                  size="auto"
+                  variant="ghost"
                   type="button"
                   onClick={() => onOpenPolicies('refund')}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00843d] hover:underline cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Read Full Refund, Terms & Safety Policies</span>
-                </button>
+                </Button>
               </div>
             )}
           </div>
@@ -121,7 +127,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             {FAQ_TABS.map((tab) => {
               const active = activeCategory === tab.id;
               return (
-                <button
+                <Button
+                  size="auto"
+                  variant="ghost"
                   key={tab.id}
                   role="tab"
                   type="button"
@@ -134,7 +142,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   }`}
                 >
                   {tab.label}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -145,7 +153,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
               const isOpen = openId === item.id;
               return (
                 <div key={item.id}>
-                  <button
+                  <Button
+                    size="auto"
+                    variant="ghost"
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${item.id}`}
@@ -165,7 +175,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
-                  </button>
+                  </Button>
 
                   {isOpen && (
                     <div

@@ -1,14 +1,18 @@
-import { Check } from "lucide-react";
-import { OverlayPanel, PanelClose } from "./components/ui/overlay-panel";
-import { OptimizedImage } from "./components/OptimizedImage";
-import { AboutScreen } from "./components/AboutScreen";
-import { Label } from "./components/ui/label";
-import { Input, Select } from "./components/ui/input";
-import { CenteredFooter } from "./components/CenteredFooter";
+import { Card, CardHeader, CardContent } from './components/ui/card';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/ui/tabs';
+import { Calendar } from './components/ui/calendar-icon';
+import { FileText } from './components/ui/file-text-icon';
+import { Button } from './components/ui/button';
+import './components/planner.css';
+import { ImageLightboxModal } from './components/ImageLightboxModal';
+import { OverlayPanel, PanelClose } from './components/ui/overlay-panel';
+import { OptimizedImage } from './components/OptimizedImage';
+import { AboutScreen } from './components/AboutScreen';
+import { Label } from './components/ui/label';
+import { Input, Select } from './components/ui/input';
+import { CenteredFooter } from './components/CenteredFooter';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Calendar,
-  FileImage,
   Film,
   Images,
   Lightbulb,
@@ -22,13 +26,11 @@ import {
 } from 'lucide-react';
 import { useCurrency } from './context/CurrencyContext';
 import { FaqSection } from './components/FaqSection';
-import { HeroMarketingVideo } from './components/HeroMarketingVideo';
-import { HeroWeatherWidget } from './components/HeroWeatherWidget';
+
 import { Navbar } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
 import { TourCard } from './components/TourCard';
 import {
-  BRAND_LOGO_PATH,
   CATEGORY_FILTERS,
   getOverallReviewSummary,
   PORT_OPTIONS,
@@ -47,64 +49,109 @@ import {
   Tour,
 } from './types/tours';
 
+function NearViewport({ children }: { children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [ready, mount] = useState(false);
+  useEffect(() => {
+    if (!window.IntersectionObserver) {
+      mount(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          mount(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '700px' },
+    );
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="min-h-[420px]">
+      {ready && children}
+    </div>
+  );
+}
+const featured = [
+  {
+    tour: TOURS[0],
+    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.09_PM_6b4192a8.jpeg',
+  },
+  {
+    tour: TOURS[6],
+    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.51.51_PM_407fb346.jpeg',
+  },
+  {
+    tour: TOURS[2],
+    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.54.45_PM_4af5991f.jpeg',
+  },
+  {
+    tour: TOURS[1],
+    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.53.47_PM_f3027268.jpeg',
+  },
+];
 const BOOKINGS_STORAGE_KEY = 'prezzi_tours_bookings_v2';
 const CHARTERS_STORAGE_KEY = 'prezzi_tours_charters_v2';
 
+const HeroMarketingVideo = React.lazy(() =>
+  import('./components/HeroMarketingVideo').then((m) => ({ default: m.HeroMarketingVideo })),
+);
+const HeroWeatherWidget = React.lazy(() =>
+  import('./components/HeroWeatherWidget').then((m) => ({ default: m.HeroWeatherWidget })),
+);
 const BookingsScreen = React.lazy(() =>
   import('./components/BookingsScreen').then(({ BookingsScreen }) => ({
     default: BookingsScreen,
-  }))
+  })),
 );
 const CheckoutDrawer = React.lazy(() =>
   import('./components/CheckoutDrawer').then(({ CheckoutDrawer }) => ({
     default: CheckoutDrawer,
-  }))
+  })),
 );
 const ConciergeModal = React.lazy(() =>
   import('./components/ConciergeModal').then(({ ConciergeModal }) => ({
     default: ConciergeModal,
-  }))
+  })),
 );
 const ExcursionDetailScreen = React.lazy(() =>
   import('./components/ExcursionDetailScreen').then(({ ExcursionDetailScreen }) => ({
     default: ExcursionDetailScreen,
-  }))
+  })),
 );
 const JamaicaPickupMap = React.lazy(() =>
   import('./components/JamaicaPickupMap').then(({ JamaicaPickupMap }) => ({
     default: JamaicaPickupMap,
-  }))
-);
-const ImageLightboxModal = React.lazy(() =>
-  import('./components/ImageLightboxModal').then(({ ImageLightboxModal }) => ({
-    default: ImageLightboxModal,
-  }))
+  })),
 );
 const PoliciesScreen = React.lazy(() =>
   import('./components/PoliciesScreen').then(({ PoliciesScreen }) => ({
     default: PoliciesScreen,
-  }))
+  })),
 );
 const PortsHubScreen = React.lazy(() =>
   import('./components/PortsHubScreen').then(({ PortsHubScreen }) => ({
     default: PortsHubScreen,
-  }))
+  })),
 );
 const PrivateChartersScreen = React.lazy(() =>
   import('./components/PrivateChartersScreen').then(({ PrivateChartersScreen }) => ({
     default: PrivateChartersScreen,
-  }))
+  })),
 );
 const ProTravelerTipsDrawer = React.lazy(() =>
   import('./components/ProTravelerTipsDrawer').then(({ ProTravelerTipsDrawer }) => ({
     default: ProTravelerTipsDrawer,
-  }))
+  })),
 );
 
 export default function App() {
   const { currency, toggleCurrency, formatPrice, exchangeRate } = useCurrency();
-  const [faqTarget, setFaqTarget] = useState<{id:string}>();
-  const [portTarget, setPortTarget] = useState<{id:Exclude<PortId, 'all'>}>();
+  const [faqTarget, setFaqTarget] = useState<{ id: string }>();
+  const [portTarget, setPortTarget] = useState<{ id: Exclude<PortId, 'all'> }>();
   const [activeScreen, setActiveScreen] = useState<ScreenView>('home');
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [posterOpen, setPosterOpen] = useState(false);
@@ -172,11 +219,9 @@ export default function App() {
   const filteredTours = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = TOURS.filter((tour) => {
-      const matchesCategory =
-        selectedCategory === 'all' || tour.category === selectedCategory;
+      const matchesCategory = selectedCategory === 'all' || tour.category === selectedCategory;
       const matchesPort =
-        selectedPort === 'all' ||
-        tour.ports.includes(selectedPort as Exclude<PortId, 'all'>);
+        selectedPort === 'all' || tour.ports.includes(selectedPort as Exclude<PortId, 'all'>);
       const matchesQuery =
         !q ||
         tour.title.toLowerCase().includes(q) ||
@@ -200,28 +245,31 @@ export default function App() {
 
   const overallReviews = useMemo(() => getOverallReviewSummary(TOURS), []);
 
-  const handleOpenTourDetail = (tour: Tour) => {
+  const handleOpenTourDetail = React.useCallback((tour: Tour) => {
     setSelectedTour(tour);
     setActiveScreen('detail');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
-  const handleQuickBook = (tour: Tour) => {
-    const portLabel =
-      selectedPort !== 'all' && tour.ports.includes(selectedPort)
-        ? PORT_OPTIONS.find((p) => p.id === selectedPort)?.label || tour.primaryPortLabel
-        : PORT_OPTIONS.find((p) => p.id === tour.ports[0])?.label || tour.primaryPortLabel;
+  const handleQuickBook = React.useCallback(
+    (tour: Tour) => {
+      const portLabel =
+        selectedPort !== 'all' && tour.ports.includes(selectedPort)
+          ? PORT_OPTIONS.find((p) => p.id === selectedPort)?.label || tour.primaryPortLabel
+          : PORT_OPTIONS.find((p) => p.id === tour.ports[0])?.label || tour.primaryPortLabel;
 
-    setCheckoutSelection({
-      tour,
-      date: selectedDate,
-      pickupHub: portLabel,
-      adults: 2,
-      children: 0,
-      underFiveCount: 0,
-      totalPrice: tour.pricingType === 'fixed' ? tour.priceAdult * 2 : 0,
-    });
-  };
+      setCheckoutSelection({
+        tour,
+        date: selectedDate,
+        pickupHub: portLabel,
+        adults: 2,
+        children: 0,
+        underFiveCount: 0,
+        totalPrice: tour.pricingType === 'fixed' ? tour.priceAdult * 2 : 0,
+      });
+    },
+    [selectedDate, selectedPort],
+  );
 
   const handleNavigate = (screen: ScreenView) => {
     setActiveScreen(screen);
@@ -247,12 +295,31 @@ export default function App() {
     <div className="island-site-canvas min-h-screen flex flex-col text-[#151a16]">
       <Navbar
         searchActions={{
-          page: handleNavigate, policy: handleOpenPolicy, tour: handleOpenTourDetail,
-          port: id => { setPortTarget({id}); handleNavigate('ports'); },
-          faq: id => { setFaqTarget({id}); setActiveScreen('excursions'); },
-          tips: id => { setSelectedPort(id); setTipsDrawerOpen(true); },
-          contact: () => { setActiveScreen('about'); requestAnimationFrame(() => document.getElementById('contact-title')?.scrollIntoView({block:'center'})); },
-          plan: () => { setConciergeTourPrefill(undefined); setConciergeOpen(true); },
+          page: handleNavigate,
+          policy: handleOpenPolicy,
+          tour: handleOpenTourDetail,
+          port: (id) => {
+            setPortTarget({ id });
+            handleNavigate('ports');
+          },
+          faq: (id) => {
+            setFaqTarget({ id });
+            setActiveScreen('excursions');
+          },
+          tips: (id) => {
+            setSelectedPort(id);
+            setTipsDrawerOpen(true);
+          },
+          contact: () => {
+            setActiveScreen('about');
+            requestAnimationFrame(() =>
+              document.getElementById('contact-title')?.scrollIntoView({ block: 'center' }),
+            );
+          },
+          plan: () => {
+            setConciergeTourPrefill(undefined);
+            setConciergeOpen(true);
+          },
         }}
         activeScreen={activeScreen}
         bookingCount={bookings.length + charters.length}
@@ -264,7 +331,7 @@ export default function App() {
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        {activeScreen === "about" && <AboutScreen onNavigate={handleNavigate} />}
+        {activeScreen === 'about' && <AboutScreen onNavigate={handleNavigate} />}
         {activeScreen === 'home' && (
           <LandingPage
             onNavigate={handleNavigate}
@@ -278,368 +345,286 @@ export default function App() {
           />
         )}
         {activeScreen === 'excursions' && (
-          <>
+          <div className="trip-planner">
             {/* Hero Section — Balanced 2-column split */}
             <section className="max-w-[1280px] mx-auto px-4 md:px-8 pt-8 pb-6">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                 {/* Left Hero Copy */}
-                <div className="lg:col-span-6 flex flex-col justify-center py-2 lg:pr-4 space-y-5">
-                  <div className="flex items-center gap-3">
-                    <OptimizedImage
-                      src={BRAND_LOGO_PATH}
-                      alt="Prezzi Tours emblem"
-                      className="h-11 w-auto object-contain shrink-0"
-                    />
-                    <span className="text-sm font-bold text-[#00843d]">
-                      Your Journey, Our Priority! · Montego Bay & Islandwide
-                    </span>
-                  </div>
+                <Card className="intro-card lg:col-span-6">
+                  <CardHeader>
+                    <span className="planner-label">Montego Bay · Jamaica</span>
+                    <h1>Island excursions</h1>
+                  </CardHeader>
+                  <CardContent className="space-y-5">
+                    <p className="text-base md:text-lg text-[#3f5445] leading-relaxed max-w-xl">
+                      Climb Dunn’s River Falls, ride the ATV trails or drift downriver on a bamboo
+                      raft. Choose one tour or build a day around your pickup point.
+                    </p>
 
-                  <h1 className="text-4xl md:text-5xl font-extrabold text-[#151a16] tracking-[-0.03em] leading-[1.12]">
-                    Discover the Best of Jamaica with Prezzitours
-                  </h1>
-
-                  <p className="text-base md:text-lg text-[#3f5445] leading-relaxed max-w-xl">
-                    Relax, enjoy, we’ll take you there. Explore Dunn’s River Falls, ATV trails,
-                    Bamboo River Rafting, Blue Hole, Jet Cars, Dolphin Cove, Bob Marley 9 Miles,
-                    and custom island combos.
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        document
-                          .getElementById('excursions-grid')
-                          ?.scrollIntoView({ behavior: 'smooth' })
-                      }
-                      className="px-6 py-3 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2"
-                    >
-                      <span>Browse All {TOURS.length} Activities</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate('charters')}
-                      className="px-5 py-3 text-sm font-bold prezzi-secondary rounded-lg transition-colors cursor-pointer"
-                    >
-                      Build a Custom Combo
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setPosterOpen(true)}
-                      className="px-4 py-3 text-sm font-semibold text-[#00843d] bg-white hover:bg-[#e0f2d9] border border-[#00843d]/20 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <FileImage className="w-4 h-4" />
-                      <span>View Flyer</span>
-                    </button>
-                  </div>
-
-                  {/* Hero Currency Switcher */}
-                  <div className="pt-1 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={toggleCurrency}
-                      aria-label={`Switch display currency to ${
-                        currency === 'USD' ? 'Jamaican Dollars (JMD)' : 'US Dollars (USD)'
-                      }`}
-                      aria-pressed={currency === 'JMD'}
-                      className="px-3.5 py-2 text-xs font-bold rounded-lg border border-[#00843d]/20 bg-white hover:bg-[#e0f2d9] text-[#151a16] inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
-                    >
-
-                      <span>Currency:</span>
-                      <span
-                        className={currency === 'USD' ? 'text-[#00843d]' : 'text-[#657567]'}
+                    <div className="intro-actions">
+                      <Button
+                        onClick={() =>
+                          document
+                            .getElementById('excursions-grid')
+                            ?.scrollIntoView({ behavior: 'smooth' })
+                        }
                       >
-                        USD ($)
-                      </span>
-                      <span className="text-[#929b88]" aria-hidden="true">
-                        /
-                      </span>
-                      <span
-                        className={currency === 'JMD' ? 'text-[#00843d]' : 'text-[#657567]'}
+                        Browse {TOURS.length} tours
+                      </Button>
+                      <Button variant="outline" onClick={() => handleNavigate('charters')}>
+                        Build a combo
+                      </Button>
+                      <Button variant="link" onClick={() => setPosterOpen(true)}>
+                        <FileText animateOnHover size={16} />
+                        View Flyer
+                      </Button>
+                    </div>
+                    {/* Hero Currency Switcher */}
+                    <div className="pt-1 flex flex-wrap items-center gap-3">
+                      <Button
+                        variant="ghost"
+                        size="auto"
+                        type="button"
+                        onClick={toggleCurrency}
+                        aria-label={`Switch display currency to ${
+                          currency === 'USD' ? 'Jamaican Dollars (JMD)' : 'US Dollars (USD)'
+                        }`}
+                        aria-pressed={currency === 'JMD'}
+                        className="px-3.5 py-2 text-xs font-bold rounded-lg border border-[#00843d]/20 bg-white hover:bg-[#e0f2d9] text-[#151a16] inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
                       >
-                        JMD (J$)
-                      </span>
-                    </button>
-                    <span className="text-xs text-[#505b52] tabular-nums">
-                      {currency === 'JMD'
-                        ? `JMD estimate (1 USD ≈ J$${exchangeRate})`
-                        : 'Switch between USD & JMD rates'}
-                    </span>
-                  </div>
-
-                  {/* Quiet Trust Line (Unboxed) */}
-                  <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#505b52]">
-                    {overallReviews.count > 0 && overallReviews.average !== null && (
-                      <>
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#151a16] tabular-nums">
-                          <Star className="w-3.5 h-3.5 fill-[#f4cf24] text-[#f4cf24]" />
-                          {overallReviews.average.toFixed(1)} / 5.0 ({overallReviews.count}{' '}
-                          {overallReviews.count === 1 ? 'Review' : 'Reviews'})
+                        <span>Currency:</span>
+                        <span className={currency === 'USD' ? 'text-[#00843d]' : 'text-[#657567]'}>
+                          USD ($)
                         </span>
-                        <span aria-hidden="true">·</span>
-                      </>
-                    )}
-                    <a
-                      href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono font-semibold text-[#00843d] hover:underline"
-                    >
-                      WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
-                    </a>
-                    <span aria-hidden="true">·</span>
-                    <span>Montego Bay · Ocho Rios · Falmouth · Negril</span>
-                  </div>
-                </div>
+                        <span className="text-[#929b88]" aria-hidden="true">
+                          /
+                        </span>
+                        <span className={currency === 'JMD' ? 'text-[#00843d]' : 'text-[#657567]'}>
+                          JMD (J$)
+                        </span>
+                      </Button>
+                      <span className="text-xs text-[#505b52] tabular-nums">
+                        {currency === 'JMD'
+                          ? `JMD estimate (1 USD ≈ J$${exchangeRate})`
+                          : 'Switch currency'}
+                      </span>
+                    </div>
+
+                    {/* Quiet Trust Line (Unboxed) */}
+                    <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#505b52]">
+                      {overallReviews.count > 0 && overallReviews.average !== null && (
+                        <>
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#151a16] tabular-nums">
+                            <Star className="w-3.5 h-3.5 fill-[#f4cf24] text-[#f4cf24]" />
+                            {overallReviews.average.toFixed(1)} / 5.0 ({overallReviews.count}{' '}
+                            {overallReviews.count === 1 ? 'Review' : 'Reviews'})
+                          </span>
+                          <span aria-hidden="true">·</span>
+                        </>
+                      )}
+                      <a
+                        href={`https://wa.me/${WHATSAPP_NUMBER_E164}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono font-semibold text-[#00843d] hover:underline"
+                      >
+                        WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
+                      </a>
+                      <span aria-hidden="true">·</span>
+                      <span>Montego Bay · Ocho Rios · Falmouth · Negril</span>
+                    </div>
+                  </CardContent>
+                </Card>
 
                 {/* Right Hero Showcase: Animated WebM Marketing Reel or Photo Mosaic */}
-                <div className="lg:col-span-6 flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between gap-3">
-                    <div
-                      role="tablist"
-                      aria-label="Hero showcase view"
-                      className="inline-flex items-center gap-1 p-1 bg-[#edf5e8] rounded-xl"
-                    >
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={heroMediaMode === 'video'}
-                        onClick={() => setHeroMediaMode('video')}
-                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                          heroMediaMode === 'video'
-                            ? 'bg-white text-[#151a16] shadow-emerald-low'
-                            : 'text-[#505b52] hover:text-[#151a16]'
-                        }`}
-                      >
-                        <Film className="w-3.5 h-3.5 text-[#00843d]" />
-                        <span>Jamaica Reel (WebM)</span>
-                      </button>
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={heroMediaMode === 'mosaic'}
-                        onClick={() => setHeroMediaMode('mosaic')}
-                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                          heroMediaMode === 'mosaic'
-                            ? 'bg-white text-[#151a16] shadow-emerald-low'
-                            : 'text-[#505b52] hover:text-[#151a16]'
-                        }`}
-                      >
-                        <Images className="w-3.5 h-3.5 text-[#169447]" />
-                        <span>Photo Mosaic</span>
-                      </button>
-                    </div>
-                    <span className="text-xs text-[#505b52] hidden sm:inline">
-                      All 19 excursion views
-                    </span>
-                  </div>
-
-                  {heroMediaMode === 'video' ? (
-                    <HeroMarketingVideo onSelectTour={handleOpenTourDetail} />
-                  ) : (
-                    <div className="grid grid-cols-2 gap-3 min-h-[320px] lg:min-h-[420px] flex-1">
-                      <div
-                        onClick={() => handleOpenTourDetail(TOURS[0])}
-                        className="relative rounded-2xl overflow-hidden shadow-emerald-mid border border-[#00843d]/10 cursor-pointer group"
-                      >
-                        <OptimizedImage
-                          src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.41.09_PM_6b4192a8.jpeg"
-                          alt="Prezzitours guests at Dunn's River Falls"
-                          className="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.03] transition-transform duration-300"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 via-black/30 to-transparent text-white">
-                          <span className="text-[11px] font-bold text-[#f4cf24] block tabular-nums">
-                            {formatPrice(100, { includeCode: true })} Adult
-                          </span>
-                          <span className="text-sm font-bold">Dunn’s River Falls</span>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-rows-2 gap-3">
-                        <div
-                          onClick={() => handleOpenTourDetail(TOURS[6])}
-                          className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#00843d]/10 cursor-pointer group"
-                        >
-                          <OptimizedImage
-                            src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.51.51_PM_407fb346.jpeg"
-                            alt="Aqua Jet Car ocean experience in Jamaica"
-                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                          />
-                          <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 via-black/25 to-transparent text-white">
-                            <span className="text-[11px] font-bold text-[#f4cf24] block">
-                              Inquire Price
-                            </span>
-                            <span className="text-xs font-bold">Jet Car Experience</span>
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3">
-                          <div
-                            onClick={() => handleOpenTourDetail(TOURS[2])}
-                            className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#00843d]/10 cursor-pointer group"
-                          >
-                            <OptimizedImage
-                              src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.54.45_PM_4af5991f.jpeg"
-                              alt="Bamboo River Rafting in Jamaica"
-                              className="w-full h-full object-cover object-[50%_22%] group-hover:scale-[1.03] transition-transform duration-300"
-                            />
-                            <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 to-transparent text-white">
-                              <span className="text-[11px] font-bold block leading-tight tabular-nums">
-                                Bamboo Rafting · {formatPrice(100)}
+                <Card className="media-card lg:col-span-6">
+                  <Tabs
+                    value={heroMediaMode}
+                    onValueChange={(v) => setHeroMediaMode(v as typeof heroMediaMode)}
+                    className="flex flex-col h-full gap-3"
+                  >
+                    <TabsList aria-label="Hero showcase view" className="planner-tabs">
+                      <TabsTrigger value="video">
+                        <Film />
+                        Tour reel
+                      </TabsTrigger>
+                      <TabsTrigger value="mosaic">
+                        <Images />
+                        Photos
+                      </TabsTrigger>
+                    </TabsList>
+                    <TabsContent value={heroMediaMode} className="flex flex-col flex-1 mt-0">
+                      {heroMediaMode === 'video' ? (
+                        <React.Suspense fallback={<Card className="min-h-52" aria-busy="true" />}>
+                          <HeroMarketingVideo onSelectTour={handleOpenTourDetail} />
+                        </React.Suspense>
+                      ) : (
+                        <div className="activity-mosaic">
+                          {featured.map(({ tour, image }) => (
+                            <Button
+                              variant="ghost"
+                              size="auto"
+                              className="group relative overflow-hidden p-0"
+                              key={tour.id}
+                              onClick={() => handleOpenTourDetail(tour)}
+                            >
+                              <OptimizedImage
+                                src={image}
+                                alt=""
+                                sizes="(max-width: 780px) 45vw, 320px"
+                                className="absolute inset-0 w-full h-full object-cover transition-transform motion-safe:group-hover:scale-105"
+                              />
+                              <span className="absolute bottom-0 inset-x-0 text-left p-3 pt-10 bg-gradient-to-t from-black/85 to-transparent text-white">
+                                {tour.title}
+                                <small className="block mt-1">
+                                  {tour.pricingType === 'fixed'
+                                    ? formatPrice(tour.priceAdult, { includeCode: true })
+                                    : 'Request pricing'}
+                                </small>
                               </span>
-                            </div>
-                          </div>
-
-                          <div
-                            onClick={() => handleOpenTourDetail(TOURS[1])}
-                            className="relative rounded-2xl overflow-hidden shadow-emerald-low border border-[#00843d]/10 cursor-pointer group"
-                          >
-                            <OptimizedImage
-                              src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_6.53.47_PM_f3027268.jpeg"
-                              alt="ATV Off Road Adventure in Jamaica"
-                              className="w-full h-full object-cover object-[50%_20%] group-hover:scale-[1.03] transition-transform duration-300"
-                            />
-                            <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 to-transparent text-white">
-                              <span className="text-[11px] font-bold block leading-tight tabular-nums">
-                                ATV Ride · {formatPrice(150)}
-                              </span>
-                            </div>
-                          </div>
+                            </Button>
+                          ))}
                         </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                      )}
+                    </TabsContent>
+                  </Tabs>
+                </Card>
               </div>
-
-              {/* Regional Weather Forecast Widget inside Hero Section */}
-              <HeroWeatherWidget
-                selectedPort={selectedPort}
-                onFilterByRegion={(regionId) => {
-                  setMapRegion(regionId);
-                  handleSelectPortTours(regionId);
-                }}
-              />
 
               {/* Full-width Quick Search & Port Availability Bar below Hero Split */}
-              <div className="mt-6 p-4 md:p-5 rounded-2xl glass-surface border border-[#00843d]/15 shadow-emerald-mid">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                  <div className="md:col-span-4">
-                    <Label
-                      htmlFor="hero-search"
-                      className="block text-xs font-semibold text-[#151a16] mb-1.5"
-                    >
-                      Search Activity or Sight
-                    </Label>
-                    <div className="relative">
-                      <Search className="w-4 h-4 text-[#00843d] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <Input
-                        id="hero-search"
-                        type="text"
-                        placeholder="ATV, Dunn's River, Jet Car, Bob Marley, Dolphin..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-3">
-                    <Label
-                      htmlFor="hero-port"
-                      className="block text-xs font-semibold text-[#151a16] mb-1.5"
-                    >
-                      Cruise Port or Resort Zone
-                    </Label>
-                    <div className="relative">
-                      <MapPin className="w-4 h-4 text-[#169447] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <Select
-                        id="hero-port"
-                        value={selectedPort}
-                        onChange={(e) => {
-                          const nextPort = e.target.value as PortId;
-                          setSelectedPort(nextPort);
-                          if (nextPort !== 'all') {
-                            setMapRegion(nextPort);
-                            setTipsDrawerOpen(true);
-                          }
-                        }}
-                        className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
+              <Card className="mt-5">
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div className="md:col-span-4">
+                      <Label
+                        htmlFor="hero-search"
+                        className="block text-xs font-semibold text-[#151a16] mb-1.5"
                       >
-                        {PORT_OPTIONS.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.label}
-                          </option>
-                        ))}
-                      </Select>
+                        Search Activity or Sight
+                      </Label>
+                      <div className="relative">
+                        <Search className="w-4 h-4 text-[#00843d] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <Input
+                          id="hero-search"
+                          type="text"
+                          placeholder="ATV, Dunn's River, Jet Car, Bob Marley, Dolphin..."
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-3">
+                      <Label
+                        htmlFor="hero-port"
+                        className="block text-xs font-semibold text-[#151a16] mb-1.5"
+                      >
+                        Cruise Port or Resort Zone
+                      </Label>
+                      <div className="relative">
+                        <MapPin className="w-4 h-4 text-[#169447] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <Select
+                          id="hero-port"
+                          value={selectedPort}
+                          onChange={(e) => {
+                            const nextPort = e.target.value as PortId;
+                            setSelectedPort(nextPort);
+                            if (nextPort !== 'all') {
+                              setMapRegion(nextPort);
+                              setTipsDrawerOpen(true);
+                            }
+                          }}
+                          className="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d]"
+                        >
+                          {PORT_OPTIONS.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.label}
+                            </option>
+                          ))}
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-3">
+                      <Label
+                        htmlFor="hero-date"
+                        className="block text-xs font-semibold text-[#151a16] mb-1.5"
+                      >
+                        <Calendar animateOnHover size={15} className="inline mr-2" />
+                        Preferred date
+                      </Label>
+                      <div className="relative">
+                        <Input
+                          id="hero-date"
+                          type="date"
+                          value={selectedDate}
+                          onChange={(e) => setSelectedDate(e.target.value)}
+                          className="w-full px-3 py-2.5 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d] tabular-nums"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <Button
+                        variant="ghost"
+                        size="auto"
+                        type="button"
+                        onClick={() =>
+                          document
+                            .getElementById('excursions-grid')
+                            ?.scrollIntoView({ behavior: 'smooth' })
+                        }
+                        className="w-full py-2.5 px-4 text-sm font-bold prezzi-primary rounded-lg transition-colors cursor-pointer"
+                      >
+                        Find Tours
+                      </Button>
                     </div>
                   </div>
 
-                  <div className="md:col-span-3">
-                    <Label
-                      htmlFor="hero-date"
-                      className="block text-xs font-semibold text-[#151a16] mb-1.5"
-                    >
-                      Preferred Date
-                    </Label>
-                    <div className="relative">
-                      <Input
-                        id="hero-date"
-                        type="date"
-                        value={selectedDate}
-                        onChange={(e) => setSelectedDate(e.target.value)}
-                        className="w-full px-3 py-2.5 text-sm bg-white border border-[#cfe0ca] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00843d] tabular-nums"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        document
-                          .getElementById('excursions-grid')
-                          ?.scrollIntoView({ behavior: 'smooth' })
-                      }
-                      className="w-full py-2.5 px-4 text-sm font-bold prezzi-primary rounded-lg transition-colors cursor-pointer"
-                    >
-                      Find Tours
-                    </button>
-                  </div>
-                </div>
-
-                {/* Context-Aware Pro-Traveler Tips Trigger Strip */}
-                <div className="mt-3 pt-3 border-t border-[#00843d]/10 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-[#505b52]">
-                    {selectedPort === 'all'
-                      ? 'Select a port or resort zone above to get tailored packing & timing tips.'
-                      : `Viewing ${
-                          PORT_OPTIONS.find((p) => p.id === selectedPort)?.label || selectedPort
-                        } pickups — see local packing & timing advice.`}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setTipsDrawerOpen(true)}
-                    className="px-3.5 py-1.5 text-xs font-bold text-[#063b21] bg-[#e0f2d9] hover:bg-[#e2f3ce] border border-[#00843d]/20 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
-                  >
-                    <Lightbulb className="w-3.5 h-3.5 text-[#f4cf24] fill-[#f4cf24]" />
-                    <span>
-                      Pro-Traveler Tips:{' '}
+                  {/* Context-Aware Pro-Traveler Tips Trigger Strip */}
+                  <div className="mt-3 pt-3 border-t border-[#00843d]/10 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs text-[#505b52]">
                       {selectedPort === 'all'
-                        ? 'All Jamaica'
-                        : PORT_OPTIONS.find((p) => p.id === selectedPort)?.label || selectedPort}
+                        ? 'Select a port or resort zone above to get tailored packing & timing tips.'
+                        : `Viewing ${
+                            PORT_OPTIONS.find((p) => p.id === selectedPort)?.label || selectedPort
+                          } pickups — see local packing & timing advice.`}
                     </span>
-                  </button>
-                </div>
-              </div>
+                    <Button
+                      variant="ghost"
+                      size="auto"
+                      type="button"
+                      onClick={() => setTipsDrawerOpen(true)}
+                      className="px-3.5 py-1.5 text-xs font-bold text-[#063b21] bg-[#e0f2d9] hover:bg-[#e2f3ce] border border-[#00843d]/20 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
+                    >
+                      <Lightbulb className="w-3.5 h-3.5 text-[#f4cf24] fill-[#f4cf24]" />
+                      <span>
+                        Pro-Traveler Tips:{' '}
+                        {selectedPort === 'all'
+                          ? 'All Jamaica'
+                          : PORT_OPTIONS.find((p) => p.id === selectedPort)?.label || selectedPort}
+                      </span>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+              {/* Regional Weather Forecast Widget inside Hero Section */}
+              <React.Suspense fallback={<Card className="min-h-52" aria-busy="true" />}>
+                <HeroWeatherWidget
+                  selectedPort={selectedPort}
+                  onFilterByRegion={(regionId) => {
+                    setMapRegion(regionId);
+                    handleSelectPortTours(regionId);
+                  }}
+                />
+              </React.Suspense>
             </section>
 
             {/* Excursions Grid & Interactive Filter Chips */}
             <section
               id="excursions-grid"
+              style={{ scrollMarginTop: 100 }}
               className="max-w-[1280px] mx-auto px-4 md:px-8 py-10 space-y-6"
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -674,63 +659,56 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Filter Chips */}
-              <div className="flex flex-wrap items-center gap-2">
-                {CATEGORY_FILTERS.map((cat) => {
-                  const active = selectedCategory === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.id)}
-                      aria-pressed={active}
-                      className={`px-4 py-2 prezzi-filter text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                        active
-                          ? 'bg-[var(--pt-ink)] text-white shadow-emerald-low'
-                          : 'bg-white text-[#151a16] border border-[#cfe0ca] hover:border-[#00843d]/40'
-                      }`}
-                    >
-                      {active && <Check size={14} aria-hidden="true" className="inline-block mr-1" />}
+              <Tabs
+                value={selectedCategory}
+                onValueChange={(v) => setSelectedCategory(v as CategoryId)}
+              >
+                <TabsList className="planner-tabs" aria-label="Activity category">
+                  {CATEGORY_FILTERS.map((cat) => (
+                    <TabsTrigger key={cat.id} value={cat.id}>
                       {cat.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* 3-Column Grid */}
-              {filteredTours.length === 0 ? (
-                <div className="p-10 rounded-2xl bg-white border border-[#00843d]/10 text-center space-y-3">
-                  <p className="text-base font-bold text-[#151a16]">
-                    No activities match those exact filters.
-                  </p>
-                  <p className="text-sm text-[#505b52]">
-                    Try clearing your search keyword or switching to All Departure Ports.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery('');
-                      setSelectedCategory('all');
-                      setSelectedPort('all');
-                    }}
-                    className="px-4 py-2 text-xs font-bold prezzi-primary rounded-lg cursor-pointer"
-                  >
-                    Reset Filters
-                  </button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {filteredTours.map((tour) => (
-                    <TourCard
-                      key={tour.id}
-                      tour={tour}
-                      onSelectTour={handleOpenTourDetail}
-                      onQuickBook={handleQuickBook}
-                      onViewFullImage={(t) => setFullImageTour(t)}
-                    />
+                    </TabsTrigger>
                   ))}
-                </div>
-              )}
+                </TabsList>
+                <TabsContent className="mt-6" value={selectedCategory}>
+                  {/* 3-Column Grid */}
+                  {filteredTours.length === 0 ? (
+                    <div className="p-10 rounded-2xl bg-white border border-[#00843d]/10 text-center space-y-3">
+                      <p className="text-base font-bold text-[#151a16]">
+                        No activities match those exact filters.
+                      </p>
+                      <p className="text-sm text-[#505b52]">
+                        Try clearing your search keyword or switching to All Departure Ports.
+                      </p>
+                      <Button
+                        variant="ghost"
+                        size="auto"
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery('');
+                          setSelectedCategory('all');
+                          setSelectedPort('all');
+                        }}
+                        className="px-4 py-2 text-xs font-bold prezzi-primary rounded-lg cursor-pointer"
+                      >
+                        Reset Filters
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="tour-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                      {filteredTours.map((tour) => (
+                        <TourCard
+                          key={tour.id}
+                          tour={tour}
+                          onSelectTour={handleOpenTourDetail}
+                          onQuickBook={handleQuickBook}
+                          onViewFullImage={setFullImageTour}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </TabsContent>
+              </Tabs>
             </section>
 
             {/* Visual Map View: Pickup Regions Across Jamaica */}
@@ -751,41 +729,45 @@ export default function App() {
                     Falmouth, and Ocho Rios.
                   </p>
                 </div>
-                <button
+                <Button
+                  variant="ghost"
+                  size="auto"
                   type="button"
                   onClick={() => handleNavigate('ports')}
                   className="text-xs font-bold text-[#00843d] hover:underline inline-flex items-center gap-1 self-start md:self-auto cursor-pointer"
                 >
                   <span>Full Ports &amp; Drive Times Guide</span>
-                </button>
+                </Button>
               </div>
 
-              <React.Suspense
-                fallback={
-                  <div
-                    className="min-h-[320px] rounded-2xl bg-white"
-                    role="status"
-                    aria-label="Loading pickup map"
+              <NearViewport>
+                <React.Suspense
+                  fallback={
+                    <div
+                      className="min-h-[320px] rounded-2xl bg-white"
+                      role="status"
+                      aria-label="Loading pickup map"
+                    />
+                  }
+                >
+                  <JamaicaPickupMap
+                    selectedRegion={selectedPort !== 'all' ? selectedPort : mapRegion}
+                    onSelectRegion={(regionId) => {
+                      setMapRegion(regionId);
+                      if (selectedPort !== 'all') {
+                        setSelectedPort(regionId);
+                      }
+                    }}
+                    onFilterByRegion={(regionId) => {
+                      setMapRegion(regionId);
+                      handleSelectPortTours(regionId);
+                    }}
+                    onSelectTour={handleOpenTourDetail}
+                    onOpenPortsPage={() => handleNavigate('ports')}
+                    compactMode
                   />
-                }
-              >
-                <JamaicaPickupMap
-                  selectedRegion={selectedPort !== 'all' ? selectedPort : mapRegion}
-                  onSelectRegion={(regionId) => {
-                    setMapRegion(regionId);
-                    if (selectedPort !== 'all') {
-                      setSelectedPort(regionId);
-                    }
-                  }}
-                  onFilterByRegion={(regionId) => {
-                    setMapRegion(regionId);
-                    handleSelectPortTours(regionId);
-                  }}
-                  onSelectTour={handleOpenTourDetail}
-                  onOpenPortsPage={() => handleNavigate('ports')}
-                  compactMode
-                />
-              </React.Suspense>
+                </React.Suspense>
+              </NearViewport>
             </section>
 
             {/* Custom Combos, Nightlife & Hospitality Band */}
@@ -797,13 +779,15 @@ export default function App() {
                     Want to pair Dunn’s River Falls + Blue Hole, ATV + Bamboo Rafting, or Jet Car +
                     Rick’s Café? Build any combo and inquire for bundled pricing.
                   </p>
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="auto"
                     type="button"
                     onClick={() => handleNavigate('charters')}
                     className="text-xs font-bold text-[#f4cf24] hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Build Your Custom Combo</span>
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="space-y-2.5">
@@ -813,7 +797,9 @@ export default function App() {
                     Pair Mystic Luminous Lagoon ({formatPrice(75)} pp) with Montego Bay Hip Strip,
                     Pier 1, or Rick’s Café sunset nightlife with a dedicated standby driver.
                   </p>
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="auto"
                     type="button"
                     onClick={() => {
                       setConciergeTourPrefill('Jamaica Nightlife & VIP Transfers');
@@ -822,7 +808,7 @@ export default function App() {
                     className="text-xs font-bold text-[#e0d75d] hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Inquire About Nightlife</span>
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="space-y-2.5">
@@ -845,18 +831,26 @@ export default function App() {
               </div>
             </section>
 
-            <FaqSection target={faqTarget} clearTarget={() => setFaqTarget(undefined)}
+            <FaqSection
+              target={faqTarget}
+              clearTarget={() => setFaqTarget(undefined)}
               onOpenConcierge={() => {
                 setConciergeTourPrefill(undefined);
                 setConciergeOpen(true);
               }}
               onOpenPolicies={handleOpenPolicy}
             />
-          </>
+          </div>
         )}
 
         {activeScreen === 'detail' && selectedTour && (
-          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading excursion...</div>}>
+          <React.Suspense
+            fallback={
+              <div className="min-h-[40vh]" role="status">
+                Loading excursion...
+              </div>
+            }
+          >
             <ExcursionDetailScreen
               key={selectedTour.id}
               tour={selectedTour}
@@ -873,8 +867,16 @@ export default function App() {
         )}
 
         {activeScreen === 'ports' && (
-          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading ports guide...</div>}>
-            <PortsHubScreen target={portTarget} clearTarget={() => setPortTarget(undefined)}
+          <React.Suspense
+            fallback={
+              <div className="min-h-[40vh]" role="status">
+                Loading ports guide...
+              </div>
+            }
+          >
+            <PortsHubScreen
+              target={portTarget}
+              clearTarget={() => setPortTarget(undefined)}
               onSelectPortTours={handleSelectPortTours}
               onSelectTour={handleOpenTourDetail}
             />
@@ -882,15 +884,30 @@ export default function App() {
         )}
 
         {activeScreen === 'charters' && (
-          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading charters...</div>}>
+          <React.Suspense
+            fallback={
+              <div className="min-h-[40vh]" role="status">
+                Loading charters...
+              </div>
+            }
+          >
             <PrivateChartersScreen
-              onSubmitInquiry={(inquiry) => { setCharters((prev) => [inquiry, ...prev]); forwardInquiry(inquiry); }}
+              onSubmitInquiry={(inquiry) => {
+                setCharters((prev) => [inquiry, ...prev]);
+                forwardInquiry(inquiry);
+              }}
             />
           </React.Suspense>
         )}
 
         {activeScreen === 'bookings' && (
-          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading bookings...</div>}>
+          <React.Suspense
+            fallback={
+              <div className="min-h-[40vh]" role="status">
+                Loading bookings...
+              </div>
+            }
+          >
             <BookingsScreen
               bookings={bookings}
               charters={charters}
@@ -903,7 +920,13 @@ export default function App() {
         )}
 
         {activeScreen === 'policies' && (
-          <React.Suspense fallback={<div className="min-h-[40vh]" role="status">Loading policies...</div>}>
+          <React.Suspense
+            fallback={
+              <div className="min-h-[40vh]" role="status">
+                Loading policies...
+              </div>
+            }
+          >
             <PoliciesScreen
               key={activePolicySection}
               initialSection={activePolicySection}
@@ -918,11 +941,12 @@ export default function App() {
 
       {/* Official Poster Lightbox Modal */}
       {posterOpen && (
-        <OverlayPanel variant="poster" title="Official Prezzi Tours Excursions Poster" onClose={() => setPosterOpen(false)}>
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="pt-poster-body"
-          >
+        <OverlayPanel
+          variant="poster"
+          title="Official Prezzi Tours Excursions Poster"
+          onClose={() => setPosterOpen(false)}
+        >
+          <div onClick={(e) => e.stopPropagation()} className="pt-poster-body">
             <div className="pt-heading">
               <span className="text-sm font-bold">Prezzi Tours · Excursions</span>
               <PanelClose label="Close flyer preview" />
@@ -941,7 +965,10 @@ export default function App() {
           <CheckoutDrawer
             selection={checkoutSelection}
             onClose={() => setCheckoutSelection(null)}
-            onConfirmBooking={(booking) => { setBookings((prev) => [booking, ...prev]); forwardInquiry(booking); }}
+            onConfirmBooking={(booking) => {
+              setBookings((prev) => [booking, ...prev]);
+              forwardInquiry(booking);
+            }}
             onViewBookings={() => handleNavigate('bookings')}
           />
         </React.Suspense>
@@ -1003,11 +1030,16 @@ async function forwardInquiry(record: object) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetch('/api/bookings', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true,
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        keepalive: true,
       });
       if (response.ok) return;
       if (response.status < 500) break;
-    } catch { /* Retry with the same ID to avoid duplicate records. */ }
+    } catch {
+      /* Retry with the same ID to avoid duplicate records. */
+    }
   }
   console.warn('Booking saved locally but delivery to Prezzi Tours could not be verified.');
 }
