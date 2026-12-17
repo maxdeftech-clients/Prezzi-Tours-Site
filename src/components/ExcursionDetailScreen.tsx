@@ -3,7 +3,6 @@ import { Label } from "./ui/label";
 import { Input, Select } from "./ui/input";
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   Calendar,
   Check,
   Clock,
@@ -212,7 +211,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
           onClick={onBack}
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#00843d] hover:text-[#063b21] mb-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] rounded-md px-1 -ml-1"
         >
-          <ArrowLeft className="w-4 h-4" />
+
           <span>Back to All Activities</span>
         </button>
 
@@ -709,8 +708,8 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   onClick={handleReserve}
                   className={`w-full py-3 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2 ${
                     tour.pricingType === 'fixed'
-                      ? 'text-white bg-[#00843d] hover:bg-[#006e32]'
-                      : 'text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b]'
+                      ? 'prezzi-primary'
+                      : 'prezzi-secondary'
                   }`}
                 >
                   {tour.pricingType === 'fixed' ? 'Reserve Excursion' : 'Request Price Quote'}
@@ -752,7 +751,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
         <button
           type="button"
           onClick={handleReserve}
-          className="px-5 py-2.5 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+          className="px-5 py-2.5 text-sm font-bold prezzi-primary rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
         >
           {tour.pricingType === 'fixed' ? 'Reserve Now' : 'Inquire Price'}
         </button>

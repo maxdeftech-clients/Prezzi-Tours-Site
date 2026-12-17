@@ -213,8 +213,8 @@ export const TourCard: React.FC<TourCardProps> = ({
               onClick={() => onQuickBook(tour)}
               className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors shadow-emerald-low whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
                 tour.pricingType === 'fixed'
-                  ? 'text-white bg-[#00843d] hover:bg-[#006e32]'
-                  : 'text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b]'
+                  ? 'prezzi-primary'
+                  : 'prezzi-secondary'
               }`}
             >
               {tour.pricingType === 'fixed' ? 'Book Now' : 'Inquire Price'}

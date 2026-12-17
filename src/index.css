@@ -115,27 +115,7 @@
   font-family: var(--font-sans);
 }
 
-/* A quiet island atmosphere shared by every screen. Static gradients avoid
-   continuous painting and stay light on mobile GPUs. */
-.island-site-canvas {
-  background-color: #f8faef;
-  background-image:
-    radial-gradient(ellipse 85% 420px at 0% 420px, #bce8c5a6 0%, transparent 80%),
-    radial-gradient(ellipse 75% 480px at 100% 760px, #e8ee9aa6 0%, transparent 80%),
-    radial-gradient(ellipse 80% 440px at 5% 1250px, #ccead8a6 0%, transparent 80%),
-    radial-gradient(ellipse 70% 420px at 100% 1650px, #f8e58c80 0%, transparent 80%);
-  background-size: 100% 2400px;
-  background-repeat: repeat-y;
-}
-@media (max-width: 600px) {
-  .island-site-canvas {
-    background-image:
-      radial-gradient(ellipse 125% 350px at 0% 420px, #c0e9cda6 0%, transparent 80%),
-      radial-gradient(ellipse 110% 400px at 100% 800px, #e4eea3a6 0%, transparent 80%),
-      radial-gradient(ellipse 120% 380px at 0% 1300px, #d0ead9a6 0%, transparent 80%),
-      radial-gradient(ellipse 110% 360px at 100% 1700px, #f7e69c80 0%, transparent 80%);
-  }
-}
+.island-site-canvas {background:#fbfaf6}
 .centered-island-footer { margin-top: 50px; padding: 58px 32px 30px; background: linear-gradient(135deg,#e7efe4b0,#f6efdbaa 55%,#dcece5a0); border-top: 0; color: #063b21; }
 .centered-footer-inner { max-width: 1120px; margin: auto; }
 .centered-footer-logo { display: block; margin: 0 auto 35px; cursor: pointer; }
@@ -149,16 +129,40 @@
 .centered-footer-bottom a { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #007b35; }
 .centered-island-footer :is(button,a):focus-visible { outline: 2px solid #159447; outline-offset: 6px; border-radius: 6px; }
 @media(max-width:600px) { .centered-island-footer { padding: 40px 24px 28px; margin-top: 24px; } .centered-footer-logo img { width: 135px; height: 115px; } .centered-footer-links { gap: 17px 22px; margin-bottom: 30px; } .centered-footer-links button { font-size: 12px; } .centered-footer-bottom { flex-direction: column-reverse; text-align: center; gap: 20px; } }
-/* Fade both ends of each 2400px wash to the same canvas colour. */
-.island-site-canvas { background-size: 100% 2400px; }
-.centered-island-footer { background: radial-gradient(ellipse at 50% 100%,#e3ead8a0,transparent 75%); }
-.island-field-glow { min-width: 0; width: 100%; }
-.island-form-control { box-shadow: 0 1px 2px #151a1610, 0 0 0 1px #dfe6d8; font-family: inherit; }
-:is(form button[type=submit],button[form='checkout-form']) { position: relative; overflow: hidden; border-radius: 12px; background: linear-gradient(145deg,#00843d,#005b2b); color: #fffef7; box-shadow: inset 0 1px 0 #ffffff45,0 3px 9px #063b2112; transition: box-shadow .3s,transform .3s; }
-:is(form button[type=submit],button[form='checkout-form'])::after { content:''; position:absolute; inset:auto 12% 0; height:2px; background:linear-gradient(90deg,transparent,#dfc578,transparent); opacity:0; transition:opacity .4s; }
-:is(form button[type=submit],button[form='checkout-form']):hover::after { opacity:1; }
-:is(form button[type=submit],button[form='checkout-form']):hover { box-shadow:inset 0 1px 0 #ffffff45,0 5px 15px #063b2120; }
-@media(prefers-reduced-motion:reduce){.island-field-glow,.island-form-control,form button {transition:none!important;}}
+
+:root {
+  --pt-ink:#124636;
+  --pt-hover:#0a362a;
+  --pt-radius:9px;
+}
+.prezzi-field {display:block;min-width:0;width:100%;padding:2px}
+.prezzi-field .island-form-control {
+  background:#fffefa;
+  border-radius:var(--pt-radius);
+  box-shadow:0 0 0 1px #cad4cc;
+  font-family:inherit;
+}
+.prezzi-field .island-form-control:focus-visible {
+  box-shadow:0 0 0 2px var(--pt-ink);
+}
+.prezzi-primary,.prezzi-secondary,.prezzi-filter {
+  border-radius:var(--pt-radius);
+  font-weight:600;
+  box-shadow:none;
+  transition:background-color .16s,color .16s;
+}
+.prezzi-primary,.prezzi-filter[aria-pressed=true] {
+  color:#fffefa;
+  background:var(--pt-ink);
+}
+.prezzi-primary:hover,.prezzi-filter[aria-pressed=true]:hover {background:var(--pt-hover)}
+.prezzi-secondary {
+  color:#342e1b;
+  background:#f1d789;
+}
+.prezzi-secondary:hover {background:#e6c66d}
+.prezzi-filter[aria-pressed=false] {background:#fffefa;color:var(--pt-ink);border:1px solid #ced8cf}
+.prezzi-filter[aria-pressed=false]:hover {background:#edf3ee}
 /* Native date segments and picker remain inside the available field width. */
 .island-form-control[type='date'] { display: block; min-width: 0; max-width: 100%; }
 .island-form-control[type='date']::-webkit-date-and-time-value { text-align: left; }

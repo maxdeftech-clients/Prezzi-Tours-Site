@@ -1,11 +1,7 @@
 import { OptimizedImage } from "./OptimizedImage";
 import { useState } from "react";
 import { Phone, MapPin, FileCheck2, MessageCircle } from "lucide-react";
-import {
-  IconBrandInstagram,
-  IconBrandTiktok,
-  IconBrandWhatsapp,
-} from "@tabler/icons-react";
+import { Camera, Clapperboard } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "./ui/button";
 import { ImageLightboxModal } from "./ImageLightboxModal";
@@ -133,7 +129,7 @@ export function AboutScreen({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <IconBrandWhatsapp />
+            <MessageCircle />
             <span>
               <small>WHATSAPP</small>Plan your trip with us
             </span>
@@ -143,7 +139,7 @@ export function AboutScreen({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <IconBrandInstagram />
+            <Camera />
             <span>
               <small>INSTAGRAM</small>@prezzitours
             </span>
@@ -153,7 +149,7 @@ export function AboutScreen({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <IconBrandTiktok />
+            <Clapperboard />
             <span>
               <small>TIKTOK</small>@prezzitourss
             </span>

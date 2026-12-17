@@ -9,9 +9,6 @@ import { ScrollMemoryGrid } from "./ScrollMemoryGrid";
 import React from "react";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
   Clock3,
   Heart,
   MapPin,
@@ -19,7 +16,7 @@ import {
   Palmtree,
   Route,
   Ship,
-  Sparkles,
+  Compass,
   Sun,
   Waves,
 } from "lucide-react";
@@ -92,7 +89,7 @@ const collections = [
   {
     id: "adventure",
     label: "Chase a thrill",
-    icon: Sparkles,
+    icon: Compass,
     tours: ["atv-adventure", "jet-car-jamaica", "mystic-mountain"],
   },
 ];
@@ -235,7 +232,7 @@ export function LandingPage({
                 Find your kind of Jamaica
               </Button>
               <button className="island-text-link" onClick={onOpenConcierge}>
-                Or, let’s dream up your day <ArrowRight size={14} />
+                Or, let’s dream up your day
               </button>
             </Reveal>
             <Reveal delay={0.32}>
@@ -312,7 +309,7 @@ export function LandingPage({
             </div>
           </div>
           <button className="hero-scroll" onClick={scrollToExperiences}>
-            Your next favourite memory <ArrowDown size={15} />
+            Explore our tours
           </button>
         </section>
 
@@ -324,7 +321,7 @@ export function LandingPage({
         >
           <Reveal>
             <div className="intro-label">
-              <span className="tiny-sun">✳</span> THE PREZZI WAY
+              <Sun size={16} aria-hidden="true" /> THE PREZZI WAY
             </div>
             <h2>
               A warm welcome.
@@ -444,10 +441,7 @@ export function LandingPage({
                                 <span> / adult</span>
                               </>
                             ) : (
-                              <>
-                                <strong>Your day, your quote</strong>
-                                <ArrowRight size={16} />
-                              </>
+                              <strong>Your day, your quote</strong>
                             )}
                           </div>
                         </div>
@@ -465,7 +459,7 @@ export function LandingPage({
               variant="outline"
               onClick={() => onNavigate("excursions")}
             >
-              See every experience <ArrowRight />
+              See every experience
             </Button>
           </div>
         </section>
@@ -496,7 +490,7 @@ export function LandingPage({
               More good company.
             </span>
             <span className="story-heart" aria-hidden="true">
-              ♡
+              <Heart size={34} strokeWidth={1.5} />
             </span>
           </ScrollStoryCollage>
           <Reveal className="story-copy">
@@ -584,7 +578,6 @@ export function LandingPage({
                 <p>{text}</p>
                 <button className="island-text-link" onClick={onClick}>
                   {action}
-                  <ArrowRight size={14} />
                 </button>
               </Reveal>
             ))}

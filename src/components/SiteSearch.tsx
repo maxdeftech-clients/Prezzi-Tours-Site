@@ -1,5 +1,16 @@
+import { Input } from "./ui/input";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogTitle,
+  DialogPortal,
+  DialogOverlay,
+} from "./ui/dialog";
+import { Content } from "@radix-ui/react-dialog";
+import { PanelClose } from "./ui/overlay-panel";
+import { Button } from "./ui/button";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   TOURS,
   PORT_HUBS,
@@ -117,7 +128,9 @@ const index = [
   ),
 ];
 export function SiteSearch({ actions }: { actions: SearchActions }) {
-  const dialog = useRef<HTMLDialogElement>(null),
+  const navigating = useRef(false);
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDivElement>(null),
     input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(""),
     [cursor, setCursor] = useState(0);
@@ -134,10 +147,10 @@ export function SiteSearch({ actions }: { actions: SearchActions }) {
         .sort((a, b) => score(b.title) - score(a.title))
     : index.slice(0, 6);
   function show() {
+    navigating.current = false;
     setCursor(0);
     setQuery("");
-    dialog.current?.showModal();
-    input.current?.focus();
+    setOpen(true);
     dialog.current?.querySelector("ul")?.scrollTo(0, 0);
   }
   useEffect(() => {
@@ -156,101 +169,113 @@ export function SiteSearch({ actions }: { actions: SearchActions }) {
   }, []);
   function choose(i: number) {
     if (!hits[i]) return;
-    dialog.current?.close();
+    setOpen(false);
+    navigating.current = true;
     hits[i].run(actions);
   }
   return (
-    <>
-      <button
-        type="button"
-        className="search-site"
-        title="Search site (⌘/Ctrl K)"
-        aria-label="Search site"
-        onClick={show}
-      >
-        <Search size={18} />
-      </button>
-      <dialog
-        className="island-search"
-        aria-label="Search Prezzi Tours"
-        ref={dialog}
-        onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
-        }}
-      >
-        <div>
-          <form
-            onSubmit={(e) => {
+    <Dialog open={open} onOpenChange={(v) => (v ? show() : setOpen(false))}>
+      <DialogTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="search-site"
+          title="Search site (⌘/Ctrl K)"
+          aria-label="Search site"
+        >
+          <Search size={18} />
+        </Button>
+      </DialogTrigger>
+      <DialogPortal>
+        <DialogOverlay />
+        <Content
+          className="island-search"
+          aria-describedby={undefined}
+          ref={dialog}
+          onCloseAutoFocus={(e) => {
+            if (navigating.current) {
               e.preventDefault();
-              choose(cursor);
-            }}
-          >
-            <Search size={21} />
-            <input
-              ref={input}
-              placeholder="Search Prezzi Tours"
-              aria-label="Search Prezzi Tours"
-              role="combobox"
-              aria-autocomplete="list"
-              aria-expanded="true"
-              aria-controls="site-results"
-              aria-activedescendant={
-                hits.length ? "result-" + cursor : undefined
-              }
-              value={query}
-              maxLength={120}
-              onChange={(e) => {
-                setCursor(0);
-                setQuery(e.target.value);
-                dialog.current?.querySelector("ul")?.scrollTo(0, 0);
-              }}
-              onKeyDown={(e) => {
-                if (!hits.length || !["ArrowDown", "ArrowUp"].includes(e.key))
-                  return;
-                e.preventDefault();
-                const next =
-                  (cursor + (e.key === "ArrowDown" ? 1 : -1) + hits.length) %
-                  hits.length;
-                setCursor(next);
+              if (
+                !document.querySelector('[role="dialog"]:not(.island-search)')
+              )
                 document
-                  .getElementById("result-" + next)
-                  ?.scrollIntoView({ block: "nearest" });
+                  .getElementById("main-content")
+                  ?.focus({ preventScroll: true });
+            }
+          }}
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            input.current?.focus();
+          }}
+        >
+          <DialogTitle className="sr-only">Search Prezzi Tours</DialogTitle>
+          <div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                choose(cursor);
               }}
-            />
-            <button
-              type="button"
-              aria-label="Close search"
-              onClick={() => dialog.current?.close()}
             >
-              <X size={20} />
-            </button>
-          </form>
-          <p role="status">
-            {term
-              ? hits.length
-                ? hits.length + " results"
-                : "No matches. Try a destination or activity."
-              : "Quick links"}
-          </p>
-          <ul role="listbox" id="site-results" aria-label="Search results">
-            {hits.map(({ title, group }, i) => (
-              <li
-                key={group + title}
-                id={"result-" + i}
-                role="option"
-                aria-selected={i === cursor}
-                onClick={() => choose(i)}
-              >
-                <span>
-                  <small>{group}</small>
-                  {title}
-                </span>
-                <ArrowUpRight size={16} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </dialog>
-    </>
+              <Search size={21} />
+              <Input unstyled
+                ref={input}
+                placeholder="Search Prezzi Tours"
+                aria-label="Search Prezzi Tours"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="true"
+                aria-controls="site-results"
+                aria-activedescendant={
+                  hits.length ? "result-" + cursor : undefined
+                }
+                value={query}
+                maxLength={120}
+                onChange={(e) => {
+                  setCursor(0);
+                  setQuery(e.target.value);
+                  dialog.current?.querySelector("ul")?.scrollTo(0, 0);
+                }}
+                onKeyDown={(e) => {
+                  if (!hits.length || !["ArrowDown", "ArrowUp"].includes(e.key))
+                    return;
+                  e.preventDefault();
+                  const next =
+                    (cursor + (e.key === "ArrowDown" ? 1 : -1) + hits.length) %
+                    hits.length;
+                  setCursor(next);
+                  document
+                    .getElementById("result-" + next)
+                    ?.scrollIntoView({ block: "nearest" });
+                }}
+              />
+              <PanelClose label="Close search" />
+            </form>
+            <p role="status">
+              {term
+                ? hits.length
+                  ? hits.length + " results"
+                  : "No matches. Try a destination or activity."
+                : "Quick links"}
+            </p>
+            <ul role="listbox" id="site-results" aria-label="Search results">
+              {hits.map(({ title, group }, i) => (
+                <li
+                  key={group + title}
+                  id={"result-" + i}
+                  role="option"
+                  aria-selected={i === cursor}
+                  onClick={() => choose(i)}
+                >
+                  <span>
+                    <small>{group}</small>
+                    {title}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Content>
+      </DialogPortal>
+    </Dialog>
   );
 }

@@ -174,7 +174,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
           <button
             type="button"
             onClick={onExploreExcursions}
-            className="px-5 py-2.5 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg cursor-pointer"
+            className="px-5 py-2.5 text-sm font-bold prezzi-primary rounded-lg cursor-pointer"
           >
             Explore Activities
           </button>

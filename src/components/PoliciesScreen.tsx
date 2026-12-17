@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, MessageCircle, ShieldCheck } from 'lucide-react';
+import { MessageCircle, ShieldCheck } from 'lucide-react';
 import { TOUR_POLICIES } from '../data/policiesData';
 import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164 } from '../data/toursData';
 import { PolicySectionId } from '../types/tours';
@@ -25,7 +25,7 @@ export const PoliciesScreen: React.FC<PoliciesScreenProps> = ({
           onClick={onBack}
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#00843d] hover:text-[#063b21] mb-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] rounded-md px-1 -ml-1"
         >
-          <ArrowLeft className="w-4 h-4" />
+
           <span>Back to Excursions</span>
         </button>
 
@@ -60,7 +60,7 @@ export const PoliciesScreen: React.FC<PoliciesScreenProps> = ({
                   onClick={() => setActiveId(doc.id)}
                   className={`w-full text-left px-4 py-3 rounded-xl transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                     isSelected
-                      ? 'bg-[#00843d] text-white font-bold'
+                      ? 'bg-[var(--pt-ink)] text-white font-bold'
                       : 'text-[#151a16] hover:bg-[#edf5e8] font-medium'
                   }`}
                 >
@@ -85,7 +85,7 @@ export const PoliciesScreen: React.FC<PoliciesScreenProps> = ({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 text-xs font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 px-4 text-xs font-bold prezzi-secondary rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp {WHATSAPP_NUMBER_DISPLAY}</span>

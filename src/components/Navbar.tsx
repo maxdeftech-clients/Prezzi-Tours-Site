@@ -2,7 +2,7 @@ import { SiteSearch, type SearchActions } from "./SiteSearch";
 import { UserButton, useAuth } from "@clerk/react";
 import { OptimizedImage } from "./OptimizedImage";
 import React, { useState } from "react";
-import { ArrowUpRight, Menu, Palmtree } from "lucide-react";
+import { Menu, Palmtree } from "lucide-react";
 import { ScreenView } from "../types/tours";
 import { Button } from "./ui/button";
 import {

@@ -6,9 +6,6 @@ import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import {
   Anchor,
-  ArrowRight,
-  ChevronDown,
-  ChevronUp,
   Clock,
   Compass,
   Globe,
@@ -472,7 +469,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className =
-            'mt-1 px-2.5 py-1 text-[11px] font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-md cursor-pointer inline-block';
+            'mt-1 px-2.5 py-1 text-[11px] font-bold prezzi-primary rounded-md cursor-pointer inline-block';
           btn.textContent = 'View Excursion Details';
           btn.onclick = () => {
             onSelectTourRef.current?.(linkedTour);
@@ -583,7 +580,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
                   onClick={() => handleSelectRegionTab(region.id)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] ${
                     isActive
-                      ? 'bg-[#00843d] text-white shadow-emerald-low'
+                      ? 'bg-[var(--pt-ink)] text-white shadow-emerald-low'
                       : 'bg-white text-[#151a16] border border-[#cfe0ca] hover:border-[#00843d]/40'
                   }`}
                 >
@@ -610,7 +607,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
                 onClick={() => setBaseLayer('street')}
                 className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   baseLayer === 'street'
-                    ? 'bg-[#00843d] text-white'
+                    ? 'bg-[var(--pt-ink)] text-white'
                     : 'text-[#3f5445] hover:bg-[#edf5e8]'
                 }`}
               >
@@ -621,7 +618,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
                 onClick={() => setBaseLayer('satellite')}
                 className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   baseLayer === 'satellite'
-                    ? 'bg-[#00843d] text-white'
+                    ? 'bg-[var(--pt-ink)] text-white'
                     : 'text-[#3f5445] hover:bg-[#edf5e8]'
                 }`}
               >
@@ -640,11 +637,7 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
                   <Info className="w-3.5 h-3.5 text-[#00843d]" />
                   <span>Map Key</span>
                 </span>
-                {legendExpanded ? (
-                  <ChevronDown className="w-3.5 h-3.5 text-[#505b52]" />
-                ) : (
-                  <ChevronUp className="w-3.5 h-3.5 text-[#505b52]" />
-                )}
+                <span>{legendExpanded ? 'Hide' : 'Show'}</span>
               </button>
 
               {legendExpanded && (
@@ -763,7 +756,6 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
                           className="px-2.5 py-1 text-xs font-semibold text-[#00843d] hover:bg-[#e0f2d9] rounded-md inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >
                           <span>Tour</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (
                         <MapPin className="w-4 h-4 text-[#169447] shrink-0" />
@@ -781,10 +773,9 @@ export const JamaicaPickupMap: React.FC<JamaicaPickupMapProps> = ({
               <button
                 type="button"
                 onClick={() => onFilterByRegion(selectedRegion)}
-                className="flex-1 py-2.5 px-4 text-xs font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                className="flex-1 py-2.5 px-4 text-xs font-bold prezzi-secondary rounded-lg transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <span>Show {activeMapRegion.shortLabel} Tours ({matchingTours.length})</span>
-                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
             {compactMode && onOpenPortsPage && (

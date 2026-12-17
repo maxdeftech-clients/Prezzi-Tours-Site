@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Anchor, ArrowRight, Clock, MapPin, ShieldCheck } from 'lucide-react';
+import { Anchor, Clock, MapPin, ShieldCheck } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { PORT_HUBS, TOURS } from '../data/toursData';
 import { PortId, Tour } from '../types/tours';
@@ -142,14 +142,13 @@ export const PortsHubScreen: React.FC<PortsHubScreenProps> = ({
                         : 'Inquire for Price'}
                     </span>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#f4cf24] shrink-0" />
                 </button>
               ))}
             </div>
             <button
               type="button"
               onClick={() => onSelectPortTours(activeHub.id)}
-              className="w-full py-2.5 px-4 text-sm font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 text-sm font-bold prezzi-secondary rounded-lg transition-colors cursor-pointer"
             >
               Filter All {activeHub.name} Excursions
             </button>

@@ -1,12 +1,8 @@
+import { Input, Select } from "./ui/input";
+import { Button } from "./ui/button";
+import { Label } from "./ui/label";
 import { useRef, useState, type FormEvent } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  Phone,
-  Pencil,
-} from "lucide-react";
-import { IconBrandWhatsapp } from "@tabler/icons-react";
+import { ChevronDown, Phone, Pencil, MessageCircle } from "lucide-react";
 import { PORT_HUBS, TOURS, WHATSAPP_NUMBER_E164 } from "../data/toursData";
 import {
   Dialog,
@@ -45,17 +41,17 @@ function Choice({
   change: (v: string) => void;
 }) {
   return (
-    <label>
+    <Label>
       {label}
       <span className="trip-choice">
-        <select value={value} onChange={(e) => change(e.target.value)}>
+        <Select value={value} onChange={(e) => change(e.target.value)}>
           {options.map((option) => (
             <option key={option}>{option}</option>
           ))}
-        </select>
+        </Select>
         <ChevronDown size={16} />
       </span>
-    </label>
+    </Label>
   );
 }
 export const ConciergeModal = ({
@@ -143,7 +139,7 @@ export const ConciergeModal = ({
             <DialogDescription>
               {review
                 ? "Open WhatsApp and tap Send to reach Prezzi Tours."
-                : "Tell our team what you have in mind. You’ll review your message before opening WhatsApp."}
+                : "Share your plans, then review your message before opening WhatsApp."}
             </DialogDescription>
             {review ? (
               <div className="trip-review">
@@ -161,9 +157,8 @@ export const ConciergeModal = ({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <IconBrandWhatsapp size={20} />
+                  <MessageCircle size={20} />
                   Continue to WhatsApp
-                  <ArrowUpRight size={18} />
                 </a>
               </div>
             ) : (
@@ -190,9 +185,9 @@ export const ConciergeModal = ({
                     )}
                   />
                 </div>
-                <label>
+                <Label>
                   WhatsApp number
-                  <input
+                  <Input
                     type="tel"
                     autoComplete="tel"
                     required
@@ -202,14 +197,14 @@ export const ConciergeModal = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                   />
-                </label>
-                <label>
+                </Label>
+                <Label>
                   Message
                   <Textarea
                     rows={2}
                     required
                     maxLength={1200}
-                    placeholder="When are you visiting, where are you staying and how many people are coming?"
+                    placeholder="Travel dates, hotel or ship, and group size"
                     value={details}
                     onChange={(e) => {
                       e.currentTarget.setCustomValidity(
@@ -218,10 +213,10 @@ export const ConciergeModal = ({
                       setDetails(e.target.value);
                     }}
                   />
-                </label>
-                <button className="trip-next" type="submit">
-                  Review message <ArrowRight size={18} />
-                </button>
+                </Label>
+                <Button className="trip-next h-auto" type="submit">
+                  Review message
+                </Button>
               </form>
             )}
             <footer>
@@ -230,8 +225,8 @@ export const ConciergeModal = ({
                 {displayPhone}
               </a>
               <a href={url} target="_blank" rel="noopener noreferrer">
-                <IconBrandWhatsapp size={18} />
-                Chat directly <ArrowUpRight size={14} />
+                <MessageCircle size={18} />
+                Chat directly
               </a>
             </footer>
           </section>

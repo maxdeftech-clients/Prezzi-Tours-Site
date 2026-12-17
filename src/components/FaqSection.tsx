@@ -79,7 +79,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             <button
               type="button"
               onClick={onOpenConcierge}
-              className="px-4 py-2.5 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2"
+              className="px-4 py-2.5 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Ask Prezzitours Concierge</span>

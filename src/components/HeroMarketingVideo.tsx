@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  ArrowRight,
   Maximize2,
   Mic,
   Pause,
@@ -337,7 +336,6 @@ export const HeroMarketingVideo: React.FC<HeroMarketingVideoProps> = ({ onSelect
                 className="self-start px-2.5 py-1.5 rounded-md bg-white/95 hover:bg-white text-[11px] font-bold text-[#063b21] inline-flex items-center gap-1 shadow-sm cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 <span>Explore</span>
-                <ArrowRight className="w-3 h-3" />
               </button>
             )}
           </motion.div>

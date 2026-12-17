@@ -1,14 +1,15 @@
+import { Input, Select, Textarea } from "./components/ui/input";
+import { Button } from "./components/ui/button";
+import { Label } from "./components/ui/label";
 import "./admin.css";
 import { UserButton, useAuth } from "@clerk/react";
 import Auth from "./Auth";
 import { useEffect, useState } from "react";
 import {
   RefreshCw,
-  ArrowUpRight,
   ChevronRight,
   ChevronLeft,
   Search,
-  ArrowUpDown,
   CalendarDays,
 } from "lucide-react";
 import {
@@ -268,9 +269,7 @@ export function Dashboard({
               </button>
             ))}
           </nav>
-          <a href="/">
-            View site <ArrowUpRight size={15} />
-          </a>
+          <a href="/">View site</a>
           {account}
         </div>
       </header>
@@ -341,9 +340,7 @@ export function Dashboard({
                     <button key={label} onClick={() => drill(target)}>
                       <span>{label}</span>
                       <strong>{n}</strong>
-                      <small>
-                        {detail} <ChevronRight size={13} />
-                      </small>
+                      <small>{detail}</small>
                     </button>
                   ))}
                 </section>
@@ -491,7 +488,11 @@ export function Dashboard({
                             }}
                           >
                             {s}
-                            <ArrowUpDown size={12} />
+                            {sort === s && (
+                              <span className="sort-direction">
+                                {reverse !== (s === "Amount") ? "Desc" : "Asc"}
+                              </span>
+                            )}
                           </button>
                         </TableHead>
                       ))}
@@ -536,7 +537,7 @@ export function Dashboard({
                           <b>{money(x.amount)}</b>
                         </TableCell>
                         <TableCell>
-                          <ChevronRight size={15} />
+                          <span className="open-booking">View</span>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -673,17 +674,17 @@ function Editor({
             }
           }}
         >
-          <label>
+          <Label>
             Status
-            <select value={status} onChange={(e) => choose(e.target.value)}>
+            <Select value={status} onChange={(e) => choose(e.target.value)}>
               {statuses.map((s) => (
                 <option key={s}>{s}</option>
               ))}
-            </select>
-          </label>
-          <label>
+            </Select>
+          </Label>
+          <Label>
             Prezzi quote (USD)
-            <input
+            <Input
               type="number"
               min="0"
               max="9999999"
@@ -692,20 +693,20 @@ function Editor({
               required={["Quoted", "Confirmed", "Completed"].includes(status)}
               defaultValue={x.amount ?? ""}
             />
-          </label>
-          <label>
+          </Label>
+          <Label>
             Internal notes
-            <textarea
+            <Textarea
               rows={5}
               name="internal"
               defaultValue={x.internal}
               maxLength={3000}
             />
-          </label>
+          </Label>
           {error && <p role="alert">{error}</p>}
-          <button className="cta" disabled={busy}>
+          <Button type="submit" className="cta h-auto" disabled={busy}>
             Save changes
-          </button>
+          </Button>
           <p>Contact the guest separately to share a quote or confirmation.</p>
         </form>
       </SheetContent>

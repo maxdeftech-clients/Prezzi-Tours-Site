@@ -1,3 +1,4 @@
+import { OverlayPanel, PanelClose } from "./ui/overlay-panel";
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
@@ -6,7 +7,6 @@ import {
   FileText,
   MessageCircle,
   Share2,
-  X,
 } from 'lucide-react';
 import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164 } from '../data/toursData';
 import { generatePrezziPdfBlob, TripPdfDocumentData } from '../utils/pdfGenerator';
@@ -109,19 +109,13 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
   )}`;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`PDF Preview — ${data.headline}`}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-xs"
-    >
+    <OverlayPanel variant="document" title={`PDF Preview — ${data.headline}`} onClose={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[92vh] bg-[#fbfaf6] rounded-2xl border border-[#00843d]/20 shadow-emerald-high flex flex-col overflow-hidden"
+        className="pt-document-body"
       >
         {/* Top Modal Header */}
-        <div className="px-5 py-4 bg-white border-b border-[#00843d]/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="pt-heading flex-wrap">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-bold text-[#00843d]">
               <FileText className="w-4 h-4 shrink-0" />
@@ -169,14 +163,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
               </button>
             </div>
 
-            <button
-              type="button"
-              aria-label="Close PDF preview"
-              onClick={onClose}
-              className="w-9 h-9 rounded-lg border border-[#cfe0ca] bg-white hover:bg-[#edf5e8] flex items-center justify-center cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <PanelClose label="Close PDF preview" />
           </div>
         </div>
 
@@ -357,7 +344,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                 type="button"
                 onClick={triggerDownload}
                 disabled={!blobUrl}
-                className="px-4 py-2.5 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="px-4 py-2.5 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 {downloaded ? (
                   <Check className="w-4 h-4" />
@@ -388,7 +375,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                     `Downloaded ${generated?.filename || 'PDF'} — tap the attach icon in WhatsApp to send it.`
                   );
                 }}
-                className="px-4 py-2.5 text-xs font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2.5 text-xs font-bold prezzi-secondary rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Send PDF via WhatsApp</span>
@@ -397,6 +384,6 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
           </div>
         </div>
       </div>
-    </div>
+    </OverlayPanel>
   );
 };

@@ -1,5 +1,4 @@
 import { SignIn, SignUp } from "@clerk/react";
-import { ArrowLeft } from "lucide-react";
 import { OptimizedImage } from "./components/OptimizedImage";
 import "./auth.css";
 
@@ -8,7 +7,7 @@ export default function Auth({ admin = false }: { admin?: boolean }) {
   return (
     <main className="island-landing account-page">
       <a href="/" className="account-back island-text-link">
-        <ArrowLeft size={16} /> Back to Prezzi Tours
+Back to Prezzi Tours
       </a>
       <div className="account-layout">
         <section className="account-intro">

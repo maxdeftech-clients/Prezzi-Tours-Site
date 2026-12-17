@@ -1,3 +1,5 @@
+import { Check } from "lucide-react";
+import { OverlayPanel, PanelClose } from "./components/ui/overlay-panel";
 import { OptimizedImage } from "./components/OptimizedImage";
 import { AboutScreen } from "./components/AboutScreen";
 import { Label } from "./components/ui/label";
@@ -5,8 +7,6 @@ import { Input, Select } from "./components/ui/input";
 import { CenteredFooter } from "./components/CenteredFooter";
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeftRight,
-  ArrowRight,
   Calendar,
   FileImage,
   Film,
@@ -18,9 +18,7 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   Star,
-  X,
 } from 'lucide-react';
 import { useCurrency } from './context/CurrencyContext';
 import { FaqSection } from './components/FaqSection';
@@ -265,7 +263,7 @@ export default function App() {
         }}
       />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {activeScreen === "about" && <AboutScreen onNavigate={handleNavigate} />}
         {activeScreen === 'home' && (
           <LandingPage
@@ -315,16 +313,15 @@ export default function App() {
                           .getElementById('excursions-grid')
                           ?.scrollIntoView({ behavior: 'smooth' })
                       }
-                      className="px-6 py-3 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2"
+                      className="px-6 py-3 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d] focus-visible:ring-offset-2"
                     >
                       <span>Browse All {TOURS.length} Activities</span>
-                      <ArrowRight className="w-4 h-4" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleNavigate('charters')}
-                      className="px-5 py-3 text-sm font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg transition-colors cursor-pointer"
+                      className="px-5 py-3 text-sm font-bold prezzi-secondary rounded-lg transition-colors cursor-pointer"
                     >
                       Build a Custom Combo
                     </button>
@@ -350,7 +347,7 @@ export default function App() {
                       aria-pressed={currency === 'JMD'}
                       className="px-3.5 py-2 text-xs font-bold rounded-lg border border-[#00843d]/20 bg-white hover:bg-[#e0f2d9] text-[#151a16] inline-flex items-center gap-2 transition-colors shadow-emerald-low cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
                     >
-                      <ArrowLeftRight className="w-3.5 h-3.5 text-[#00843d]" />
+
                       <span>Currency:</span>
                       <span
                         className={currency === 'USD' ? 'text-[#00843d]' : 'text-[#657567]'}
@@ -607,7 +604,7 @@ export default function App() {
                           .getElementById('excursions-grid')
                           ?.scrollIntoView({ behavior: 'smooth' })
                       }
-                      className="w-full py-2.5 px-4 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-2.5 px-4 text-sm font-bold prezzi-primary rounded-lg transition-colors cursor-pointer"
                     >
                       Find Tours
                     </button>
@@ -686,13 +683,14 @@ export default function App() {
                       key={cat.id}
                       type="button"
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                      aria-pressed={active}
+                      className={`px-4 py-2 prezzi-filter text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-[#00843d] text-white shadow-emerald-low'
+                          ? 'bg-[var(--pt-ink)] text-white shadow-emerald-low'
                           : 'bg-white text-[#151a16] border border-[#cfe0ca] hover:border-[#00843d]/40'
                       }`}
                     >
-                      {active ? '✓ ' : ''}
+                      {active && <Check size={14} aria-hidden="true" className="inline-block mr-1" />}
                       {cat.label}
                     </button>
                   );
@@ -715,7 +713,7 @@ export default function App() {
                       setSelectedCategory('all');
                       setSelectedPort('all');
                     }}
-                    className="px-4 py-2 text-xs font-bold text-white bg-[#00843d] rounded-lg cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold prezzi-primary rounded-lg cursor-pointer"
                   >
                     Reset Filters
                   </button>
@@ -759,7 +757,6 @@ export default function App() {
                   className="text-xs font-bold text-[#00843d] hover:underline inline-flex items-center gap-1 self-start md:self-auto cursor-pointer"
                 >
                   <span>Full Ports &amp; Drive Times Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
@@ -795,7 +792,6 @@ export default function App() {
             <section className="max-w-[1280px] mx-auto px-4 md:px-8 py-12">
               <div className="p-8 md:p-10 rounded-3xl bg-[#063b21] text-white grid grid-cols-1 md:grid-cols-3 gap-8 shadow-emerald-mid">
                 <div className="space-y-2.5">
-                  <Sparkles className="w-6 h-6 text-[#f4cf24]" />
                   <h3 className="text-lg font-bold">Any Excursion Combos</h3>
                   <p className="text-sm text-[#e2f3ce] leading-relaxed">
                     Want to pair Dunn’s River Falls + Blue Hole, ATV + Bamboo Rafting, or Jet Car +
@@ -807,7 +803,6 @@ export default function App() {
                     className="text-xs font-bold text-[#f4cf24] hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Build Your Custom Combo</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -827,7 +822,6 @@ export default function App() {
                     className="text-xs font-bold text-[#e0d75d] hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Inquire About Nightlife</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -924,27 +918,14 @@ export default function App() {
 
       {/* Official Poster Lightbox Modal */}
       {posterOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Official Prezzitours Excursions Poster"
-          onClick={() => setPosterOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
-        >
+        <OverlayPanel variant="poster" title="Official Prezzi Tours Excursions Poster" onClose={() => setPosterOpen(false)}>
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-md w-full bg-white rounded-2xl overflow-hidden shadow-emerald-high"
+            className="pt-poster-body"
           >
-            <div className="px-4 py-3 bg-[#063b21] text-white flex items-center justify-between">
-              <span className="text-sm font-bold">Prezzitours Official Poster</span>
-              <button
-                type="button"
-                aria-label="Close flyer preview"
-                onClick={() => setPosterOpen(false)}
-                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
+            <div className="pt-heading">
+              <span className="text-sm font-bold">Prezzi Tours · Excursions</span>
+              <PanelClose label="Close flyer preview" />
             </div>
             <OptimizedImage
               src={POSTER_IMAGE_PATH}
@@ -952,7 +933,7 @@ export default function App() {
               className="w-full max-h-[80vh] object-contain bg-[#063b21]"
             />
           </div>
-        </div>
+        </OverlayPanel>
       )}
 
       {checkoutSelection && (

@@ -1,7 +1,6 @@
 import { OptimizedImage } from "./OptimizedImage";
 import { useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform, useReducedMotion, useMotionValueEvent, AnimatePresence, type MotionValue } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
 import { TOURS } from '../data/toursData';
 import { Tour } from '../types/tours';
 

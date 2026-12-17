@@ -1,6 +1,7 @@
+import { OverlayPanel, PanelClose } from "./ui/overlay-panel";
 import { OptimizedImage } from "./OptimizedImage";
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ImageLightboxModalProps {
   isOpen: boolean;
@@ -26,7 +27,6 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight' && images.length > 1) {
         setIndex((i) => (i + 1) % images.length);
       }
@@ -44,13 +44,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   const currentSrc = images[safeIndex];
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Full image view: ${title}`}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 md:p-8 bg-black/90 backdrop-blur-xs"
-    >
+    <OverlayPanel variant="gallery" title={`Full image view: ${title}`} onClose={onClose}>
       {/* Top Bar */}
       <div
         onClick={(e) => e.stopPropagation()}
@@ -64,14 +58,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
             </span>
           )}
         </div>
-        <button
-          type="button"
-          aria-label="Close full image"
-          onClick={onClose}
-          className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        <PanelClose label="Close full image" />
       </div>
 
       {/* Full Uncropped Image Container */}
@@ -84,7 +71,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
             type="button"
             aria-label="Previous photo"
             onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
-            className="absolute left-2 md:left-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center cursor-pointer transition-colors"
+            className="absolute left-2 md:left-4 z-10 w-10 h-10 rounded-lg bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center cursor-pointer transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -102,12 +89,12 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
             type="button"
             aria-label="Next photo"
             onClick={() => setIndex((i) => (i + 1) % images.length)}
-            className="absolute right-2 md:right-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center cursor-pointer transition-colors"
+            className="absolute right-2 md:right-4 z-10 w-10 h-10 rounded-lg bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center cursor-pointer transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         )}
       </div>
-    </div>
+    </OverlayPanel>
   );
 };

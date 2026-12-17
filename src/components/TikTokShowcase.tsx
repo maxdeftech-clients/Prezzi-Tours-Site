@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { IconBrandTiktok } from "@tabler/icons-react";
-import { Play } from "lucide-react";
+import { Clapperboard, Play } from "lucide-react";
 import { OptimizedImage } from "./OptimizedImage";
 const videos = [
   {
@@ -97,7 +96,7 @@ function VideoCard({ video }: { video: (typeof videos)[number] }) {
               sizes="(max-width: 600px) 85vw, (max-width: 1000px) 43vw, 260px"
             />
             <span className="tiktok-preview-brand">
-              <IconBrandTiktok size={16} /> PREZZI TOURS
+              <Clapperboard size={16} /> PREZZI TOURS
             </span>
             <span className="tiktok-play">
               <Play size={23} fill="currentColor" />
@@ -129,7 +128,7 @@ export function TikTokShowcase() {
       <div className="section-heading">
         <div>
           <span className="island-kicker">
-            <IconBrandTiktok size={15} /> A LITTLE ISLAND LIFE, IN MOTION
+            <Clapperboard size={15} /> A LITTLE ISLAND LIFE, IN MOTION
           </span>
           <h2 id="tiktok-title">
             Press play on <em>Jamaica.</em>
@@ -142,7 +141,7 @@ export function TikTokShowcase() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <IconBrandTiktok size={17} /> Follow @prezzitourss
+          <Clapperboard size={17} /> TikTok · @prezzitourss
         </a>
       </div>
       <div className="tiktok-grid">

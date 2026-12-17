@@ -423,7 +423,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               href={buildComboWhatsAppHref(confirmedRef)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 text-sm font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg inline-flex items-center gap-2"
+              className="px-5 py-2.5 text-sm font-bold prezzi-secondary rounded-lg inline-flex items-center gap-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Message on WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>
@@ -465,14 +465,15 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                     key={tour.id}
                     type="button"
                     onClick={() => toggleTour(tour.id)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                    aria-pressed={active}
+                    className={`px-3.5 py-2 prezzi-filter text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                       active
-                        ? 'bg-[#00843d] text-white'
+                        ? 'bg-[var(--pt-ink)] text-white'
                         : 'bg-[#edf5e8] text-[#151a16] hover:bg-[#cfe0ca]'
                     }`}
                   >
                     <span>
-                      {active ? '✓ ' : ''}
+                      {active && <Check size={14} aria-hidden="true" className="inline-block mr-1" />}
                       {tour.title}
                     </span>
                     <span
@@ -747,7 +748,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-3 px-4 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg transition-colors shadow-emerald-low cursor-pointer"
+                className="w-full py-3 px-4 text-sm font-bold prezzi-primary rounded-lg transition-colors shadow-emerald-low cursor-pointer"
               >
                 {billCalculation.inquiryTours.length > 0
                   ? 'Submit Combo & Request Quote'

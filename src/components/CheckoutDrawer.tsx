@@ -1,3 +1,4 @@
+import { OverlayPanel, PanelClose } from "./ui/overlay-panel";
 import { OptimizedImage } from "./OptimizedImage";
 import { Label } from "./ui/label";
 import { Input, Textarea } from "./ui/input";
@@ -10,7 +11,6 @@ import {
   MessageCircle,
   ShieldCheck,
   Users,
-  X,
 } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164 } from '../data/toursData';
@@ -183,15 +183,10 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Excursion Reservation Checkout"
-      className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
-    >
-      <div className="w-full max-w-lg bg-[#fbfaf6] h-full overflow-y-auto shadow-emerald-high border-l border-[#00843d]/15 flex flex-col">
+    <OverlayPanel variant="drawer" title="Excursion Reservation Checkout" onClose={handleResetAndClose} protectDraft>
+      <div className="pt-drawer-body">
         {/* Drawer Header */}
-        <div className="sticky top-0 z-10 glass-surface border-b border-[#00843d]/10 px-6 py-4 flex items-center justify-between">
+        <div className="pt-heading sticky top-0 z-10">
           <div>
             <span className="text-xs font-semibold text-[#00843d]">
               {confirmed
@@ -206,14 +201,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
               {confirmed ? `Ref ${confirmed.reference}` : selection.tour.title}
             </h2>
           </div>
-          <button
-            type="button"
-            aria-label="Close checkout drawer"
-            onClick={handleResetAndClose}
-            className="w-9 h-9 rounded-lg border border-[#cfe0ca] bg-white flex items-center justify-center hover:bg-[#edf5e8] cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <PanelClose label="Close checkout drawer" />
         </div>
 
         {/* Drawer Body */}
@@ -296,7 +284,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                   href={buildWhatsAppHref(confirmed)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 text-sm font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 px-4 text-sm font-bold prezzi-secondary rounded-lg inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Details on WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>
@@ -310,7 +298,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     handleResetAndClose();
                     onViewBookings();
                   }}
-                  className="flex-1 py-3 px-4 text-sm font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg cursor-pointer"
+                  className="flex-1 py-3 px-4 text-sm font-bold prezzi-primary rounded-lg cursor-pointer"
                 >
                   View in My Bookings
                 </button>
@@ -466,8 +454,8 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                   type="submit"
                   className={`w-full py-3.5 px-4 text-sm font-bold rounded-lg transition-colors shadow-emerald-low cursor-pointer ${
                     isInquire
-                      ? 'text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b]'
-                      : 'text-white bg-[#00843d] hover:bg-[#006e32]'
+                      ? 'prezzi-secondary'
+                      : 'prezzi-primary'
                   }`}
                 >
                   {isInquire
@@ -486,6 +474,6 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
         data={voucherPdfData}
         onClose={() => setPdfOpen(false)}
       />
-    </div>
+    </OverlayPanel>
   );
 };

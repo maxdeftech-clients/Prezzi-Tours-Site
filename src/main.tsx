@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/react";
 import App from "./App.tsx";
 import { CurrencyProvider } from "./context/CurrencyContext";
 import "./index.css";
+import "./components/ui/surfaces.css";
 
 const Admin = lazy(() => import("./Admin"));
 const Auth = lazy(() => import("./Auth"));
@@ -31,16 +32,16 @@ createRoot(document.getElementById("root")!).render(
       afterSignOutUrl="/"
       appearance={{
         variables: {
-          colorPrimary: "#00843d",
+          colorPrimary: "#124636",
           colorForeground: "#151a16",
           colorBackground: "#fffefa",
           fontFamily: "DM Sans, sans-serif",
-          borderRadius: "1rem",
+          borderRadius: "9px",
         },
         elements: {
           rootBox: "!w-full",
-          cardBox: "!w-full !rounded-3xl",
-          formButtonPrimary: "!bg-[#00843d] !rounded-full",
+          cardBox: "!w-full !rounded-[18px]",
+          formButtonPrimary: "!bg-[#124636] !rounded-[9px]",
         },
       }}
     >

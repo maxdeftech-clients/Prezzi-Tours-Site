@@ -476,7 +476,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="px-3 py-1.5 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Preview &amp; Export PDF</span>
@@ -516,7 +516,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             aria-pressed={savedState.arrivalMode === 'cruise'}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               savedState.arrivalMode === 'cruise'
-                ? 'bg-[#00843d] text-white'
+                ? 'bg-[var(--pt-ink)] text-white'
                 : 'text-[#505b52] hover:text-[#151a16]'
             }`}
           >
@@ -529,7 +529,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
             aria-pressed={savedState.arrivalMode === 'resort'}
             className={`px-3 py-1.5 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               savedState.arrivalMode === 'resort'
-                ? 'bg-[#00843d] text-white'
+                ? 'bg-[var(--pt-ink)] text-white'
                 : 'text-[#505b52] hover:text-[#151a16]'
             }`}
           >
@@ -655,7 +655,7 @@ export const DynamicPackingChecklist: React.FC<DynamicPackingChecklistProps> = (
         />
         <button
           type="submit"
-          className="px-4 py-2 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="px-4 py-2 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Item</span>

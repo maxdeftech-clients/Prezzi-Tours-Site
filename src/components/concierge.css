@@ -2,7 +2,7 @@
   width: min(890px, 94vw);
   background: #fffdf8;
   color: #18392f;
-  border-radius: 22px;
+  border-radius: var(--pt-panel-radius);
   overflow: hidden;
   font:
     15px/1.5 "DM Sans",
@@ -97,11 +97,11 @@
 .trip-desk form,
 .trip-review {
   display: grid;
-  gap: 19px;
+  gap: 14px;
 }
 .trip-pair {
   display: grid;
-  grid-template-columns: 2fr 3fr;
+  grid-template-columns: 1fr 1.3fr;
   gap: 24px;
 }
 .trip-desk label {
@@ -117,8 +117,8 @@
 }
 .trip-choice svg {
   position: absolute;
-  right: 0;
-  top: 12px;
+  right: 11px;
+  top: 14px;
   pointer-events: none;
 }
 .trip-dialog .trip-desk :is(input, select, textarea) {
@@ -132,24 +132,24 @@
     sans-serif;
   letter-spacing: 0;
   color: #182d24;
-  border: 0;
-  border-bottom: 1px solid #c7cec3;
-  border-radius: 0;
+  border: 1px solid #cad4cc;
+  border-radius: var(--pt-radius);
+  background: white;
   box-shadow: none;
-  padding: 8px 0 10px;
+  padding: 9px 11px;
   transition: border-color 0.15s;
 }
 .trip-desk :is(input, textarea)::placeholder {
   color: #777f77;
 }
 .trip-dialog .trip-desk select {
-  padding-right: 20px;
+  padding-right: 31px;
   text-overflow: ellipsis;
   cursor: pointer;
 }
 .trip-dialog .trip-desk :is(input, select, textarea):focus {
   border-color: #006947;
-  box-shadow: 0 1px #006947;
+  box-shadow: 0 0 0 1px #006947;
 }
 .trip-dialog .trip-desk textarea {
   font-size: 14px;
@@ -168,15 +168,6 @@
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 34px;
-  height: 34px;
-  justify-content: center;
-  border-radius: 50%;
-  background: #f0f0e9;
-  color: #20382d;
-}
-.trip-dialog .trip-close:hover {
-  background: #dce4da;
 }
 .trip-dialog .trip-desk .trip-next {
   width: 100%;
@@ -184,7 +175,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  border-radius: 9px;
+  border-radius: var(--pt-radius);
   padding: 15px 18px;
   background: #124636;
   font-size: 15px;
@@ -243,14 +234,14 @@
 @media (max-width: 680px) {
   .trip-dialog {
     width: min(94vw, 460px);
-    border-radius: 17px;
+    border-radius: var(--pt-panel-radius);
   }
   .trip-scroll {
     display: block;
     max-height: 94dvh;
   }
   .trip-photo {
-    height: 145px;
+    height: clamp(116px, 15dvh, 145px);
     padding: 22px;
     justify-content: flex-end;
   }
@@ -284,7 +275,7 @@
     margin: 6px 0 18px;
   }
   .trip-desk form {
-    gap: 14px;
+    gap: 12px;
   }
   .trip-pair {
     gap: 13px;
@@ -309,5 +300,19 @@
   }
   .trip-desk {
     padding: 18px;
+  }
+}
+.trip-desk .prezzi-field {
+  padding: 0;
+}
+.trip-desk label {
+  line-height: 1.4;
+}
+.trip-desk label > :is(span, textarea) {
+  margin-top: 6px;
+}
+@media (max-width: 440px) {
+  .trip-pair {
+    grid-template-columns: 1fr;
   }
 }

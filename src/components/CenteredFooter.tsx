@@ -1,10 +1,5 @@
 import { OptimizedImage } from "./OptimizedImage";
-import {
-  IconBrandWhatsapp,
-  IconBrandInstagram,
-  IconBrandTiktok,
-} from "@tabler/icons-react";
-import { ArrowUpRight } from "lucide-react";
+
 import { ScreenView, PolicySectionId } from "../types/tours";
 
 export function CenteredFooter({
@@ -55,8 +50,7 @@ export function CenteredFooter({
               rel="noopener noreferrer"
               aria-label="Prezzi Tours on Instagram"
             >
-              <IconBrandInstagram size={23} stroke={1.5} />
-              <span className="sr-only">Instagram</span>
+              <span>Instagram</span>
             </a>
             <a
               href="https://www.tiktok.com/@prezzitourss"
@@ -64,8 +58,7 @@ export function CenteredFooter({
               rel="noopener noreferrer"
               aria-label="Prezzi Tours on TikTok"
             >
-              <IconBrandTiktok size={23} stroke={1.5} />
-              <span className="sr-only">TikTok</span>
+              <span>TikTok</span>
             </a>
             <a
               href="https://wa.me/qr/OCNPF3ESB4FQM1"
@@ -73,7 +66,6 @@ export function CenteredFooter({
               rel="noopener noreferrer"
               aria-label="Chat with Prezzi Tours on WhatsApp"
             >
-              <IconBrandWhatsapp size={23} stroke={1.5} />
               <span>WhatsApp</span>
             </a>
           </nav>

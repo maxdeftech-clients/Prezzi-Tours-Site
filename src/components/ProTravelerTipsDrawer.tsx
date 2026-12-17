@@ -1,13 +1,11 @@
-import React, { useEffect } from 'react';
+import { OverlayPanel, PanelClose } from "./ui/overlay-panel";
+import React from 'react';
 import {
-  ArrowRight,
   Backpack,
   Check,
   Clock,
   Compass,
-  Lightbulb,
   MessageCircle,
-  X,
 } from 'lucide-react';
 import { PRO_TRAVELER_TIPS, TOURS, WHATSAPP_NUMBER_E164 } from '../data/toursData';
 import { PortId, Tour } from '../types/tours';
@@ -29,15 +27,6 @@ export const ProTravelerTipsDrawer: React.FC<ProTravelerTipsDrawerProps> = ({
   onSelectTour,
   onApplyPortFilter,
 }) => {
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
   if (!isOpen) return null;
 
   const activeTips =
@@ -52,36 +41,22 @@ export const ProTravelerTipsDrawer: React.FC<ProTravelerTipsDrawerProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Pro Traveler Tips Drawer"
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
-    >
+    <OverlayPanel variant="drawer" title="Pro Traveler Tips Drawer" onClose={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-[#fbfaf6] h-full overflow-y-auto shadow-emerald-high border-l border-[#00843d]/15 flex flex-col"
+        className="pt-drawer-body"
       >
         {/* Sticky Drawer Header */}
-        <div className="sticky top-0 z-10 glass-surface border-b border-[#00843d]/10 px-6 py-4 flex items-center justify-between gap-4">
+        <div className="pt-heading sticky top-0 z-10 gap-4">
           <div className="min-w-0">
             <span className="text-xs font-bold text-[#00843d] inline-flex items-center gap-1.5">
-              <Lightbulb className="w-3.5 h-3.5 text-[#f4cf24] fill-[#f4cf24]" />
               <span>Pro-Traveler Tips · {activeTips.shortLabel}</span>
             </span>
             <h2 className="text-lg font-extrabold text-[#151a16] leading-snug mt-0.5">
               {activeTips.title}
             </h2>
           </div>
-          <button
-            type="button"
-            aria-label="Close Pro Traveler Tips drawer"
-            onClick={onClose}
-            className="w-9 h-9 rounded-lg border border-[#cfe0ca] bg-white flex items-center justify-center hover:bg-[#edf5e8] shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <PanelClose label="Close Pro Traveler Tips drawer" />
         </div>
 
         {/* Region Context Switcher Tabs */}
@@ -102,7 +77,7 @@ export const ProTravelerTipsDrawer: React.FC<ProTravelerTipsDrawerProps> = ({
                   onClick={() => onSelectPort(region.portId)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#00843d] text-white shadow-emerald-low'
+                      ? 'bg-[var(--pt-ink)] text-white shadow-emerald-low'
                       : 'bg-white text-[#151a16] border border-[#cfe0ca] hover:border-[#00843d]/40'
                   }`}
                 >
@@ -172,7 +147,6 @@ export const ProTravelerTipsDrawer: React.FC<ProTravelerTipsDrawerProps> = ({
                       className="text-xs font-semibold text-[#00843d] hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer"
                     >
                       <span>View Tour</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                   <p className="text-xs text-[#505b52] leading-relaxed">{note.tip}</p>
@@ -190,10 +164,9 @@ export const ProTravelerTipsDrawer: React.FC<ProTravelerTipsDrawerProps> = ({
               onApplyPortFilter(selectedPort);
               onClose();
             }}
-            className="flex-1 py-2.5 px-4 text-xs font-bold text-[#151a16] bg-[#f4cf24] hover:bg-[#e9bf0b] rounded-lg transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="flex-1 py-2.5 px-4 text-xs font-bold prezzi-secondary rounded-lg transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <span>Browse {activeTips.shortLabel} Tours</span>
-            <ArrowRight className="w-3.5 h-3.5" />
           </button>
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER_E164}?text=${encodeURIComponent(
@@ -208,6 +181,6 @@ export const ProTravelerTipsDrawer: React.FC<ProTravelerTipsDrawerProps> = ({
           </a>
         </div>
       </div>
-    </div>
+    </OverlayPanel>
   );
 };

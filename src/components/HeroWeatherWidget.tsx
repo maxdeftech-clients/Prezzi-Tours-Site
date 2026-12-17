@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ArrowRight,
   Cloud,
   CloudDrizzle,
   CloudLightning,
@@ -373,7 +372,7 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
           <button
             type="button"
             onClick={() => fetchRegionalWeather()}
-            className="px-3.5 py-1.5 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3.5 py-1.5 text-xs font-bold prezzi-primary rounded-lg cursor-pointer whitespace-nowrap shrink-0"
           >
             Retry Forecast
           </button>
@@ -480,10 +479,9 @@ export const HeroWeatherWidget: React.FC<HeroWeatherWidgetProps> = ({
                 <button
                   type="button"
                   onClick={() => onFilterByRegion(focusedRegion.id)}
-                  className="px-3.5 py-2 text-xs font-bold text-white bg-[#00843d] hover:bg-[#006e32] rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
+                  className="px-3.5 py-2 text-xs font-bold prezzi-primary rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00843d]"
                 >
                   <span>Filter {focusedRegion.name} Tours</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

@@ -46,7 +46,7 @@ const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="trip-close">
+      <DialogPrimitive.Close className="pt-close trip-close">
         <X size={19} />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
