@@ -71,3 +71,15 @@ if (!Array.isArray(rows)) throw Error("Unexpected Supabase response");
 console.log(
   "Production Clerk, CEO account and Supabase booking table verified.",
 );
+
+// Check the configured alert destination before sending the commissioning message.
+if (env.VERCEL_ENV === "production") {
+  const { createHash } = await import("node:crypto");
+  const inbox = env.ADMIN_NOTIFICATION_EMAIL || user.email_addresses.find(
+    (address) => address.id === user.primary_email_address_id
+  )?.email_address;
+  if (!env.RESEND_API_KEY?.startsWith("re_") || env.EMAIL_FROM !== "bookings@prezzitours.maxdef.site")
+    throw Error("Check production sender settings");
+  if (createHash("sha256").update(inbox.trim().toLowerCase()).digest("hex") !== "ce3db20c51dd42930ef46314a73650855cc1e880e781d643e1fc4c40cfbc89d5")
+    throw Error("Unexpected test recipient");
+}
