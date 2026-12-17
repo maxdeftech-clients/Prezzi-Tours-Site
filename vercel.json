@@ -1,6 +1,7 @@
 {
   "framework": "vite",
   "rewrites": [
+    { "source": "/customer/:path*", "destination": "/index.html" },
     {
       "source": "/admin",
       "destination": "/index.html"
@@ -19,6 +20,10 @@
     }
   ],
   "headers": [
+    {
+      "source": "/customer/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
     {
       "source": "/admin/:path*",
       "headers": [

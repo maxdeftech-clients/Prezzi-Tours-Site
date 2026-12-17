@@ -6,12 +6,15 @@ import { CurrencyProvider } from "./context/CurrencyContext";
 import "./index.css";
 import "./components/ui/surfaces.css";
 
+const Customer = lazy(() => import("./Customer"));
 const Admin = lazy(() => import("./Admin"));
 const Auth = lazy(() => import("./Auth"));
 const route = location.pathname.split("/")[1];
 const key = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+const customer = route === "customer";
 const admin = route === "admin";
 const auth = route === "sign-in" || route === "sign-up";
+if (customer) document.title = "Customer portal | Prezzi Tours";
 if (admin || auth)
   document.title =
     (admin ? "Bookings" : route === "sign-up" ? "Sign up" : "Sign in") +
@@ -22,7 +25,17 @@ const site = (
     <App />
   </CurrencyProvider>
 );
-const page = admin ? <Admin /> : auth ? <Auth /> : site;
+const page = customer ? (
+  <CurrencyProvider>
+    <Customer />
+  </CurrencyProvider>
+) : admin ? (
+  <Admin />
+) : auth ? (
+  <Auth />
+) : (
+  site
+);
 createRoot(document.getElementById("root")!).render(
   key?.startsWith("pk_live_") ? (
     <ClerkProvider
@@ -49,7 +62,7 @@ createRoot(document.getElementById("root")!).render(
         {page}
       </Suspense>
     </ClerkProvider>
-  ) : admin || auth ? (
+  ) : admin || auth || customer ? (
     <p role="alert" className="p-10 text-center">
       Sign-in is temporarily unavailable. <a href="/">Return home</a>
     </p>

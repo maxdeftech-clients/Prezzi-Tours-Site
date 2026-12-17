@@ -2,7 +2,7 @@ import { SiteSearch, type SearchActions } from "./SiteSearch";
 import { UserButton, useAuth } from "@clerk/react";
 import { OptimizedImage } from "./OptimizedImage";
 import React, { useState } from "react";
-import { Menu, Palmtree } from "lucide-react";
+import { Menu, Palmtree, LayoutDashboard } from "lucide-react";
 import { ScreenView } from "../types/tours";
 import { Button } from "./ui/button";
 import {
@@ -15,9 +15,31 @@ import {
 } from "./ui/sheet";
 import "./landing.css";
 
-function AccountControl() {
+function AccountControl({ mobile = false }: { mobile?: boolean } = {}) {
   const { isSignedIn } = useAuth();
-  return isSignedIn ? <UserButton /> : <a className="island-nav-link" href="/sign-in">Sign in</a>;
+  if (mobile)
+    return isSignedIn ? (
+      <a href="/customer" className="island-nav-link">
+        Enter
+      </a>
+    ) : null;
+  return isSignedIn ? (
+    <UserButton>
+      <UserButton.MenuItems>
+        <UserButton.Link
+          label="Enter"
+          labelIcon={<LayoutDashboard size={16} />}
+          href="/customer"
+        />
+        <UserButton.Action label="manageAccount" />
+        <UserButton.Action label="signOut" />
+      </UserButton.MenuItems>
+    </UserButton>
+  ) : (
+    <a className="island-nav-link" href="/sign-in">
+      Sign in
+    </a>
+  );
 }
 
 interface NavbarProps {
@@ -80,7 +102,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="island-wordmark"
           aria-label="Prezzi Tours home"
         >
-          <OptimizedImage loading="eager" className="official-nav-logo" src="/assets/prezzi-tours.png" alt="Prezzi Tours" />
+          <OptimizedImage
+            loading="eager"
+            className="official-nav-logo"
+            src="/assets/prezzi-tours.png"
+            alt="Prezzi Tours"
+          />
         </button>
         <nav aria-label="Primary navigation" className="island-desktop-links">
           {links}
@@ -88,15 +115,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="island-nav-actions">
           <div className="island-account">
             <SiteSearch actions={searchActions} />
-            {import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.startsWith("pk_live_") && <AccountControl />}
+            {import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.startsWith(
+              "pk_live_",
+            ) && <AccountControl />}
           </div>
-        <Button
-          onClick={onOpenConcierge}
-          variant="outline"
-          className="island-button island-nav-cta"
-        >
-          Let’s plan a trip
-        </Button>
+          <Button
+            onClick={onOpenConcierge}
+            variant="outline"
+            className="island-button island-nav-cta"
+          >
+            Let’s plan a trip
+          </Button>
         </div>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
@@ -117,6 +146,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               </SheetDescription>
             </SheetHeader>
             <nav aria-label="Mobile navigation">
+              {import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.startsWith(
+                "pk_live_",
+              ) && <AccountControl mobile />}
               {links}
               <button
                 className="island-nav-link"

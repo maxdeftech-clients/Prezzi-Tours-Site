@@ -187,7 +187,7 @@ function Site({session}: {session: Session}) {
   const [portTarget, setPortTarget] = useState<{ id: Exclude<PortId, 'all'> }>();
   const [activeScreen, setActiveScreen] = useState<ScreenView>(() => {
     const view = new URLSearchParams(location.search).get('view');
-    return view === 'bookings' ? 'bookings' : view === 'contact' ? 'about' : 'home';
+    return view === 'excursions' || view === 'charters' ? view : view === 'bookings' ? 'bookings' : view === 'contact' ? 'about' : 'home';
   });
   useEffect(() => {
     if (new URLSearchParams(location.search).get('view') === 'contact') {

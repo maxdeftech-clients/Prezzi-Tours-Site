@@ -1,0 +1,140 @@
+.customer {
+  min-height: 100vh;
+  background: #f7f7f2;
+  --color-primary: #124636;
+  --color-primary-foreground: white;
+  overflow-wrap: anywhere;
+}
+.customer > header {
+  padding: 15px 0;
+}
+.customer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1200px, 92%);
+  margin: auto;
+  gap: 12px;
+}
+.customer-bar [role="tablist"] {
+  background: transparent;
+  gap: 5px;
+  height: auto;
+  padding: 0;
+}
+.customer-bar [role="tab"] {
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.customer-bar [role="tab"][data-state="active"] {
+  background: #124636;
+  color: white;
+  box-shadow: none;
+}
+.customer-pane {
+  padding: 38px 30px;
+}
+.customer-pane h1,
+.customer .wallet h1 {
+  font:
+    500 clamp(33px, 4vw, 46px)/1.15 Lora,
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 8px 0 26px;
+}
+.customer-pane h2 {
+  font:
+    500 clamp(23px, 2.2vw, 30px)/1.2 Lora,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.customer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(310px, 1fr);
+  gap: 22px;
+}
+.customer-grid [data-slot="card"] {
+  --card-spacing: 24px;
+  box-shadow: none;
+  border: 1px solid #e1e6df;
+  border-radius: 15px;
+}
+.customer-grid [data-slot="card"] > img {
+  flex: 1;
+  min-height: 180px;
+  max-height: 360px;
+}
+.customer-grid p {
+  line-height: 1.65;
+}
+.customer-grid span:has(> svg) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.customer-grid svg {
+  width: 17px;
+  height: 17px;
+}
+.customer-grid button {
+  cursor: pointer;
+}
+.customer-grid button:hover span {
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  .customer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .customer-pane {
+    padding: 26px 16px;
+  }
+  .customer-grid [data-slot="card"] {
+    --card-spacing: 18px;
+  }
+  .customer-grid [data-slot="card"] > img {
+    flex: auto;
+  }
+}
+@media (max-width: 680px) {
+  .customer-bar {
+    flex-wrap: wrap;
+  }
+  .customer-bar [role="tablist"] {
+    order: 3;
+    width: 100%;
+  }
+  .customer-bar [role="tab"] {
+    flex: 1;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+  .customer > header {
+    padding: 10px 0;
+  }
+}
+.customer-grid > [data-slot="card"] {
+  padding: 0;
+  gap: 0;
+}
+.customer-grid > [data-slot="card"] > [data-slot="card-content"] {
+  padding: 24px;
+}
+.customer-grid [data-slot="card"].trip-support {
+  background: #124636;
+  color: white;
+}
+.customer > header,
+.customer-grid button {
+  border-color: #dce5df;
+}
+.customer-grid .trip-support a:last-child {
+  background: white;
+  color: #124636;
+}
+.customer-grid .trip-support p {
+  color: #e1eee6;
+}
