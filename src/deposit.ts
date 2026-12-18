@@ -26,6 +26,12 @@ export function splitDeposit(total: number, currency: "USD" | "JMD") {
     balance: ((cents - part) * rate) / 100,
   };
 }
+export function received(p: Payment) {
+  return (
+    (p.state === "paid" ? p.deposit : 0) +
+    (p.settlement?.state === "paid" ? p.settlement.amount : 0)
+  );
+}
 export type Payment = {
   state: "paid" | "failed" | "review" | "refunded";
   deposit: number;
@@ -35,4 +41,11 @@ export type Payment = {
   updated: string;
   event: string;
   captured: boolean;
+  settlement?: {
+    state: Payment["state"];
+    amount: number;
+    transaction: string;
+    updated: string;
+    event: string;
+  };
 };

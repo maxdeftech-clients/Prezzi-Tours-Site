@@ -6,7 +6,15 @@ import { money, type Booking } from "./src/bookings.ts";
 type Contact = { name: string; email: string; phone: string; message: string };
 type Job = {
   id: string;
-  kind: "receipt" | "confirmed" | "booking" | "message";
+  quote_id?: string;
+  kind:
+    | "quote"
+    | "response"
+    | "balance"
+    | "receipt"
+    | "confirmed"
+    | "booking"
+    | "message";
   attempts: number;
   booking: Booking | null;
   contact: Contact | null;
@@ -21,24 +29,37 @@ const escape = (s: string) =>
 
 export function renderMail(job: Job) {
   const { kind, booking: b, contact } = job;
-  const admin = kind === "booking" || kind === "message";
+  const admin = kind === "response" || kind === "booking" || kind === "message";
   const trip = b ? customerTrip(b) : null;
   const ref = trip?.reference ?? "";
-  const title = contact
-    ? "New contact message"
-    : admin
-      ? "New booking request"
-      : kind === "confirmed"
-        ? "Your trip is confirmed"
-        : b?.amount === null
-          ? "Quote request received"
-          : "Booking request received";
+  const quote = b?.quote;
+  const title =
+    kind === "quote"
+      ? "Your personalized quote is ready"
+      : kind === "balance"
+        ? "Your trip is paid in full"
+        : kind === "response"
+          ? "Guest response · " + quote?.state
+          : contact
+            ? "New contact message"
+            : admin
+              ? "New booking request"
+              : kind === "confirmed"
+                ? "Your trip is confirmed"
+                : b?.amount === null
+                  ? "Quote request received"
+                  : "Booking request received";
   const subject = "Prezzi Tours | " + title + (ref ? " · " + ref : "");
-  const intro = admin
-    ? "Open the admin portal to follow up with this guest."
-    : kind === "confirmed"
-      ? "We look forward to welcoming you to Jamaica. Keep your reference handy for pickup."
-      : "Thanks for choosing Prezzi Tours. We’ll follow up about availability, pricing and pickup. Your trip is pending confirmation.";
+  const intro =
+    kind === "quote"
+      ? "Review your quote in My Bookings. On another device, sign in with the email used for your booking. Accept and pay the 30% deposit to confirm."
+      : kind === "balance"
+        ? "Thank you. We received the remaining balance for your trip."
+        : admin
+          ? "Open the admin portal to follow up with this guest."
+          : kind === "confirmed"
+            ? "We look forward to welcoming you to Jamaica. Keep your reference handy for pickup."
+            : "Thanks for choosing Prezzi Tours. We’ll follow up about availability, pricing and pickup. Your trip is pending confirmation.";
   const rows: string[][] = [];
   if (admin) {
     const guest = (contact ?? b)!;
@@ -71,21 +92,50 @@ export function renderMail(job: Job) {
         money(b.amount),
       ],
     );
+    if (quote && (kind === "quote" || kind === "response")) {
+      for (const item of quote.items)
+        rows.push(["Item", item.label + " · USD " + item.amount.toFixed(2)]);
+      if (quote.discount) rows.push(["Discount", money(quote.discount)]);
+      for (const [key, val] of [
+        ["Included", quote.included],
+        ["Excluded", quote.excluded],
+        ["Message", quote.message],
+        ["Guest response", quote.response ?? ""],
+      ])
+        if (val) rows.push([key, val]);
+      rows.push(["Quote expires", new Date(quote.expires).toUTCString()]);
+    }
     if (b.payment?.state === "paid") {
       const p = b.payment;
-      rows.push(["Deposit received", p.currency + " " + p.deposit.toFixed(2)],
+      rows.push(
+        ["Deposit received", p.currency + " " + p.deposit.toFixed(2)],
         ["Balance after deposit", p.currency + " " + p.balance.toFixed(2)],
-        ["WiPay transaction", p.transaction]);
+        ["WiPay transaction", p.transaction],
+      );
+      if (p.settlement?.state === "paid")
+        rows.push(
+          ["Final payment", p.currency + " " + p.settlement.amount.toFixed(2)],
+          ["Balance transaction", p.settlement.transaction],
+          ["Outstanding", "JMD 0.00"],
+        );
     } else if (!b.payment) {
       rows.push(["Payment currency", "JMD only"]);
-      for (const line of depositLines(b.amount, usd => "JMD " + (usd * USD_TO_JMD_RATE).toFixed(2)))
+      for (const line of depositLines(
+        b.amount,
+        (usd) => "JMD " + (usd * USD_TO_JMD_RATE).toFixed(2),
+      ))
         rows.push([line.label, line.amount]);
     }
     if (!admin) rows.push(["Cancellations", refundTerms]);
     if (admin && b.destination) rows.push(["Hotel or ship", b.destination]);
   }
   const url = admin ? site + "/admin" : site + "/?view=bookings";
-  const action = admin ? "Open admin portal" : "View My Bookings";
+  const action =
+    kind === "quote"
+      ? "Review quote"
+      : admin
+        ? "Open admin portal"
+        : "View My Bookings";
   const footer = "Prezzi Tours · Montego Bay, Jamaica · +1 876-216-5284";
   const text = [
     title,
@@ -139,7 +189,7 @@ export async function deliver(env: NodeJS.ProcessEnv) {
   try {
     const now = Date.now();
     const jobs: Job[] = await db(
-      "?select=id,kind,attempts,booking:prezzi_bookings(*),contact:prezzi_messages(*)&sent_at=is.null&attempts=lt.6&retry_at=lte." +
+      "?select=id,kind,attempts,quote_id,booking:prezzi_bookings(*),contact:prezzi_messages(*)&sent_at=is.null&attempts=lt.6&retry_at=lte." +
         new Date(now).toISOString() +
         "&created_at=gt." +
         new Date(now - 23 * 3600000).toISOString() +
@@ -159,12 +209,19 @@ export async function deliver(env: NodeJS.ProcessEnv) {
           },
         );
         if (!claimed.length) continue;
-        const admin = ["message", "booking"].includes(job.kind);
+        const admin = ["message", "booking", "response"].includes(job.kind);
         if (
-          !admin &&
-          (job.booking?.status === "Cancelled" ||
-            (job.kind === "confirmed" && job.booking?.status !== "Confirmed") ||
-            (job.kind === "receipt" && job.booking?.status !== "New"))
+          (job.quote_id && job.quote_id !== job.booking?.quote?.id) ||
+          (job.kind === "quote" &&
+            (job.booking?.quote?.state !== "sent" ||
+              Date.parse(job.booking.quote.expires) <= Date.now())) ||
+          (job.kind === "balance" &&
+            job.booking?.payment?.settlement?.state !== "paid") ||
+          (!admin &&
+            (job.booking?.status === "Cancelled" ||
+              (job.kind === "confirmed" &&
+                job.booking?.status !== "Confirmed") ||
+              (job.kind === "receipt" && job.booking?.status !== "New")))
         ) {
           await db(path, { attempts: 6 });
           continue;

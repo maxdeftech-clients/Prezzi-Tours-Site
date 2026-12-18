@@ -1,7 +1,11 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { today } from "./src/bookings.ts";
-import { checkoutCurrency, splitDeposit, USD_TO_JMD_RATE } from "./src/deposit.ts";
+import {
+  checkoutCurrency,
+  splitDeposit,
+  USD_TO_JMD_RATE,
+} from "./src/deposit.ts";
 
 const site = "https://prezzitours.maxdef.site";
 const gateway = "https://jm.wipayfinancial.com";
@@ -34,7 +38,10 @@ const input = z.object({
   id: z.uuid(),
   token: z.string().regex(/^[a-f0-9]{64}$/),
   currency: z.enum(["USD", "JMD"]),
-  action: z.enum(["status", "pay"]),
+  action: z.enum(["status", "pay", "accept", "changes", "decline"]),
+  phase: z.enum(["deposit", "balance"]).default("deposit"),
+  quoteId: z.uuid().optional(),
+  note: z.string().trim().max(500).optional(),
   expected: z.number().positive().optional(),
 });
 
@@ -66,7 +73,8 @@ export async function checkout(request: Request) {
     );
   const parsed = input.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return answer({}, 400);
-  const { id, token, currency, action, expected } = parsed.data;
+  const { id, token, currency, action, expected, phase, quoteId, note } =
+    parsed.data;
   if (
     !timingSafeEqual(
       Buffer.from(token),
@@ -76,34 +84,109 @@ export async function checkout(request: Request) {
     return answer({}, 403);
   const problem = (error: string) => answer({ error }, 409);
   if (action === "pay" && currency !== checkoutCurrency)
-    return problem("Payments are currently in JMD only. Refresh My Bookings to review the JMD amount.");
+    return problem(
+      "Payments are currently in JMD only. Refresh My Bookings to review the JMD amount.",
+    );
   try {
     const [b] = await db(
       "prezzi_bookings?id=eq." +
         id +
-        "&select=status,amount,date,email,payment",
+        "&select=status,amount,date,email,payment,version,quote",
     );
     if (!b) return answer({}, 404);
+    const p = b.payment;
+    const q = b.quote;
+    const balanceDue =
+      p?.state === "paid" && (!p.settlement || p.settlement.state === "failed");
+    const currentPhase = balanceDue ? "balance" : "deposit";
     const [active] = await db(
-      "prezzi_orders?booking_id=eq." + id + "&state=neq.failed",
+      "prezzi_orders?booking_id=eq." +
+        id +
+        "&phase=eq." +
+        currentPhase +
+        "&state=in.(starting,pending)",
     );
     const summary = {
-      payment: b.payment,
+      payment: p,
+      quote: q,
+      version: b.version,
       status: b.status,
       amount: b.amount,
       active: active?.currency,
     };
     if (action === "status") return answer(summary);
-    if (
+    if ((q?.id ?? undefined) !== quoteId)
+      return problem("Your quote has changed. Refresh My Bookings.");
+    if (action !== "pay") {
+      if (
+        !q ||
+        q.state !== "sent" ||
+        b.status !== "Quoted" ||
+        Date.parse(q.expires) <= Date.now() ||
+        b.date < today() ||
+        active ||
+        (action === "changes" && !note)
+      )
+        return problem("This quote is closed or needs a change request.");
+      const quote = {
+        ...q,
+        state:
+          action === "accept"
+            ? "accepted"
+            : action === "changes"
+              ? "changes"
+              : "declined",
+        response: note,
+        responded: new Date().toISOString(),
+      };
+      const [updated] = await db(
+        "prezzi_bookings?id=eq." + id + "&version=eq." + b.version,
+        "PATCH",
+        {
+          quote,
+          version: b.version + 1,
+          status:
+            action === "changes"
+              ? "Contacted"
+              : action === "decline"
+                ? "Cancelled"
+                : "Quoted",
+        },
+      );
+      if (!updated) return problem("Please refresh to see the latest quote.");
+      const result = answer({
+        ...summary,
+        quote,
+        version: updated.version,
+        status: updated.status,
+      });
+      result.headers.set("X-Quote-Response", "saved");
+      return result;
+    }
+    if (!b.amount || phase !== currentPhase || (q && q.state !== "accepted"))
+      return problem(
+        "Review the latest quote and payment status before paying.",
+      );
+    if (phase === "balance") {
+      if (
+        !balanceDue ||
+        p.currency !== currency ||
+        !["Confirmed", "Completed"].includes(b.status) ||
+        !(p.balance > 0)
+      )
+        return problem("This balance cannot be paid online.");
+    } else if (
       !["New", "Contacted", "Quoted"].includes(b.status) ||
       b.date < today() ||
-      !b.amount ||
-      (b.payment && b.payment.state !== "failed")
+      (p && p.state !== "failed")
     )
       return problem(
         "This trip is no longer available for a deposit. Check My Bookings.",
       );
-    const { deposit, balance } = splitDeposit(b.amount, currency);
+    const { deposit, balance } =
+      phase === "balance"
+        ? { deposit: p.balance, balance: 0 }
+        : splitDeposit(b.amount, currency);
     if (expected !== deposit)
       return problem(
         "Your quote changed. Refresh My Bookings to review the new amount.",
@@ -125,6 +208,8 @@ export async function checkout(request: Request) {
     await db("prezzi_orders", "POST", {
       id: oid,
       booking_id: id,
+      phase,
+      quote_id: q?.id ?? null,
       deposit,
       balance,
       currency,
@@ -228,10 +313,18 @@ export async function hostedCheckout(
 }
 
 // Never forward arbitrary provider messages, which can contain submitted data.
-export function checkoutError(message: unknown, currency: "USD"|"JMD", admin: boolean) {
+export function checkoutError(
+  message: unknown,
+  currency: "USD" | "JMD",
+  admin: boolean,
+) {
   const reason = typeof message === "string" ? message.trim() : "";
   const alternative = currency === "USD" ? " Select JMD to try again." : "";
-  if (new RegExp("^Incomplete " + currency + " banking details[.]?$","i").test(reason)) {
+  if (
+    new RegExp("^Incomplete " + currency + " banking details[.]?$", "i").test(
+      reason,
+    )
+  ) {
     return admin
       ? `WiPay reports incomplete ${currency} banking details for the merchant. Complete them in WiPay.${alternative}`
       : `${currency} checkout is currently unavailable. Contact Prezzi Tours for help.${alternative}`;

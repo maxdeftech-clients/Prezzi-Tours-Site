@@ -1,3 +1,7 @@
+import { QuoteCard } from "./Quote";
+import { quoteLabel, type Quote } from "../quotes";
+import { received } from "../deposit";
+import { Textarea } from "./ui/input";
 import { useEffect, useState } from "react";
 import { CreditCard, ReceiptText } from "lucide-react";
 import type {
@@ -5,18 +9,27 @@ import type {
   CharterInquiry,
   CurrencyCode,
 } from "../types/tours";
-import { checkoutCurrency, USD_TO_JMD_RATE, splitDeposit, type Payment, refundTerms } from "../deposit";
+import {
+  checkoutCurrency,
+  USD_TO_JMD_RATE,
+  splitDeposit,
+  type Payment,
+  refundTerms,
+} from "../deposit";
 import { today } from "../bookings";
 import { Button } from "./ui/button";
 import { DepositSummary } from "./DepositSummary";
 
-export const paymentLabel = (p: Payment) =>
-  ({
-    paid: "Deposit paid",
-    review: "Payment under review",
-    failed: "Payment declined",
-    refunded: "Refund processed",
-  })[p.state];
+export function paymentLabel(p?: Payment | null) {
+  if (!p) return "Unpaid";
+  if (p.state === "review" || p.settlement?.state === "review")
+    return "Payment under review";
+  if (p.state === "refunded" || p.settlement?.state === "refunded")
+    return "Refund processed";
+  if (p.state === "failed") return "Payment declined";
+  if (p.settlement?.state === "paid") return "Paid in full";
+  return "Deposit paid";
+}
 const price = (amount: number, currency: CurrencyCode) =>
   currency + " " + amount.toLocaleString("en-US", { minimumFractionDigits: 2 });
 
@@ -27,25 +40,43 @@ export function PaymentReceipt({ payment: p }: { payment: Payment }) {
         <ReceiptText size={17} />
         {paymentLabel(p)}
       </div>
-      {p.state === "paid" && (
-        <>
-          <div className="flex justify-between flex-wrap gap-1">
-            <span>Received</span>
-            <strong>{price(p.deposit, p.currency)}</strong>
-          </div>
-          <div className="flex justify-between flex-wrap gap-1">
-            <span>Balance</span>
-            <strong>{price(p.balance, p.currency)}</strong>
-          </div>
-        </>
+      {p.state === "paid" &&
+        (!p.settlement || ["paid", "failed"].includes(p.settlement.state)) && (
+          <>
+            <div className="flex justify-between flex-wrap gap-1">
+              <span>Received</span>
+              <strong>{price(received(p), p.currency)}</strong>
+            </div>
+            <div className="flex justify-between flex-wrap gap-1">
+              <span>Balance</span>
+              <strong>
+                {price(
+                  p.settlement?.state === "paid" ? 0 : p.balance,
+                  p.currency,
+                )}
+              </strong>
+            </div>
+          </>
+        )}
+      <div className="text-xs break-all">
+        Deposit · {price(p.deposit, p.currency)} · {p.transaction}
+      </div>
+      {p.settlement && (
+        <div className="text-xs break-all">
+          Balance · {price(p.settlement.amount, p.currency)} ·{" "}
+          {p.settlement.state} · {p.settlement.transaction}
+        </div>
       )}
-      <div className="text-xs break-all">WiPay · {p.transaction}</div>
-      <div className="text-xs">{new Date(p.updated).toLocaleString()}</div>
+      <div className="text-xs">
+        {new Date(p.settlement?.updated ?? p.updated).toLocaleString()}
+      </div>
     </div>
   );
 }
 
 export type Summary = {
+  quote?: Quote | null;
+  version?: number;
   payment?: Payment | null;
   status: BookingRecord["status"];
   amount: number | null;
@@ -63,8 +94,16 @@ export function TripPayment({
   const currency = checkoutCurrency;
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [decision, decide] = useState<"changes" | "decline" | null>(null);
+  const [note, write] = useState("");
   useEffect(() => {
-    if (!onSync || !id || !payToken || trip.payment?.state === "paid") return;
+    if (
+      !onSync ||
+      !id ||
+      !payToken ||
+      trip.payment?.settlement?.state === "paid"
+    )
+      return;
     const controller = new AbortController();
     let timer: number;
     let checks = 0;
@@ -90,7 +129,7 @@ export function TripPayment({
         if (
           data.active &&
           ++checks < 12 &&
-          !data.payment?.captured &&
+          data.payment?.settlement?.state !== "paid" &&
           data.payment?.state !== "review"
         )
           timer = window.setTimeout(check, 5000);
@@ -103,14 +142,18 @@ export function TripPayment({
       controller.abort();
       clearTimeout(timer);
     };
-  }, [onSync, id, payToken, trip.payment?.state]);
-  const payment = trip.payment?.captured
-    ? trip.payment
-    : (current?.payment ?? trip.payment);
-  if (payment && payment.state !== "failed")
-    return <PaymentReceipt payment={payment} />;
-  const amount = current
-    ? current.amount
+  }, [onSync, id, payToken, trip.version, trip.payment?.settlement?.state]);
+  const latest =
+    (trip.version ?? 0) > (current?.version ?? 0) ? undefined : current;
+  const payment = latest?.payment ?? trip.payment;
+  const q = latest?.quote ?? trip.quote;
+  const status = latest?.status ?? trip.status;
+  const active = latest?.active;
+  const due =
+    payment?.state === "paid" &&
+    (!payment.settlement || payment.settlement.state === "failed");
+  const amount = latest
+    ? latest.amount
     : "tourId" in trip
       ? trip.pricingType === "fixed"
         ? trip.totalPrice
@@ -118,18 +161,22 @@ export function TripPayment({
       : trip.quoted || !trip.inquiryStops?.length
         ? trip.estimatedTotal
         : null;
-  if (
-    ["Cancelled", "Completed", "Confirmed"].includes(
-      current?.status ?? trip.status ?? "",
-    ) ||
-    trip.date < today()
-  )
-    return null;
-  if (!amount || !id || !payToken) return <DepositSummary total={amount} />;
-  if (current?.active && current.active !== currency)
-    return <p>Contact Prezzi Tours to check your previous checkout before paying in JMD.</p>;
-  const { deposit, balance } = splitDeposit(amount, currency);
-  async function pay() {
+  const balancePhase = !!due;
+  const { deposit, balance } = splitDeposit(amount ?? 0, currency);
+  const charge = balancePhase ? payment!.balance : deposit;
+  const canPay =
+    !!id &&
+    !!payToken &&
+    !!amount &&
+    !busy &&
+    (!q || q.state === "accepted") &&
+    (balancePhase
+      ? payment?.currency === currency &&
+        (status === "Confirmed" || status === "Completed")
+      : (!payment || payment.state === "failed") &&
+        !["Confirmed", "Completed", "Cancelled"].includes(status ?? "") &&
+        trip.date >= today());
+  async function pay(action: "pay" | "changes" | "accept" | "decline") {
     setBusy(true);
     setError("");
     try {
@@ -140,11 +187,21 @@ export function TripPayment({
           id,
           token: payToken,
           currency,
-          expected: deposit,
-          action: "pay",
+          phase: balancePhase ? "balance" : "deposit",
+          quoteId: q?.id,
+          note: action === "changes" ? note : undefined,
+          expected: charge,
+          action,
         }),
       });
       const data = await r.json();
+      if (r.ok && action !== "pay") {
+        setCurrent(data);
+        if (id) onSync?.(id, data);
+        decide(null);
+        setBusy(false);
+        return;
+      }
       if (!r.ok || !data.url)
         throw new Error(
           data.error ||
@@ -162,41 +219,134 @@ export function TripPayment({
   }
   return (
     <div className="space-y-3 text-sm">
-      {payment && !current?.active && <PaymentReceipt payment={payment} />}
-      <p className="text-xs leading-relaxed">WiPay charges in JMD only. US$1 = J${USD_TO_JMD_RATE}.</p>
-      {current?.active && (
-        <p>
-          Checkout started. If you just paid, wait for confirmation before
-          continuing.
-        </p>
+      {q && <QuoteCard q={q} />}
+      {payment ? (
+        <PaymentReceipt payment={payment} />
+      ) : (
+        <p className="font-semibold">Payment · Unpaid</p>
       )}
-      <div className="flex flex-wrap justify-between gap-1">
-        <span>30% deposit</span>
-        <strong>{price(deposit, currency)}</strong>
-      </div>
-      <div className="flex flex-wrap justify-between gap-1">
-        <span>Balance after deposit</span>
-        <strong>{price(balance, currency)}</strong>
-      </div>
-      <Button
-        type="button"
-        className="prezzi-primary min-h-11 w-full"
-        disabled={busy}
-        onClick={pay}
-      >
-        <CreditCard size={17} />
-        {busy
-          ? "Opening WiPay…"
-          : current?.active
-            ? "Resume WiPay checkout"
-            : `Pay ${price(deposit, currency)} with WiPay`}
-      </Button>
+      {payment?.settlement?.state === "failed" && (
+        <p>Balance payment declined. You can try again.</p>
+      )}
+      {q?.state === "sent" &&
+        status === "Quoted" &&
+        id &&
+        payToken &&
+        (quoteLabel(q) === "Expired" || q.date < today() ? (
+          <p>Contact Prezzi Tours for an updated quote.</p>
+        ) : decision ? (
+          <div className="space-y-2">
+            {decision === "changes" ? (
+              <Textarea
+                aria-label="Requested changes"
+                placeholder="What would you like to change?"
+                value={note}
+                maxLength={500}
+                onChange={(e) => write(e.target.value)}
+              />
+            ) : (
+              <p>Declining closes this booking request.</p>
+            )}
+            <Button
+              type="button"
+              disabled={busy || (decision === "changes" && !note.trim())}
+              onClick={() => pay(decision)}
+            >
+              {decision === "changes" ? "Send request" : "Confirm decline"}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              disabled={busy}
+              onClick={() => decide(null)}
+            >
+              Back
+            </Button>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <p className="text-xs">
+              {refundTerms} Accepting does not charge your card.
+            </p>
+            <Button
+              type="button"
+              className="prezzi-primary w-full min-h-11"
+              disabled={busy}
+              onClick={() => pay("accept")}
+            >
+              Accept quote
+            </Button>
+            <div className="flex gap-1 flex-wrap">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={busy}
+                onClick={() => decide("changes")}
+              >
+                Request changes
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                disabled={busy}
+                onClick={() => decide("decline")}
+              >
+                Decline
+              </Button>
+            </div>
+          </div>
+        ))}
+      {q?.state === "changes" && (
+        <p>We received your request. Watch your email for an updated quote.</p>
+      )}
+      {!q && !payment && !amount && <DepositSummary total={null} />}
+      {canPay &&
+        (active && active !== currency ? (
+          <p>Contact us to check the previous payment.</p>
+        ) : (
+          <>
+            <p className="text-xs">
+              WiPay charges in JMD only. US$1 = J${USD_TO_JMD_RATE}.
+            </p>
+            {active && (
+              <p>
+                Checkout started. If you just paid, wait for confirmation before
+                continuing.
+              </p>
+            )}
+            {!balancePhase && (
+              <>
+                <div className="flex justify-between flex-wrap">
+                  <span>30% deposit</span>
+                  <strong>{price(deposit, currency)}</strong>
+                </div>
+                <div className="flex justify-between flex-wrap">
+                  <span>Balance after deposit</span>
+                  <strong>{price(balance, currency)}</strong>
+                </div>
+              </>
+            )}
+            <Button
+              type="button"
+              className="prezzi-primary min-h-11 w-full h-auto whitespace-normal"
+              onClick={() => pay("pay")}
+            >
+              <CreditCard size={17} />
+              {active
+                ? "Resume WiPay checkout"
+                : balancePhase
+                  ? `Pay balance · ${price(charge, currency)}`
+                  : `Pay ${price(charge, currency)} with WiPay`}
+            </Button>
+            <p className="text-xs leading-relaxed">{refundTerms}</p>
+          </>
+        ))}
+      {busy && <p role="status">Please wait…</p>}
       {error && (
         <p role="alert" className="text-red-800">
           {error}
         </p>
       )}
-      <p className="text-xs leading-relaxed">{refundTerms}</p>
     </div>
   );
 }

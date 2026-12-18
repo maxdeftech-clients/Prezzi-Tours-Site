@@ -4,15 +4,16 @@ import { TOURS } from './src/data/toursData.ts';
 
 // Only project fields intended for guests. Older excursions encoded party size in notes.
 export function customerTrip(
-  row: Omit<Booking, 'internal' | 'version' | 'ages' | 'montego'>,
+  row: Omit<Booking, 'internal' | 'version' | 'ages' | 'montego'> & {version?:number},
 ): BookingRecord | CharterInquiry {
   const details = row.trip_details;
   const [ref, party, ...lines] = row.notes.split('\n');
   const match = /^Children: (\d+) \(under five: (\d+)\)/.exec(party);
-  const free = details?.free ?? Number(match?.[2] ?? 0);
+  const free = row.quote ? 0 : details?.free ?? Number(match?.[2] ?? 0);
   const common = {
     id: row.id,
     payment: row.payment,
+    quote: row.quote, version:row.version,
     preferredCurrency: details?.preferredCurrency,
     reference: details?.reference ?? ref,
     date: row.date,
@@ -22,7 +23,7 @@ export function customerTrip(
     pickupHub: row.pickup,
     adults: row.adults,
     status: row.status,
-    children: details?.children ?? Math.max(0, Number(match?.[1] ?? 0) - free),
+    children: row.quote?.children ?? details?.children ?? Math.max(0, Number(match?.[1] ?? 0) - free),
     createdAt: row.created_at.slice(0, 10),
   };
   if (row.service === 'combo') {

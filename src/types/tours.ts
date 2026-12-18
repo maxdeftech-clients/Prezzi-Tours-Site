@@ -111,6 +111,8 @@ export interface BookingRecord {
   guestName: string;
   guestEmail: string;
   preferredCurrency?: CurrencyCode;
+  quote?: import("../quotes").Quote | null;
+  version?: number;
   payToken?: string;
   payment?: import("../deposit").Payment | null;
   guestPhone: string;
@@ -137,6 +139,8 @@ export interface CharterInquiry {
   guestName: string;
   guestEmail: string;
   preferredCurrency?: CurrencyCode;
+  quote?: import("../quotes").Quote | null;
+  version?: number;
   payToken?: string;
   payment?: import("../deposit").Payment | null;
   guestPhone: string;

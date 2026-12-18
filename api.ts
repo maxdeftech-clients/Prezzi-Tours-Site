@@ -1,3 +1,5 @@
+import { proposal, quoteTotal } from "./src/quotes.ts";
+import { today } from "./src/bookings.ts";
 import { paymentToken } from "./wipay.ts";
 import { z } from "zod";
 const contact = z.object({
@@ -97,7 +99,7 @@ export async function bookings(req: Request, env: Env) {
             ? primary.emailAddress.trim().toLowerCase()
             : undefined;
         const select =
-          "id,created_at,service,date,name,email,phone,pickup,destination,adults,notes,status,amount,payment,trip_details,clerk_user_id";
+          "id,created_at,service,date,name,email,phone,pickup,destination,adults,notes,status,amount,payment,quote,version,trip_details,clerk_user_id";
         const trips = [];
         const filters: Record<string, string>[] = [
           { clerk_user_id: "eq." + owner },
@@ -128,7 +130,10 @@ export async function bookings(req: Request, env: Env) {
                   email &&
                   row.email.trim().toLowerCase() === email)
               )
-                trips.push({...customerTrip(row), payToken:paymentToken(row.id,key)});
+                trips.push({
+                  ...customerTrip(row),
+                  payToken: paymentToken(row.id, key),
+                });
             }
             offset += page.length;
           }
@@ -176,7 +181,9 @@ export async function bookings(req: Request, env: Env) {
         method,
         headers: {
           ...headers,
-          Prefer: messages ? "resolution=ignore-duplicates,return=minimal" : "resolution=ignore-duplicates,return=representation",
+          Prefer: messages
+            ? "resolution=ignore-duplicates,return=minimal"
+            : "resolution=ignore-duplicates,return=representation",
         },
         body: JSON.stringify(
           messages
@@ -184,10 +191,14 @@ export async function bookings(req: Request, env: Env) {
             : { ...x, clerk_user_id: owner },
         ),
       });
-      if (!r.ok) return reply({},502);
+      if (!r.ok) return reply({}, 502);
       // An ignored duplicate must never grant a caller access to an existing trip.
-      const inserted = !messages && (await r.json().catch(()=>[]))[0]?.id === x.id;
-      return reply({ id: x.id, payToken: inserted ? paymentToken(x.id,key) : undefined },201);
+      const inserted =
+        !messages && (await r.json().catch(() => []))[0]?.id === x.id;
+      return reply(
+        { id: x.id, payToken: inserted ? paymentToken(x.id, key) : undefined },
+        201,
+      );
     }
     if (messages) {
       const result = updateMessage.safeParse(body);
@@ -202,14 +213,73 @@ export async function bookings(req: Request, env: Env) {
       const [row] = await r.json();
       return row ? reply(row) : reply({}, 404);
     }
+    if (body && typeof body === "object" && "proposal" in body) {
+      const result = z
+        .object({
+          id: z.uuid(),
+          version: z.number().int().positive(),
+          internal: z.string().max(3000),
+          proposal,
+        })
+        .safeParse(body);
+      if (!result.success) return reply({}, 400);
+      const { id, version, internal, proposal: q } = result.data;
+      const amount = quoteTotal(q);
+      if (amount < 2.45 || amount > 9999999 || q.date < today())
+        return reply({}, 400);
+      const quote = {
+        ...q,
+        id: crypto.randomUUID(),
+        state: "sent",
+        expires: new Date(Date.now() + q.hours * 3600000).toISOString(),
+      };
+      const r = await fetch(
+        url +
+          "?id=eq." +
+          id +
+          "&version=eq." +
+          version +
+          "&status=in.(New,Contacted,Quoted)",
+        {
+          method,
+          headers,
+          body: JSON.stringify({
+            quote,
+            amount,
+            internal,
+            version: version + 1,
+            status: "Quoted",
+            date: q.date,
+            pickup: q.pickup,
+            adults: q.adults,
+          }),
+        },
+      );
+      if (!r.ok) return reply({}, 409);
+      const [updated] = await r.json();
+      return updated ? reply(updated) : reply({}, 409);
+    }
     const result = change.safeParse(body);
     if (!result.success) return reply({}, 400);
     const { id, version, ...fields } = result.data;
-    const r = await fetch(url + "?id=eq." + id + "&version=eq." + version, {
-      method,
-      headers,
-      body: JSON.stringify({ ...fields, version: version + 1 }),
-    });
+    const samePrice =
+      fields.amount === null ? "is.null" : "eq." + fields.amount;
+    const allowed = fields.status === "Quoted" ? "&status=eq.Quoted" : "";
+    const r = await fetch(
+      url +
+        "?id=eq." +
+        id +
+        "&version=eq." +
+        version +
+        "&amount=" +
+        samePrice +
+        allowed,
+      {
+        method,
+        headers,
+        body: JSON.stringify({ ...fields, version: version + 1 }),
+      },
+    );
     if (!r.ok) return reply({}, 502);
     const [updated] = (await r.json()) as unknown[];
     return updated ? reply(updated) : reply({}, 409);

@@ -88,9 +88,66 @@ test("only claimed jobs send, routing is separate and retries reuse provider key
 test("USD display preference still produces a JMD deposit notice", () => {
   const receipt = renderMail({
     ...job,
-    booking: { ...booking, trip_details: { ...booking.trip_details, preferredCurrency: "USD" } },
+    booking: {
+      ...booking,
+      trip_details: { ...booking.trip_details, preferredCurrency: "USD" },
+    },
   });
   assert.match(receipt.text, /JMD only/);
   assert.match(receipt.text, /JMD 9480\.00/);
   assert.doesNotMatch(receipt.text, /Preferred payment currency/);
+});
+
+test("quote and final receipt include the approved terms and both payment references", () => {
+  const quote = {
+    id: crypto.randomUUID(),
+    date: booking.date,
+    pickup: "Lobby",
+    adults: 2,
+    children: 0,
+    hours: 48,
+    discount: 10,
+    items: [{ label: "Tour", amount: 210 }],
+    message: "Private <trip>",
+    included: "Entry",
+    excluded: "Lunch",
+    state: "sent" as const,
+    expires: "2099-08-18",
+  };
+  const offer = renderMail({
+    ...job,
+    kind: "quote",
+    booking: { ...booking, quote, status: "Quoted" },
+  });
+  assert.match(offer.html, /Private &lt;trip&gt;/);
+  assert.match(offer.text, /Review quote/);
+  assert.doesNotMatch(offer.text, /sensitive memo/);
+  const final = renderMail({
+    ...job,
+    kind: "balance",
+    booking: {
+      ...booking,
+      status: "Confirmed",
+      payment: {
+        state: "paid",
+        captured: true,
+        currency: "JMD",
+        deposit: 9480,
+        balance: 22120,
+        transaction: "deposit-ref",
+        updated: "",
+        event: "payment.success",
+        settlement: {
+          amount: 22120,
+          transaction: "balance-ref",
+          state: "paid",
+          updated: "",
+          event: "payment.success",
+        },
+      },
+    },
+  });
+  assert.match(final.text, /deposit-ref/);
+  assert.match(final.text, /balance-ref/);
+  assert.match(final.text, /Outstanding: JMD 0.00/);
 });

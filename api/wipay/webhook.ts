@@ -52,7 +52,8 @@ export default {
     try {
       const result = await recordEvent(event);
       if (result === "retry") return new Response(null, { status: 503 });
-      if (result === "paid") waitUntil(deliver(process.env));
+      if (result === "paid" || result === "settled")
+        waitUntil(deliver(process.env));
       if (["review", "unmatched"].includes(result))
         console.warn("Check WiPay event", event.id);
       return Response.json({ received: true });

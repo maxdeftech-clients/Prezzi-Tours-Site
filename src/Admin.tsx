@@ -1,6 +1,9 @@
+import { QuoteEditor, QuoteCard } from "./components/Quote";
+import { quoteLabel } from "./quotes";
+import { received } from "./deposit";
 import { AdminPaymentTest } from "./AdminPaymentTest";
 import { PaymentReceipt, paymentLabel } from "./components/TripPayment";
-import { depositLines } from "./deposit";
+
 import { Input, Select, Textarea } from "./components/ui/input";
 import { Button } from "./components/ui/button";
 import { Label } from "./components/ui/label";
@@ -74,7 +77,7 @@ function Gate() {
             (
               {
                 403: "Access restricted to the designated administrator.",
-                409: "Booking changed. Close and refresh before editing.",
+                409: "Booking updated or checkout in progress. Refresh before editing. Active checkouts cannot be repriced.",
                 401: "Session unavailable. Sign in again.",
                 503: "Server configuration incomplete.",
               } as Record<number, string>
@@ -94,6 +97,7 @@ export function Dashboard({
   account: React.ReactNode;
 }) {
   const [tab, switchTab] = useState("Overview");
+  const [notice, notify] = useState("");
   const [rows, set] = useState<Booking[]>(),
     [busy, loading] = useState(false),
     [error, fail] = useState("");
@@ -101,6 +105,7 @@ export function Dashboard({
     [to, end] = useState(""),
     [service, choose] = useState(""),
     [status, filter] = useState(""),
+    [paymentFilter, filterPayments] = useState(""),
     [q, search] = useState(""),
     [selected, open] = useState<Booking>(),
     [sort, order] = useState("Newest");
@@ -150,6 +155,7 @@ export function Dashboard({
   );
   const results = range.filter(
     (x) =>
+      (!paymentFilter || paymentLabel(x.payment) === paymentFilter) &&
       (!status ||
         (status === "Priced"
           ? x.status !== "Cancelled" && x.amount !== null
@@ -169,7 +175,10 @@ export function Dashboard({
   );
   const [page, go] = useState(0),
     [reverse, flip] = useState(false);
-  useEffect(() => go(0), [q, status, from, to, service, sort, reverse, tab]);
+  useEffect(
+    () => go(0),
+    [q, status, paymentFilter, from, to, service, sort, reverse, tab],
+  );
   const sortFields = ["Guest", "Experience", "Trip date", "Status", "Amount"];
   const title = (x: Booking) => services[x.service]?.title ?? x.service;
   const value = (x: Booking) =>
@@ -202,6 +211,7 @@ export function Dashboard({
   function drill(s: string) {
     filter(s);
     search("");
+    filterPayments("");
     switchTab("Bookings");
     go(0);
     window.scrollTo(0, 0);
@@ -270,15 +280,21 @@ export function Dashboard({
     <div className="admin-area office">
       <PortalHeader account={account}>
         <nav aria-label="Administration">
-          {["Overview", "Bookings", "Analytics", "Inbox"].map(name => (
-            <Button key={name} variant="ghost" className="island-nav-link"
+          {["Overview", "Bookings", "Analytics", "Inbox"].map((name) => (
+            <Button
+              key={name}
+              variant="ghost"
+              className="island-nav-link"
               aria-current={tab === name ? "page" : undefined}
               onClick={() => {
+                notify("");
                 switchTab(name);
                 filter("");
+                filterPayments("");
                 search("");
                 window.scrollTo(0, 0);
-              }}>
+              }}
+            >
               {name}
             </Button>
           ))}
@@ -294,21 +310,27 @@ export function Dashboard({
               <div className="dates">
                 <CalendarDays size={16} />
                 <span>Trip dates</span>
-                <label><span>From</span><input
-                  aria-label="From"
-                  type="date"
-                  value={from}
-                  max={to}
-                  onChange={(e) => start(e.target.value)}
-                /></label>
+                <label>
+                  <span>From</span>
+                  <input
+                    aria-label="From"
+                    type="date"
+                    value={from}
+                    max={to}
+                    onChange={(e) => start(e.target.value)}
+                  />
+                </label>
                 <span className="range-divider">–</span>
-                <label><span>Until</span><input
-                  aria-label="Until"
-                  type="date"
-                  min={from}
-                  value={to}
-                  onChange={(e) => end(e.target.value)}
-                /></label>
+                <label>
+                  <span>Until</span>
+                  <input
+                    aria-label="Until"
+                    type="date"
+                    min={from}
+                    value={to}
+                    onChange={(e) => end(e.target.value)}
+                  />
+                </label>
                 {(from || to) && (
                   <button
                     onClick={() => {
@@ -331,6 +353,14 @@ export function Dashboard({
             </div>
             {error && <p role="alert">{error}</p>}
             {!rows && !error && <p>Loading bookings…</p>}
+            {notice && (
+              <p
+                role="status"
+                className="rounded-xl border border-[#cddfd3] bg-white p-4 my-3"
+              >
+                {notice}
+              </p>
+            )}
             {rows && (
               <>
                 <div className="tools">
@@ -346,19 +376,56 @@ export function Dashboard({
                       </option>
                     ))}
                   </select>
-                  <span>USD · Jamaica</span>
+                  {tab === "Bookings" ? (
+                    <select
+                      aria-label="Payment status"
+                      value={paymentFilter}
+                      onChange={(e) => filterPayments(e.target.value)}
+                    >
+                      <option value="">All payment statuses</option>
+                      {[
+                        "Unpaid",
+                        "Deposit paid",
+                        "Paid in full",
+                        "Payment declined",
+                        "Payment under review",
+                        "Refund processed",
+                      ].map((label) => (
+                        <option key={label}>{label}</option>
+                      ))}
+                    </select>
+                  ) : (
+                    <span>USD · Jamaica</span>
+                  )}
                 </div>
                 {tab === "Overview" && <AdminPaymentTest />}
-                {tab !== "Inbox" && range.some(x => x.payment) && (
+                {tab !== "Inbox" && range.some((x) => x.payment) && (
                   <section className="paper mb-4 p-5 flex flex-wrap items-center gap-x-8 gap-y-3">
-                    <h2>WiPay deposits received</h2>
-                    {(["USD","JMD"] as const).map(code => {
-                      const paid = range.filter(x => x.payment?.state==="paid" && x.payment.currency===code);
-                      const cents = paid.reduce((sum,x)=> sum+Math.round(x.payment!.deposit*100),0);
-                      return <div key={code} className="tabular-nums">
-                        <strong>{code} {(cents/100).toLocaleString("en-US",{minimumFractionDigits:2})}</strong>
-                        <span className="ml-2 text-xs">{paid.length} paid</span>
-                      </div>;
+                    <h2>WiPay payments received</h2>
+                    {(["USD", "JMD"] as const).map((code) => {
+                      const paid = range.filter(
+                        (x) =>
+                          x.payment?.state === "paid" &&
+                          x.payment.currency === code,
+                      );
+                      const cents = paid.reduce(
+                        (sum, x) =>
+                          sum + Math.round(received(x.payment!) * 100),
+                        0,
+                      );
+                      return (
+                        <div key={code} className="tabular-nums">
+                          <strong>
+                            {code}{" "}
+                            {(cents / 100).toLocaleString("en-US", {
+                              minimumFractionDigits: 2,
+                            })}
+                          </strong>
+                          <span className="ml-2 text-xs">
+                            {paid.length} paid
+                          </span>
+                        </div>
+                      );
                     })}
                   </section>
                 )}
@@ -433,7 +500,7 @@ export function Dashboard({
                         value={status}
                         onChange={(e) => filter(e.target.value)}
                       >
-                        <option value="">All statuses</option>
+                        <option value="">All booking statuses</option>
                         {[
                           ...statuses,
                           "Needs pricing",
@@ -447,15 +514,28 @@ export function Dashboard({
                       </select>
                     </div>
                     <div className="compact-sort">
-                      <select aria-label="Sort bookings" value={sort}
-                        onChange={e => { order(e.target.value); flip(false); }}>
-                        {["Newest", ...sortFields].map(field =>
-                          <option key={field} value={field}>Sort by {field.toLowerCase()}</option>
-                        )}
+                      <select
+                        aria-label="Sort bookings"
+                        value={sort}
+                        onChange={(e) => {
+                          order(e.target.value);
+                          flip(false);
+                        }}
+                      >
+                        {["Newest", ...sortFields].map((field) => (
+                          <option key={field} value={field}>
+                            Sort by {field.toLowerCase()}
+                          </option>
+                        ))}
                       </select>
-                      <Button variant="outline" aria-label="Reverse sort direction"
-                        onClick={() => flip(!reverse)}>
-                        {reverse !== (sort === "Newest" || sort === "Amount") ? "Descending" : "Ascending"}
+                      <Button
+                        variant="outline"
+                        aria-label="Reverse sort direction"
+                        onClick={() => flip(!reverse)}
+                      >
+                        {reverse !== (sort === "Newest" || sort === "Amount")
+                          ? "Descending"
+                          : "Ascending"}
                       </Button>
                     </div>
                     <Table>
@@ -526,10 +606,15 @@ export function Dashboard({
                                 <span className="badge" data-state={x.status}>
                                   {x.status}
                                 </span>
+                                {x.quote && (
+                                  <small>{quoteLabel(x.quote)}</small>
+                                )}
                               </TableCell>
                               <TableCell>
                                 <b>{money(x.amount)}</b>
-                                {x.payment && <div className="text-xs mt-1">{paymentLabel(x.payment)} · {x.payment.currency} {x.payment.deposit.toLocaleString()}</div>}
+                                <div className="text-xs mt-1">
+                                  Payment · {paymentLabel(x.payment)}
+                                </div>
                               </TableCell>
                               <TableCell>
                                 <span className="open-booking">View</span>
@@ -583,6 +668,11 @@ export function Dashboard({
                 request={request}
                 close={() => open(undefined)}
                 saved={(updated) => {
+                  notify(
+                    updated.quote && updated.quote.id !== selected.quote?.id
+                      ? "Quote saved and queued for email to " + updated.email
+                      : "Booking updated.",
+                  );
                   set(rows?.map((x) => (x.id === updated.id ? updated : x)));
                   open(undefined);
                 }}
@@ -605,9 +695,9 @@ function Editor({
   close: () => void;
   saved: (x: Booking) => void;
 }) {
+  const [writing, compose] = useState(false);
   const [error, fail] = useState(""),
     [busy, set] = useState(false),
-    [quote, setQuote] = useState(x.amount),
     [status, choose] = useState<string>(x.status);
   return (
     <Sheet
@@ -646,76 +736,107 @@ function Editor({
           {x.ages.length > 0 && "(ages " + x.ages.join(", ") + ")"}
         </p>
         <p className="whitespace-pre-wrap">{x.notes}</p>
-        <form
-          className="space-y-4"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            set(true);
-            fail("");
-            const data = new FormData(e.currentTarget);
-            try {
-              saved(
-                await request({
-                  id: x.id,
-                  version: x.version,
-                  status,
-                  internal: data.get("internal"),
-                  amount:
-                    data.get("amount") === ""
-                      ? null
-                      : Number(data.get("amount")),
-                }),
-              );
-            } catch (err) {
-              fail((err as Error).message);
-            } finally {
-              set(false);
-            }
-          }}
-        >
-          <Label>
-            Status
-            <Select value={status} onChange={(e) => choose(e.target.value)}>
-              {statuses.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </Select>
-          </Label>
-          <Label>
-            Prezzi quote (USD)
-            <Input
-              type="number"
-              min="0"
-              max="9999999"
-              step=".01"
-              name="amount" readOnly={!!x.payment?.captured}
-              required={["Quoted", "Confirmed", "Completed"].includes(status)}
-              defaultValue={x.amount ?? ""}
-              onChange={e => setQuote(e.target.validity.valid && e.target.value ? e.target.valueAsNumber : null)}
+        {x.quote && !writing && <QuoteCard q={x.quote} />}
+        {!x.payment && <p>Payment · Unpaid</p>}
+        {["New", "Contacted", "Quoted"].includes(x.status) &&
+          !x.payment?.captured && (
+            <Button
+              type="button"
+              disabled={busy}
+              variant="outline"
+              className="w-full"
+              onClick={() => compose(!writing)}
+            >
+              {writing
+                ? "Back to booking"
+                : x.quote
+                  ? "Revise quote"
+                  : "Create quote"}
+            </Button>
+          )}
+        {writing ? (
+          <>
+            <QuoteEditor
+              booking={x}
+              busy={busy}
+              send={async (proposal) => {
+                set(true);
+                fail("");
+                try {
+                  saved(
+                    await request({
+                      id: x.id,
+                      version: x.version,
+                      internal: x.internal,
+                      proposal,
+                    }),
+                  );
+                } catch (err) {
+                  fail((err as Error).message);
+                } finally {
+                  set(false);
+                }
+              }}
             />
-          </Label>
-          <div className="text-sm space-y-1">
-            {depositLines(quote, money).map(line => (
-              <div key={line.label} className="flex justify-between flex-wrap gap-x-2">
-                <span>{line.label}</span><strong>{line.amount}</strong>
-              </div>
-            ))}
-          </div>
-          <Label>
-            Internal notes
-            <Textarea
-              rows={5}
-              name="internal"
-              defaultValue={x.internal}
-              maxLength={3000}
-            />
-          </Label>
-          {error && <p role="alert">{error}</p>}
-          <Button type="submit" className="cta h-auto" disabled={busy}>
-            Save changes
-          </Button>
-          <p>Contact the guest separately to share a quote or confirmation.</p>
-        </form>
+            {error && <p role="alert">{error}</p>}
+          </>
+        ) : (
+          <form
+            className="space-y-4"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              set(true);
+              fail("");
+              const data = new FormData(e.currentTarget);
+              try {
+                saved(
+                  await request({
+                    id: x.id,
+                    version: x.version,
+                    status,
+                    internal: data.get("internal"),
+                    amount: x.amount,
+                  }),
+                );
+              } catch (err) {
+                fail((err as Error).message);
+              } finally {
+                set(false);
+              }
+            }}
+          >
+            <Label>
+              Booking status
+              <Select value={status} onChange={(e) => choose(e.target.value)}>
+                {statuses
+                  .filter((s) =>
+                    !x.quote
+                      ? s !== "Quoted" || x.status === "Quoted"
+                      : x.payment?.captured
+                        ? ["Confirmed", "Completed", "Cancelled"].includes(s)
+                        : [x.status, "Cancelled"].includes(s),
+                  )
+                  .map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+              </Select>
+            </Label>
+            <div>Trip total · {money(x.amount)}</div>
+            <Label>
+              Internal notes
+              <Textarea
+                rows={5}
+                name="internal"
+                defaultValue={x.internal}
+                maxLength={3000}
+              />
+            </Label>
+            {error && <p role="alert">{error}</p>}
+            <Button type="submit" className="cta h-auto" disabled={busy}>
+              Save changes
+            </Button>
+          </form>
+        )}
       </SheetContent>
     </Sheet>
   );

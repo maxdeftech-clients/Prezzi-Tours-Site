@@ -1,4 +1,4 @@
-import { TripPayment, type Summary } from "./TripPayment";
+import { TripPayment, paymentLabel, type Summary } from "./TripPayment";
 import { depositLines } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from './ui/card';
@@ -37,6 +37,16 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
   const [copiedRef, setCopiedRef] = useState<string | null>(null);
   const [activePdfData, setActivePdfData] = useState<TripPdfDocumentData | null>(null);
 
+  function receiptLines(row:BookingRecord|CharterInquiry) {
+    const p=row.payment;
+    const lines=[{label:"Payment status",amount:paymentLabel(p)}];
+    if(p?.state==="paid"){
+      lines.push({label:"Deposit received",amount:p.currency+" "+p.deposit.toFixed(2)});
+      if(p.settlement?.state==="paid")lines.push({label:"Final payment received",amount:p.currency+" "+p.settlement.amount.toFixed(2)});
+      lines.push({label:"Outstanding balance",amount:p.currency+" "+(p.settlement?.state==="paid"?0:p.balance).toFixed(2)});
+    }
+    return lines;
+  }
   const openBookingPdf = (b: BookingRecord) => {
     const matchedTour = TOURS.find((t) => t.id === b.tourId);
     const isInquire = b.pricingType === 'inquire';
@@ -64,7 +74,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
       pricing: {
         label: isInquire ? 'Pricing Status' : 'Trip total',
         totalLabel: isInquire ? 'Quote Pending' : formatPrice(b.totalPrice, { includeCode: true }),
-        breakdownLines: depositLines(isInquire ? null : b.totalPrice, value => formatPrice(value, {includeCode: true})),
+        breakdownLines: b.payment ? receiptLines(b) : depositLines(isInquire ? null : b.totalPrice, value => formatPrice(value, {includeCode: true})),
         note: b.notes ? `Notes: ${b.notes}` : undefined,
       },
       sections: matchedTour
@@ -94,7 +104,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
     setActivePdfData({
       kind: 'combo',
       filename: `Prezzi-Tours-${c.reference}.pdf`,
-      documentTitle: 'Custom Combo & Charter Estimate',
+      documentTitle: c.quoted?'Custom Combo & Charter Summary':'Custom Combo & Charter Estimate',
       referenceCode: c.reference,
       statusLabel: c.status ?? 'Estimate Saved',
       headline: c.tierName,
@@ -109,19 +119,19 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
       pricing: {
         label: c.quoted ? 'Trip total' : 'Estimated Total (Fixed Items)',
         totalLabel: formatPrice(c.estimatedTotal, { includeCode: true }),
-        breakdownLines: c.stops.map((s) => ({
+        breakdownLines: c.payment?receiptLines(c):c.quote?depositLines(c.estimatedTotal,value=>formatPrice(value,{includeCode:true})):c.stops.map((s) => ({
           label: s,
           amount: c.inquiryStops?.includes(s) ? 'Quote Requested' : 'Fixed Estimate',
         })),
         note:
-          c.inquiryStops && c.inquiryStops.length > 0
+          !c.quote && c.inquiryStops && c.inquiryStops.length > 0
             ? `Inquiry activities excluded from estimate: ${c.inquiryStops.join(', ')}`
             : undefined,
       },
       sections: [
         {
           title: 'Selected Activities',
-          items: c.stops.map((s) => ({ title: s })),
+          items: c.quote?c.quote.items.map(i=>({title:i.label,detail:formatPrice(i.amount)})):c.stops.map((s) => ({ title: s })),
         },
       ],
       whatsappSummary: `Hi Prezzitours! Following up on combo/charter ${c.reference} (${c.tierName}) on ${c.date} from ${c.pickupHub} for ${partySummary}. Activities: ${c.stops.join(', ')}.`,
@@ -144,11 +154,13 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
   }, []);
   function synced<T extends BookingRecord | CharterInquiry>(trip:T):T {
     const last = trip.id && updates[trip.id];
-    if (!last || trip.payment?.captured || (account && !last.payment?.captured)) return trip;
+    if (!last || (trip.version??0)>(last.version??0)) return trip;
     const revised = last.amount === null ? {} : "tourId" in trip
       ? { totalPrice:last.amount, pricingType:"fixed" }
-      : { estimatedTotal:last.amount, quoted:last.status !== "New" };
-    return {...trip,...revised,status:last.status,payment:last.payment};
+      : { estimatedTotal:last.amount, quoted:!!last.quote||last.status !== "New" };
+    const q=last.quote;
+    const details=q?{date:q.date,pickupHub:q.pickup,adults:q.adults,children:q.children,underFiveCount:0,underFive:0,passengers:q.adults+q.children}:{};
+    return {...trip,...revised,...details,quote:q,version:last.version,status:last.status,payment:last.payment};
   }
   const [view, setView] = useState('all');
   const [removing, askRemove] = useState<string>();
@@ -218,7 +230,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                   <CardHeader>
                     {image && <OptimizedImage alt="" loading="lazy" src={image} sizes="96px" />}
                     <div>
-                      <span className="record-status">{row.item.status ?? 'Combo estimate'}</span>
+                      <span className="record-status">Booking · {row.item.status ?? 'Combo estimate'}</span>
                       <CardTitle>{title}</CardTitle>
                       <Button
                         size="sm"
@@ -252,7 +264,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                       <Users />
                       {count} {count === 1 ? 'guest' : 'guests'} · {guestName}
                     </p>
-                    {c && (
+                    {c && !c.quote && (
                       <Table aria-label={'Activities for ' + reference}>
                         <TableHeader>
                           <TableRow>

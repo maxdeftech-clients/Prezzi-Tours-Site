@@ -113,12 +113,28 @@ function Portal({ session }: { session: Session }) {
   const upcoming = records.filter(
     (r) => r.status === "Confirmed" && r.date >= today(),
   );
+  const reviews = records.filter(
+    (r) =>
+      r.status === "Quoted" &&
+      r.quote?.state === "sent" &&
+      Date.parse(r.quote.expires) > Date.now(),
+  );
+  const balances = records.filter(
+    (r) =>
+      r.payment?.state === "paid" &&
+      (!r.payment.settlement || r.payment.settlement.state === "failed") &&
+      r.status !== "Cancelled",
+  );
   const filtered =
     filter === "Upcoming"
       ? upcoming
-      : filter === "Pending requests"
-        ? pending
-        : records;
+      : filter === "Quotes to review"
+        ? reviews
+        : filter === "Balances due"
+          ? balances
+          : filter === "Pending requests"
+            ? pending
+            : records;
   const title = next
     ? "tourTitle" in next
       ? next.tourTitle
@@ -145,16 +161,16 @@ function Portal({ session }: { session: Session }) {
   return (
     <Tabs value={tab} onValueChange={change} className="customer trip-planner">
       <PortalHeader account={<UserButton />}>
-          <TabsList aria-label="Customer portal">
-            {["Overview", "My bookings", "Profile"].map((label, i) => (
-              <TabsTrigger
-                key={label}
-                value={["overview", "bookings", "profile"][i]}
-              >
-                {label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+        <TabsList aria-label="Customer portal">
+          {["Overview", "My bookings", "Profile"].map((label, i) => (
+            <TabsTrigger
+              key={label}
+              value={["overview", "bookings", "profile"][i]}
+            >
+              {label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
       </PortalHeader>
       <main className="mx-auto max-w-[1200px]">
         <TabsContent value="overview" className="customer-pane">
@@ -235,6 +251,8 @@ function Portal({ session }: { session: Session }) {
                     {[
                       ["Upcoming", upcoming.length],
                       ["Pending requests", pending.length],
+                      ["Quotes to review", reviews.length],
+                      ["Balances due", balances.length],
                       ["All bookings", records.length],
                     ].map(([label, n]) => (
                       <button
