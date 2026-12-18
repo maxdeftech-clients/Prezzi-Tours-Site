@@ -14,7 +14,7 @@ export function paymentToken(id: string, secret: string) {
     .digest("hex");
 }
 
-async function db(path: string, method = "GET", body?: object) {
+export async function db(path: string, method = "GET", body?: object) {
   const r = await fetch(process.env.SUPABASE_URL + "/rest/v1/" + path, {
     method,
     cache: "no-store",
@@ -130,30 +130,13 @@ export async function checkout(request: Request) {
     });
     const update = (changes: object) =>
       db("prezzi_orders?id=eq." + oid + "&state=eq.starting", "PATCH", changes);
-    const res = await fetch(gateway + "/plugins/payments/request", {
-      method: "POST",
-      redirect: "error",
-      signal: AbortSignal.timeout(12000),
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        account_number: Number(process.env.WIPAY_ACCOUNT_NUMBER),
-        country_code: "JM",
-        currency,
-        environment: "live",
-        fee_structure: "merchant_absorb",
-        method: "credit_card_co",
-        order_id: oid,
-        origin: "PrezziTours",
-        response_url: site + "/api/wipay/return",
-        total: deposit,
-        email: b.email,
-      }),
-    }).catch(() => null);
-    const data = await res?.json().catch(() => null);
-    const url = URL.canParse(data?.url) ? new URL(data.url) : null;
+    const { res, url, data } = await hostedCheckout(
+      oid,
+      currency,
+      deposit,
+      b.email,
+      false,
+    );
     if (!res?.ok || !url || url.origin !== gateway || !data.transaction_id) {
       // No checkout link has been shared with the customer.
       await update({ state: "failed" });
@@ -192,12 +175,53 @@ export async function recordEvent(event: {
     !z.uuid().safeParse(event.id).success
   )
     return "retry";
-  return db("rpc/prezzi_payment_event", "POST", {
-    eid: event.id,
-    kind: event.event,
-    oid: d.order_id ?? null,
-    txn: d.transaction_id ?? null,
-    code: d.currency ?? null,
-    paid: /^\d+(\.\d{1,2})?$/.test(String(d.total)) ? Number(d.total) : null,
-  });
+  const test =
+    typeof d.order_id === "string" && /^T[0-9a-f]{14}$/.test(d.order_id);
+  return db(
+    test ? "rpc/prezzi_test_event" : "rpc/prezzi_payment_event",
+    "POST",
+    {
+      eid: event.id,
+      kind: event.event,
+      oid: d.order_id ?? null,
+      txn: d.transaction_id ?? null,
+      code: d.currency ?? null,
+      paid: /^\d+(\.\d{1,2})?$/.test(String(d.total)) ? Number(d.total) : null,
+    },
+  );
+}
+
+export async function hostedCheckout(
+  oid: string,
+  currency: "USD" | "JMD",
+  amount: number,
+  email: string,
+  admin: boolean,
+) {
+  const res = await fetch(gateway + "/plugins/payments/request", {
+    method: "POST",
+    redirect: "error",
+    signal: AbortSignal.timeout(12000),
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      account_number: Number(process.env.WIPAY_ACCOUNT_NUMBER),
+      country_code: "JM",
+      currency,
+      environment: "live",
+      fee_structure: "merchant_absorb",
+      method: "credit_card_co",
+      order_id: oid,
+      origin: "PrezziTours",
+      response_url:
+        site + (admin ? "/api/wipay/test-return" : "/api/wipay/return"),
+      total: amount.toFixed(2),
+      email,
+    }),
+  }).catch(() => null);
+  const data = await res?.json().catch(() => null);
+  const url = URL.canParse(data?.url) ? new URL(data.url) : null;
+  return { res, url, data };
 }

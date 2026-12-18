@@ -1,3 +1,4 @@
+import { AdminPaymentTest } from "./AdminPaymentTest";
 import { PaymentReceipt, paymentLabel } from "./components/TripPayment";
 import { depositLines } from "./deposit";
 import { Input, Select, Textarea } from "./components/ui/input";
@@ -347,6 +348,7 @@ export function Dashboard({
                   </select>
                   <span>USD · Jamaica</span>
                 </div>
+                {tab === "Overview" && <AdminPaymentTest />}
                 {tab !== "Inbox" && range.some(x => x.payment) && (
                   <section className="paper mb-4 p-5 flex flex-wrap items-center gap-x-8 gap-y-3">
                     <h2>WiPay deposits received</h2>

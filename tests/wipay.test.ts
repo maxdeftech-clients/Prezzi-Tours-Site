@@ -104,7 +104,7 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
     }
     assert.equal(url, "https://jm.wipayfinancial.com/plugins/payments/request");
     assert.equal(body.environment, "live");
-    assert.equal(body.total, body.currency === "JMD" ? 9480 : 60);
+    assert.equal(body.total, body.currency === "JMD" ? "9480.00" : "60.00");
     assert.equal(body.order_id, order?.id);
     assert.ok(!String(init.body).includes("server-key"));
     calls++;
@@ -140,4 +140,22 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
   }
   assert.equal(calls, 2);
   assert.equal(callback.fetch().status, 303);
+});
+
+import adminTest, { testPrice } from "../api/wipay/admin-test.ts";
+test("admin test has exact 30/70 amounts above the Jamaican gateway minimums", () => {
+  assert.deepEqual(testPrice(74), { total: 2.5, deposit: 0.75, balance: 1.75 });
+  assert.deepEqual(testPrice(11470), {
+    total: 382.4,
+    deposit: 114.72,
+    balance: 267.68,
+  });
+});
+test("unauthenticated requests cannot access test payments", async () => {
+  for (const method of ["GET", "POST"]) {
+    const res = await adminTest.fetch(
+      new Request("https://example.org/api/wipay/admin-test", { method }),
+    );
+    assert.equal(res.status, 403);
+  }
 });
