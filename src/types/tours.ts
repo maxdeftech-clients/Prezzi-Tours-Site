@@ -114,6 +114,7 @@ export interface BookingRecord {
   quote?: import("../quotes").Quote | null;
   version?: number;
   payToken?: string;
+  cancellation?: import("../cancellation").Cancellation | null;
   payment?: import("../deposit").Payment | null;
   guestPhone: string;
   notes: string;
@@ -142,6 +143,7 @@ export interface CharterInquiry {
   quote?: import("../quotes").Quote | null;
   version?: number;
   payToken?: string;
+  cancellation?: import("../cancellation").Cancellation | null;
   payment?: import("../deposit").Payment | null;
   guestPhone: string;
   estimatedTotal: number;

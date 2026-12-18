@@ -27,7 +27,7 @@ export const TOUR_POLICIES: PolicyDocument[] = [
       },
       {
         heading: 'How to cancel',
-        body: 'Contact Prezzi Tours with your booking reference. Removing a trip from your browser does not cancel your reservation or request a refund.',
+        body: 'Sign in to My Bookings, select Request cancellation and submit your reason, or contact Prezzi Tours with your booking reference. Your booking remains active while we review the request. We email you the decision. Approved refunds are processed manually and you can track progress in My Bookings. Removing a trip from your browser does not cancel your reservation or request a refund.',
       },
     ],
   },

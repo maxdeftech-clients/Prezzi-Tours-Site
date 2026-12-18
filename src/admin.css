@@ -450,3 +450,18 @@
   flex:1 1 200px;
   max-width:100%;
 }
+
+.admin-area[role="dialog"] label:has(> input[type="checkbox"]) {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-weight:500;
+}
+.admin-area[role="dialog"] input[type="checkbox"] {
+  flex:0 0 17px;
+  width:17px;
+  height:17px;
+  margin-top:2px;
+  padding:0;
+  accent-color:var(--pt-ink);
+}

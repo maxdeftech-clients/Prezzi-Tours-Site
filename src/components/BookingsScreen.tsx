@@ -1,4 +1,6 @@
 import { TripPayment, paymentLabel, type Summary } from "./TripPayment";
+import {refundLabel,refund} from "../cancellation";
+import {CustomerCancellation} from "./Cancellation";
 import { depositLines, refundTerms } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from './ui/card';
@@ -43,7 +45,12 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
     if(p?.state==="paid"){
       lines.push({label:p.phase==="full"?"Full payment received":"Deposit received",amount:p.currency+" "+p.deposit.toFixed(2)});
       if(p.settlement?.state==="paid")lines.push({label:"Final payment received",amount:p.currency+" "+p.settlement.amount.toFixed(2)});
-      lines.push({label:"Outstanding balance",amount:p.currency+" "+(p.settlement?.state==="paid"?0:p.balance).toFixed(2)});
+      if(row.status!=="Cancelled") lines.push({label:"Outstanding balance",amount:p.currency+" "+(p.settlement?.state==="paid"?0:p.balance).toFixed(2)});
+    }
+    const c=row.cancellation;
+    if(c){
+      lines.push({label:"Cancellation",amount:c.state});
+      if(c.state!=="Declined") lines.push({label:c.state==="Requested"?"Estimated refund":"Refund",amount:refundLabel(c.state==="Requested"?refund(p):c)});
     }
     return lines;
   }
@@ -74,7 +81,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
       pricing: {
         label: isInquire ? 'Pricing Status' : 'Trip total',
         totalLabel: isInquire ? 'Quote Pending' : formatPrice(b.totalPrice, { includeCode: true }),
-        breakdownLines: b.payment ? receiptLines(b) : depositLines(isInquire ? null : b.totalPrice, value => formatPrice(value, {includeCode: true})),
+        breakdownLines: b.payment || b.cancellation ? receiptLines(b) : depositLines(isInquire ? null : b.totalPrice, value => formatPrice(value, {includeCode: true})),
         note: b.notes ? `Notes: ${b.notes}` : undefined,
       },
       sections: matchedTour
@@ -119,7 +126,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
       pricing: {
         label: c.quoted ? 'Trip total' : 'Estimated Total (Fixed Items)',
         totalLabel: formatPrice(c.estimatedTotal, { includeCode: true }),
-        breakdownLines: c.payment?receiptLines(c):c.quote?depositLines(c.estimatedTotal,value=>formatPrice(value,{includeCode:true})):c.stops.map((s) => ({
+        breakdownLines: c.payment||c.cancellation?receiptLines(c):c.quote?depositLines(c.estimatedTotal,value=>formatPrice(value,{includeCode:true})):c.stops.map((s) => ({
           label: s,
           amount: c.inquiryStops?.includes(s) ? 'Quote Requested' : 'Fixed Estimate',
         })),
@@ -160,7 +167,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
       : { estimatedTotal:last.amount, quoted:!!last.quote||last.status !== "New" };
     const q=last.quote;
     const details=q?{date:q.date,pickupHub:q.pickup,adults:q.adults,children:q.children,underFiveCount:0,underFive:0,passengers:q.adults+q.children}:{};
-    return {...trip,...revised,...details,quote:q,version:last.version,status:last.status,payment:last.payment};
+    return {...trip,...revised,...details,quote:q,version:last.version,status:last.status,payment:last.payment,cancellation:last.cancellation??trip.cancellation};
   }
   const [view, setView] = useState('all');
   const [removing, askRemove] = useState<string>();
@@ -187,7 +194,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
       </header>
       <details className="rounded-xl border border-[#d8e4dc] bg-white/80 p-4 text-sm leading-relaxed">
         <summary className="cursor-pointer font-semibold">Cancellations and refunds</summary>
-        <p className="mt-2">{refundTerms} To cancel, contact Prezzi Tours with your booking reference. Removing a browser copy does not cancel a trip.</p>
+        <p className="mt-2">{refundTerms} Sign in to request cancellation here or contact Prezzi Tours with your booking reference. Removing a browser copy does not cancel a trip.</p>
       </details>
       {error && (
         <Card role="alert">
@@ -301,6 +308,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                       </strong>
                     </div>
                     <TripPayment trip={row.item} onSync={sync} />
+                    {account&&<CustomerCancellation trip={row.item} refresh={refresh}/>}
                     <div className="flex flex-wrap gap-2">
                       <Button
                         size="sm"

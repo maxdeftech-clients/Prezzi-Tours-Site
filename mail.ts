@@ -10,10 +10,18 @@ import { customerTrip } from "./customerTrip.ts";
 import { money, type Booking } from "./src/bookings.ts";
 
 type Contact = { name: string; email: string; phone: string; message: string };
+import {
+  descriptions,
+  refundLabel,
+  type Cancellation,
+} from "./src/cancellation.ts";
 type Job = {
+  cancellation?: Cancellation;
   id: string;
   quote_id?: string;
   kind:
+    | "cancel_guest"
+    | "cancel_admin"
     | "quote"
     | "response"
     | "balance"
@@ -35,12 +43,18 @@ const escape = (s: string) =>
 
 export function renderMail(job: Job) {
   const { kind, booking: b, contact } = job;
-  const admin = kind === "response" || kind === "booking" || kind === "message";
+  const c = job.cancellation;
+  const admin =
+    kind === "cancel_admin" ||
+    kind === "response" ||
+    kind === "booking" ||
+    kind === "message";
   const trip = b ? customerTrip(b) : null;
   const ref = trip?.reference ?? "";
   const quote = b?.quote;
-  const title =
-    kind === "quote"
+  const title = c
+    ? "Cancellation · " + c.state
+    : kind === "quote"
       ? "Your personalized quote is ready"
       : kind === "balance"
         ? "Your trip is paid in full"
@@ -56,8 +70,9 @@ export function renderMail(job: Job) {
                   ? "Quote request received"
                   : "Booking request received";
   const subject = "Prezzi Tours | " + title + (ref ? " · " + ref : "");
-  const intro =
-    kind === "quote"
+  const intro = c
+    ? descriptions[c.state]
+    : kind === "quote"
       ? "Review your quote in My Bookings. On another device, sign in with the email used for your booking. Accept and pay in full or pay a 30% deposit to confirm."
       : kind === "balance"
         ? "Thank you. We received the remaining balance for your trip."
@@ -94,73 +109,96 @@ export function renderMail(job: Job) {
       ["Guests", String(count)],
       ["Pickup", trip.pickupHub],
       [
-        kind === "confirmed" ? "Trip total (USD)" : "Estimate (USD)",
+        kind === "confirmed" || c ? "Trip total (USD)" : "Estimate (USD)",
         money(b.amount),
       ],
     );
-    if (b.amount !== null) {
-      const total =
-        b.payment?.currency === "JMD"
-          ? b.payment.deposit + b.payment.balance
-          : b.amount * USD_TO_JMD_RATE;
-      rows.push(["Trip total (JMD)", paymentPrice(total, "JMD")]);
-    }
-    if (quote && (kind === "quote" || kind === "response")) {
-      for (const item of quote.items)
-        rows.push(["Item", item.label + " · USD " + item.amount.toFixed(2)]);
-      if (quote.discount) rows.push(["Discount", money(quote.discount)]);
-      for (const [key, val] of [
-        ["Included", quote.included],
-        ["Excluded", quote.excluded],
-        ["Message", quote.message],
-        ["Guest response", quote.response ?? ""],
-      ])
-        if (val) rows.push([key, val]);
-      rows.push(["Quote expires", new Date(quote.expires).toUTCString()]);
-    }
-    if (b.payment?.state === "paid") {
-      const p = b.payment;
+    if (c) {
       rows.push(
+        ["Initiated by", c.source],
+        ["Reason", c.reason],
         [
-          p.phase === "full" ? "Full payment received" : "Deposit received",
-          p.currency + " " + p.deposit.toFixed(2),
+          c.state === "Requested" ? "Estimated refund" : "Refund",
+          c.state === "Declined" ? "Not approved" : refundLabel(c),
         ],
-        [
-          p.phase === "full" ? "Outstanding" : "Balance after deposit",
-          p.currency + " " + p.balance.toFixed(2),
-        ],
-        ["WiPay transaction", p.transaction],
+        ["Updated", new Date(c.updated).toUTCString()],
       );
-      if (p.settlement?.state === "paid")
+      if (c.message) rows.push(["Update", c.message]);
+      if (admin)
+        rows.push([
+          "Processing",
+          "Manual only. Verify the transaction history before issuing a refund.",
+        ]);
+    } else {
+      if (b.amount !== null) {
+        const total =
+          b.payment?.currency === "JMD"
+            ? b.payment.deposit + b.payment.balance
+            : b.amount * USD_TO_JMD_RATE;
+        rows.push(["Trip total (JMD)", paymentPrice(total, "JMD")]);
+      }
+      if (quote && (kind === "quote" || kind === "response")) {
+        for (const item of quote.items)
+          rows.push(["Item", item.label + " · USD " + item.amount.toFixed(2)]);
+        if (quote.discount) rows.push(["Discount", money(quote.discount)]);
+        for (const [key, val] of [
+          ["Included", quote.included],
+          ["Excluded", quote.excluded],
+          ["Message", quote.message],
+          ["Guest response", quote.response ?? ""],
+        ])
+          if (val) rows.push([key, val]);
+        rows.push(["Quote expires", new Date(quote.expires).toUTCString()]);
+      }
+      if (b.payment?.state === "paid") {
+        const p = b.payment;
         rows.push(
-          ["Final payment", p.currency + " " + p.settlement.amount.toFixed(2)],
-          ["Balance transaction", p.settlement.transaction],
-          ["Outstanding", p.currency + " 0.00"],
+          [
+            p.phase === "full" ? "Full payment received" : "Deposit received",
+            p.currency + " " + p.deposit.toFixed(2),
+          ],
+          [
+            p.phase === "full" ? "Outstanding" : "Balance after deposit",
+            p.currency + " " + p.balance.toFixed(2),
+          ],
+          ["WiPay transaction", p.transaction],
         );
-    } else if (!b.payment) {
-      rows.push(
-        [
-          "Payment currency",
-          process.env.WIPAY_USD_ENABLED === "true" ? "USD or JMD" : "JMD only",
-        ],
-        [
-          "Payment options",
-          "Pay in full or pay 30% now and 70% later in My Bookings.",
-        ],
-      );
-      for (const line of depositLines(
-        b.amount,
-        (usd) => "JMD " + (usd * USD_TO_JMD_RATE).toFixed(2),
-      ))
-        rows.push([line.label, line.amount]);
+        if (p.settlement?.state === "paid")
+          rows.push(
+            [
+              "Final payment",
+              p.currency + " " + p.settlement.amount.toFixed(2),
+            ],
+            ["Balance transaction", p.settlement.transaction],
+            ["Outstanding", p.currency + " 0.00"],
+          );
+      } else if (!b.payment) {
+        rows.push(
+          [
+            "Payment currency",
+            process.env.WIPAY_USD_ENABLED === "true"
+              ? "USD or JMD"
+              : "JMD only",
+          ],
+          [
+            "Payment options",
+            "Pay in full or pay 30% now and 70% later in My Bookings.",
+          ],
+        );
+        for (const line of depositLines(
+          b.amount,
+          (usd) => "JMD " + (usd * USD_TO_JMD_RATE).toFixed(2),
+        ))
+          rows.push([line.label, line.amount]);
+      }
+      const estimate = b.payment && customerRefundEstimate(b.payment);
+      if (estimate && b.status !== "Completed")
+        rows.push(["Estimated refund if the customer cancels", estimate]);
     }
-    const estimate = b.payment && customerRefundEstimate(b.payment);
-    if (estimate && b.status !== "Completed")
-      rows.push(["Estimated refund if the customer cancels", estimate]);
     rows.push(["Cancellations", refundTerms]);
     if (admin && b.destination) rows.push(["Hotel or ship", b.destination]);
   }
-  const url = admin ? site + "/admin" : site + "/?view=bookings";
+  const url = admin ? site + (c ? "/admin?view=refunds" : "/admin") : site + "/?view=bookings";
   const action =
     kind === "quote"
       ? "Review quote"
@@ -220,7 +258,7 @@ export async function deliver(env: NodeJS.ProcessEnv) {
   try {
     const now = Date.now();
     const jobs: Job[] = await db(
-      "?select=id,kind,attempts,quote_id,booking:prezzi_bookings(*),contact:prezzi_messages(*)&sent_at=is.null&attempts=lt.6&retry_at=lte." +
+      "?select=id,kind,cancellation,attempts,quote_id,booking:prezzi_bookings(*),contact:prezzi_messages(*)&sent_at=is.null&attempts=lt.6&retry_at=lte." +
         new Date(now).toISOString() +
         "&created_at=gt." +
         new Date(now - 23 * 3600000).toISOString() +
@@ -240,7 +278,12 @@ export async function deliver(env: NodeJS.ProcessEnv) {
           },
         );
         if (!claimed.length) continue;
-        const admin = ["message", "booking", "response"].includes(job.kind);
+        const admin = [
+          "message",
+          "booking",
+          "response",
+          "cancel_admin",
+        ].includes(job.kind);
         if (
           (job.quote_id && job.quote_id !== job.booking?.quote?.id) ||
           (job.kind === "quote" &&
@@ -249,6 +292,7 @@ export async function deliver(env: NodeJS.ProcessEnv) {
           (job.kind === "balance" &&
             job.booking?.payment?.settlement?.state !== "paid") ||
           (!admin &&
+            !job.cancellation &&
             (job.booking?.status === "Cancelled" ||
               (job.kind === "confirmed" &&
                 job.booking?.status !== "Confirmed") ||

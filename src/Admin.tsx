@@ -1,3 +1,5 @@
+import {Manage,Refunds} from "./Refunds";
+import {locked} from "./cancellation";
 import { QuoteEditor, QuoteCard } from "./components/Quote";
 import { quoteLabel } from "./quotes";
 import { received } from "./deposit";
@@ -97,7 +99,7 @@ export function Dashboard({
   request: RequestFn;
   account: React.ReactNode;
 }) {
-  const [tab, switchTab] = useState("Overview");
+  const [tab, switchTab] = useState(new URLSearchParams(window.location.search).get("view")==="refunds"?"Refunds":"Overview");
   const [notice, notify] = useState("");
   const [rows, set] = useState<Booking[]>(),
     [busy, loading] = useState(false),
@@ -281,7 +283,7 @@ export function Dashboard({
     <div className="admin-area office">
       <PortalHeader account={account}>
         <nav aria-label="Administration">
-          {["Overview", "Bookings", "Analytics", "Inbox"].map((name) => (
+          {["Overview", "Bookings", "Refunds", "Analytics", "Inbox"].map((name) => (
             <Button
               key={name}
               variant="ghost"
@@ -308,7 +310,7 @@ export function Dashboard({
           <>
             <div className="headline">
               <h1>{tab}</h1>
-              <div className="dates">
+              <div className="dates" style={tab==="Refunds"?{display:"none"}:undefined}>
                 <CalendarDays size={16} />
                 <span>Trip dates</span>
                 <label>
@@ -362,7 +364,7 @@ export function Dashboard({
                 {notice}
               </p>
             )}
-            {rows && (
+            {rows && tab==="Refunds" ? <Refunds rows={rows} open={open}/> : rows && (
               <>
                 <div className="tools">
                   <select
@@ -736,10 +738,14 @@ function Editor({
       <SheetContent className="admin-area !w-full sm:!max-w-lg overflow-auto space-y-4 break-words">
         <SheetTitle>{x.name}</SheetTitle>
         {x.payment ? (
-          <PaymentReceipt payment={x.payment} completed={x.status === "Completed"} />
+          <PaymentReceipt cancelled={x.status==="Cancelled"} payment={x.payment} completed={x.status === "Completed" || x.status==="Cancelled"} />
         ) : (
           <p className="text-sm leading-relaxed">{refundTerms}</p>
         )}
+        <Manage b={x} busy={busy} submit={async body=>{
+          set(true)
+          try{saved(await request(body))}finally{set(false)}
+        }}/>
         {x.merchant_credits && (
           <section className="rounded-xl border border-[#dce5dc] p-4 space-y-2">
             <h3 className="font-semibold">Credited by WiPay</h3>
@@ -791,7 +797,7 @@ function Editor({
         <p className="whitespace-pre-wrap">{x.notes}</p>
         {x.quote && !writing && <QuoteCard q={x.quote} />}
         {!x.payment && <p>Payment · Unpaid</p>}
-        {["New", "Contacted", "Quoted"].includes(x.status) &&
+        {!locked(x.cancellation) && ["New", "Contacted", "Quoted"].includes(x.status) &&
           !x.payment?.captured && (
             <Button
               type="button"
@@ -861,7 +867,7 @@ function Editor({
             <Label>
               Booking status
               <Select value={status} onChange={(e) => choose(e.target.value)}>
-                {statuses
+                {statuses.filter(s=>locked(x.cancellation)||x.status==="Cancelled"?s===x.status:s!=="Cancelled")
                   .filter((s) =>
                     !x.quote
                       ? s !== "Quoted" || x.status === "Quoted"

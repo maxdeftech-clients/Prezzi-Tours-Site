@@ -1,3 +1,4 @@
+import { command, transition } from "./cancel.ts";
 import { proposal, quoteTotal } from "./src/quotes.ts";
 import { today } from "./src/bookings.ts";
 import { paymentToken } from "./wipay.ts";
@@ -47,6 +48,7 @@ export async function bookings(req: Request, env: Env) {
   const method = req.method;
   if (!["POST", "GET", "PATCH"].includes(method)) return reply({}, 405);
   const scope = new URL(req.url).searchParams.get("scope");
+  const cancellationRequest = scope === "cancel" && method === "PATCH";
   const messages = scope === "messages";
   const role = scope === "role" && method === "GET";
   const mine =
@@ -66,6 +68,7 @@ export async function bookings(req: Request, env: Env) {
         claims.azp !== APP_URL ||
         !/^user_[a-zA-Z0-9]+$/.test(claims.sub) ||
         (!mine &&
+          !cancellationRequest &&
           !role &&
           method !== "POST" &&
           claims.sub !== ADMIN_CLERK_ID) ||
@@ -99,7 +102,7 @@ export async function bookings(req: Request, env: Env) {
             ? primary.emailAddress.trim().toLowerCase()
             : undefined;
         const select =
-          "id,created_at,service,date,name,email,phone,pickup,destination,adults,notes,status,amount,payment,quote,version,trip_details,clerk_user_id";
+          "id,created_at,service,date,name,email,phone,pickup,destination,adults,notes,status,amount,payment,cancellation,quote,version,trip_details,clerk_user_id";
         const trips = [];
         const filters: Record<string, string>[] = [
           { clerk_user_id: "eq." + owner },
@@ -199,6 +202,46 @@ export async function bookings(req: Request, env: Env) {
         { id: x.id, payToken: inserted ? paymentToken(x.id, key) : undefined },
         201,
       );
+    }
+    if (
+      cancellationRequest ||
+      (!messages && body && typeof body === "object" && "cancellation" in body)
+    ) {
+      const parsed = command.safeParse(body);
+      if (!owner || !parsed.success) return reply({}, 400);
+      const input = parsed.data;
+      if (cancellationRequest !== (input.cancellation === "request"))
+        return reply({}, 403);
+      const target = url + "?id=eq." + input.id;
+      const res = await fetch(target, { headers });
+      if (!res.ok) return reply({}, 502);
+      const [b] = await res.json();
+      if (!b) return reply({}, 404);
+      if (cancellationRequest && b.clerk_user_id !== owner) {
+        if (b.clerk_user_id !== null) return reply({}, 404);
+        const primary = (
+          await createClerkClient({ secretKey }).users.getUser(owner)
+        ).primaryEmailAddress;
+        if (
+          !primary ||
+          primary.verification?.status !== "verified" ||
+          primary.emailAddress.trim().toLowerCase() !==
+            b.email.trim().toLowerCase()
+        )
+          return reply({}, 404);
+      }
+      const patch = transition(b, input, owner, owner === ADMIN_CLERK_ID);
+      if (!patch) return reply({}, 409);
+      const result = await fetch(target + "&version=eq." + input.version, {
+        method,
+        headers,
+        body: JSON.stringify(patch),
+      });
+      if (!result.ok) return reply({}, 409);
+      const [updated] = await result.json();
+      return updated
+        ? reply(cancellationRequest ? customerTrip(updated) : updated)
+        : reply({}, 409);
     }
     if (messages) {
       const result = updateMessage.safeParse(body);

@@ -32,7 +32,7 @@ test("Clerk account isolation, verified guest history and admin access", async (
   async function call(
     sub: string,
     method = "GET",
-    mine: boolean | "role" | "messages" = true,
+    mine: boolean | "role" | "messages" | "cancel" = true,
     body?: object,
   ) {
     const now = Math.floor(Date.now() / 1000);
@@ -122,6 +122,16 @@ test("Clerk account isolation, verified guest history and admin access", async (
         return new Response(null, { status: 201 });
       }
       const params = u.searchParams;
+      if (params.has("id")) {
+        const row = rows.find((x) => "eq." + x.id === params.get("id"));
+        if (
+          options.method === "PATCH" &&
+          row &&
+          "eq." + row.version === params.get("version")
+        )
+          Object.assign(row, JSON.parse(String(options.body)));
+        return Response.json(row ? [row] : []);
+      }
       if (Number(params.get("offset"))) return Response.json([]);
       return Response.json(
         rows.filter((r) =>
@@ -186,4 +196,31 @@ test("Clerk account isolation, verified guest history and admin access", async (
   assert.equal((await call("user_two", "GET", false)).status, 403);
   assert.equal((await call("user_two", "PATCH")).status, 403);
   assert.equal((await (await call("user_ceo", "GET", false)).json()).length, 3);
+  rows.forEach((r) => (r.version = 1));
+  const input = {
+    id: request.id,
+    version: 1,
+    cancellation: "request",
+    message: "Plans changed",
+    ack: true,
+  };
+  assert.equal((await call("user_two", "PATCH", "cancel", input)).status, 404);
+  const guest = { ...input, id: rows[2].id };
+  assert.equal(
+    (await call("user_unverified", "PATCH", "cancel", guest)).status,
+    404,
+  );
+  assert.equal((await call("user_two", "PATCH", "cancel", guest)).status, 200);
+  const result2 = await call("user_one", "PATCH", "cancel", input);
+  assert.equal(result2.status, 200);
+  assert.ok(!("cancellation_log" in (await result2.json())));
+  assert.equal((await call("user_one", "PATCH", "cancel", input)).status, 409);
+  const approval = { ...input, version: 2, cancellation: "approve" };
+  assert.equal(
+    (await call("user_one", "PATCH", "cancel", approval)).status,
+    403,
+  );
+  assert.equal((await call("user_one", "PATCH", false, approval)).status, 403);
+  assert.equal((await call("user_ceo", "PATCH", false, approval)).status, 200);
+  assert.equal(rows[0].status, "Cancelled");
 });

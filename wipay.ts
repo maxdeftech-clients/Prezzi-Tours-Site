@@ -94,7 +94,7 @@ export async function checkout(request: Request) {
     const [b] = await db(
       "prezzi_bookings?id=eq." +
         id +
-        "&select=status,amount,date,email,payment,version,quote",
+        "&select=status,cancellation,amount,date,email,payment,version,quote",
     );
     if (!b) return answer({}, 404);
     const p = b.payment;
@@ -107,6 +107,7 @@ export async function checkout(request: Request) {
       "prezzi_orders?booking_id=eq." + id + "&state=in.(starting,pending)",
     );
     const summary = {
+      cancellation:b.cancellation,
       payment: p,
       quote: q,
       version: b.version,
@@ -117,6 +118,7 @@ export async function checkout(request: Request) {
       usdEnabled: usdEnabled(),
     };
     if (action === "status") return answer(summary);
+    if (b.cancellation && b.cancellation.state!=="Declined") return problem("This booking has a cancellation in progress.");
     if ((q?.id ?? undefined) !== quoteId)
       return problem("Your quote has changed. Refresh My Bookings.");
     if (action !== "pay") {

@@ -115,13 +115,13 @@ function Portal({ session }: { session: Session }) {
   );
   const reviews = records.filter(
     (r) =>
-      r.status === "Quoted" &&
+      r.cancellation?.state!=="Requested" && r.status === "Quoted" &&
       r.quote?.state === "sent" &&
       Date.parse(r.quote.expires) > Date.now(),
   );
   const balances = records.filter(
     (r) =>
-      r.payment?.state === "paid" && r.payment.balance>0 &&
+      r.cancellation?.state!=="Requested" && r.payment?.state === "paid" && r.payment.balance>0 &&
       (!r.payment.settlement || r.payment.settlement.state === "failed") &&
       r.status !== "Cancelled",
   );

@@ -1,3 +1,4 @@
+import {locked,type Cancellation} from "../cancellation";
 import { QuoteCard } from "./Quote";
 import { quoteLabel, type Quote } from "../quotes";
 import { paymentPrice as price, received } from "../deposit";
@@ -32,7 +33,7 @@ export function paymentLabel(p?: Payment | null) {
     return "Paid in full";
   return "Deposit paid";
 }
-export function PaymentReceipt({ payment: p, completed }: { payment: Payment; completed?: boolean }) {
+export function PaymentReceipt({ payment: p, completed, cancelled }: { payment: Payment; completed?: boolean; cancelled?:boolean }) {
   const estimate = !completed && customerRefundEstimate(p);
   return (
     <div className="rounded-xl border border-[#d8e4dc] bg-[#f4f9f5] p-4 text-sm text-[#123f30] space-y-1">
@@ -52,7 +53,7 @@ export function PaymentReceipt({ payment: p, completed }: { payment: Payment; co
               <strong>{price(received(p), p.currency)}</strong>
             </div>
             <div className="flex justify-between flex-wrap gap-1">
-              <span>Balance</span>
+              <span>{cancelled?'Uncollected at cancellation':'Balance'}</span>
               <strong>
                 {price(
                   p.settlement?.state === "paid" ? 0 : p.balance,
@@ -90,6 +91,7 @@ export function PaymentReceipt({ payment: p, completed }: { payment: Payment; co
 }
 
 export type Summary = {
+  cancellation?: Cancellation|null;
   quote?: Quote | null;
   version?: number;
   payment?: Payment | null;
@@ -208,7 +210,8 @@ export function TripPayment({
     : phase === "full"
       ? total
       : deposit;
-  const canPay =
+  const paused=locked(latest?.cancellation??trip.cancellation);
+  const canPay = !paused &&
     !!id &&
     !!payToken &&
     !!amount &&
@@ -265,14 +268,14 @@ export function TripPayment({
     <div className="space-y-3 text-sm">
       {q && <QuoteCard q={q} />}
       {payment ? (
-        <PaymentReceipt payment={payment} completed={status === "Completed"} />
+        <PaymentReceipt cancelled={status==="Cancelled"} payment={payment} completed={status === "Completed" || status==="Cancelled"} />
       ) : (
         <p className="font-semibold">Payment · Unpaid</p>
       )}
       {payment?.settlement?.state === "failed" && (
         <p>Balance payment declined. You can try again.</p>
       )}
-      {q?.state === "sent" &&
+      {!paused && q?.state === "sent" &&
         status === "Quoted" &&
         id &&
         payToken &&
