@@ -785,7 +785,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
       </div>
 
       {/* Mobile Sticky Bottom Bar (<= 15% viewport height) */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#fffdf8] border-t border-[#00843d]/15 px-4 py-3 flex items-center justify-between gap-4 shadow-emerald-high">
+      <div className="mobile-reserve lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#fffdf8] border-t border-[#00843d]/15 px-4 py-3 flex items-center justify-between gap-4 shadow-emerald-high">
         <div>
           <span className="text-xs text-[#505b52] block tabular-nums">
             {totalGuests} guest{totalGuests > 1 ? 's' : ''} · {selectedDate}

@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             variant="outline"
             className="island-button island-nav-cta"
           >
-            Let’s plan a trip
+            <span>Let’s plan a trip</span><span className="compact-trip-label">Plan trip</span>
           </Button>
         </div>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>

@@ -95,6 +95,8 @@
   & .dates {
     gap: 8px;
   }
+  & .dates label {display:contents}
+  & .dates label span {display:none}
   & .dates input {
     min-width: 0;
   }
@@ -355,4 +357,81 @@
   & .status-grid > div:first-child {width:155px}
   & .kpi-grid button {padding:12px}
  }
+}
+
+.office .compact-sort { display:none }
+@media (max-width: 1100px) {
+  .admin-area.office {
+    & .compact-sort {
+      display:flex;
+      gap:8px;
+      padding:0 24px 16px;
+      align-items:center;
+    }
+    & .compact-sort button {min-height:44px; font-size:13px}
+    & .compact-sort select {flex:1;max-width:320px}
+    & .ledger thead {display:none}
+    & .ledger table, & .ledger tbody {display:block;width:100%}
+    & .ledger tbody tr {
+      display:grid;
+      grid-template-columns:minmax(0,1.25fr) minmax(0,1.55fr) minmax(0,1fr) auto;
+      grid-template-areas:"guest tour date status" "guest tour price open";
+      gap:6px 14px;
+      padding:18px 24px;
+      align-items:center;
+      border-top:1px solid var(--rule);
+      border-bottom:none;
+    }
+    & .ledger td {display:block;white-space:normal;padding:0;overflow-wrap:anywhere}
+    & .ledger td:nth-child(1) {grid-area:guest}
+    & .ledger td:nth-child(2) {grid-area:tour}
+    & .ledger td:nth-child(3) {grid-area:date;font-size:13px}
+    & .ledger td:nth-child(4) {grid-area:status;text-align:right}
+    & .ledger td:nth-child(5) {grid-area:price}
+    & .ledger td:nth-child(6) {grid-area:open;text-align:right;color:#11604a;font-weight:600}
+    & .ledger td button {max-width:100%;min-height:44px}
+    & .ledger footer button, & .reload, & .dates, & select, & .bar label {min-height:44px}
+    & .bar select {max-width:100%}
+    & .tools select {max-width:calc(100% - 105px)}
+    & .dates input {min-height:40px;max-width:100%;flex:1}
+    & .dates {height:auto}
+    & .headline {margin-top:18px}
+    & .kpi-grid strong {flex-wrap:wrap;overflow-wrap:anywhere}
+  }
+}
+@media(max-width:700px) {
+  .admin-area.office {
+    & .ledger tbody tr {
+      grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"guest status" "tour tour" "date price" "open open";
+      padding:16px;
+      gap:10px;
+    }
+    & .ledger td:nth-child(4) {align-self:start}
+    & .ledger td:nth-child(5) {text-align:right}
+    & .ledger td:nth-child(6) {font-size:13px;text-align:center;padding:10px;background:#edf5ee;border-radius:9px}
+    & .ledger td:nth-child(6) span::after {content:" booking"}
+    & .bar {padding:16px;gap:10px}
+    & .bar label, & .bar select {width:100%}
+    & .compact-sort {padding:0 16px 16px}
+    & .compact-sort button {padding:0 10px}
+    & .ledger footer {gap:8px;padding:14px}
+    & .headline .dates {
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      height:auto;
+      width:100%;
+      order:3;
+      padding:4px 14px;
+      gap:0 16px;
+    }
+    & .headline {flex-wrap:wrap}
+    & .headline .dates > :is(span,svg) {display:none}
+    & .dates label span {display:block;font-size:14px}
+    & .dates input {width:100%;min-height:44px}
+    & .dates button {grid-column:1/-1;min-height:44px;border-top:1px solid var(--rule)}
+    & .rank {display:grid;grid-template-columns:1fr auto;gap:6px}
+    & .rank span:first-child {grid-column:1/-1;width:100%;font-size:14px}
+  }
+  .admin-area[role=dialog] {padding:24px 18px;overflow-wrap:anywhere}
 }

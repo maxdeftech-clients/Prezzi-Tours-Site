@@ -5,6 +5,7 @@ import App from "./App.tsx";
 import { CurrencyProvider } from "./context/CurrencyContext";
 import "./index.css";
 import "./components/ui/surfaces.css";
+import "./responsive.css";
 
 const Customer = lazy(() => import("./Customer"));
 const Admin = lazy(() => import("./Admin"));

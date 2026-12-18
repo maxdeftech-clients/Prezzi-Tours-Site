@@ -167,6 +167,7 @@ export function Dashboard({
   const [page, go] = useState(0),
     [reverse, flip] = useState(false);
   useEffect(() => go(0), [q, status, from, to, service, sort, reverse, tab]);
+  const sortFields = ["Guest", "Experience", "Trip date", "Status", "Amount"];
   const title = (x: Booking) => services[x.service]?.title ?? x.service;
   const value = (x: Booking) =>
     sort === "Guest"
@@ -290,21 +291,21 @@ export function Dashboard({
               <div className="dates">
                 <CalendarDays size={16} />
                 <span>Trip dates</span>
-                <input
+                <label><span>From</span><input
                   aria-label="From"
                   type="date"
                   value={from}
                   max={to}
                   onChange={(e) => start(e.target.value)}
-                />
-                –
-                <input
+                /></label>
+                <span className="range-divider">–</span>
+                <label><span>Until</span><input
                   aria-label="Until"
                   type="date"
                   min={from}
                   value={to}
                   onChange={(e) => end(e.target.value)}
-                />
+                /></label>
                 {(from || to) && (
                   <button
                     onClick={() => {
@@ -428,16 +429,22 @@ export function Dashboard({
                         ))}
                       </select>
                     </div>
+                    <div className="compact-sort">
+                      <select aria-label="Sort bookings" value={sort}
+                        onChange={e => { order(e.target.value); flip(false); }}>
+                        {["Newest", ...sortFields].map(field =>
+                          <option key={field} value={field}>Sort by {field.toLowerCase()}</option>
+                        )}
+                      </select>
+                      <Button variant="outline" aria-label="Reverse sort direction"
+                        onClick={() => flip(!reverse)}>
+                        {reverse !== (sort === "Newest" || sort === "Amount") ? "Descending" : "Ascending"}
+                      </Button>
+                    </div>
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          {[
-                            "Guest",
-                            "Experience",
-                            "Trip date",
-                            "Status",
-                            "Amount",
-                          ].map((s) => (
+                          {sortFields.map((s) => (
                             <TableHead
                               key={s}
                               aria-sort={
