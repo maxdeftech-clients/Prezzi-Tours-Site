@@ -178,7 +178,7 @@ export function TripPayment({
               disabled={busy}
               aria-pressed={currency === c}
               className="flex-1 min-h-11 aria-pressed:bg-[#063b21] aria-pressed:text-white"
-              onClick={() => choose(c)}
+              onClick={() => { choose(c); setError(""); }}
             >
               {c}
             </Button>

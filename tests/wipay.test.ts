@@ -159,3 +159,14 @@ test("unauthenticated requests cannot access test payments", async () => {
     assert.equal(res.status, 403);
   }
 });
+
+import { checkoutError } from "../wipay.ts";
+test("checkout distinguishes merchant banking errors from payer email errors", () => {
+  const reason = "Incomplete USD Banking details.";
+  assert.match(checkoutError(reason,"USD",true), /USD banking details.*JMD/);
+  const customer=checkoutError(reason,"USD",false);
+  assert.match(customer,/USD checkout.*JMD/);
+  assert.doesNotMatch(customer,/banking|email/i);
+  assert.match(checkoutError("Invalid email address","JMD",true), /payer email/);
+  assert.doesNotMatch(checkoutError("unexpected internal information","USD",true), /internal|email/);
+});

@@ -140,9 +140,7 @@ export async function checkout(request: Request) {
     if (!res?.ok || !url || url.origin !== gateway || !data.transaction_id) {
       // No checkout link has been shared with the customer.
       await update({ state: "failed" });
-      return problem(
-        "WiPay could not start checkout. Please check your email address or contact Prezzi Tours.",
-      );
+      return problem(checkoutError(data?.message, currency, false));
     }
     const rows = await update({
       state: "pending",
@@ -224,4 +222,19 @@ export async function hostedCheckout(
   const data = await res?.json().catch(() => null);
   const url = URL.canParse(data?.url) ? new URL(data.url) : null;
   return { res, url, data };
+}
+
+// Never forward arbitrary provider messages, which can contain submitted data.
+export function checkoutError(message: unknown, currency: "USD"|"JMD", admin: boolean) {
+  const reason = typeof message === "string" ? message.trim() : "";
+  const alternative = currency === "USD" ? "JMD" : "USD";
+  if (new RegExp("^Incomplete " + currency + " banking details[.]?$","i").test(reason)) {
+    return admin
+      ? `WiPay reports incomplete ${currency} banking details for the merchant. Complete them in WiPay or select ${alternative} to try again.`
+      : `${currency} checkout is currently unavailable. Select ${alternative} to review the converted amount or contact Prezzi Tours.`;
+  }
+  if (/\be-?mail\b/i.test(reason)) {
+    return "WiPay rejected the payer email. Check the address and use one different from the merchant email.";
+  }
+  return "WiPay could not open checkout. Please try again later or contact Prezzi Tours.";
 }

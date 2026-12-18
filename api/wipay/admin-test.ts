@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { bookings } from "../../api.ts";
-import { ready, db, hostedCheckout } from "../../wipay.ts";
+import { ready, db, hostedCheckout, checkoutError } from "../../wipay.ts";
 
 const reply = (body: object, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -111,8 +111,7 @@ export default {
         await update({ state: "failed" });
         return reply(
           {
-            error:
-              "WiPay declined checkout setup. Use a payer email different from your merchant email.",
+            error: checkoutError(data?.message, currency, true),
           },
           502,
         );
