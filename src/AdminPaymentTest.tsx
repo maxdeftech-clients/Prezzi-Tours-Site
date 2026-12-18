@@ -1,3 +1,4 @@
+import { checkoutCurrency } from "./deposit";
 import { useAuth } from "@clerk/react";
 import { useState, useEffect, useRef } from "react";
 import { CreditCard, CircleCheck } from "lucide-react";
@@ -13,7 +14,7 @@ import { Input } from "./components/ui/input";
 type Currency = "USD" | "JMD";
 type Phase = "deposit" | "balance";
 type Details = {
-  prices: Record<Currency, Record<Phase | "total", number>>;
+  prices: Record<typeof checkoutCurrency, Record<Phase | "total", number>>;
   charges: {
     currency: Currency;
     phase: Phase;
@@ -28,9 +29,7 @@ export function AdminPaymentTest() {
   const [open, show] = useState(
     new URLSearchParams(location.search).has("payment-test"),
   );
-  const [currency, choose] = useState<Currency>(
-    sessionStorage.getItem("admin-test-currency") === "JMD" ? "JMD" : "USD",
-  );
+  const currency = checkoutCurrency;
   const [data, set] = useState<Details>();
   const [error, fail] = useState("");
   const [busy, lock] = useState(false);
@@ -86,7 +85,7 @@ export function AdminPaymentTest() {
     lock(true);
     fail("");
     try {
-      sessionStorage.setItem("admin-test-currency", currency);
+
       const result = await request({
         currency,
         phase,
@@ -119,23 +118,7 @@ export function AdminPaymentTest() {
             Admin only. This uses real money. WiPay processing fees may apply.
             Test charges are excluded from bookings and sales totals.
           </SheetDescription>
-          <div className="flex gap-2">
-            {(["USD", "JMD"] as const).map((c) => (
-              <Button
-                key={c}
-                disabled={busy}
-                variant="outline"
-                className="flex-1 aria-pressed:bg-[#063b21] aria-pressed:text-white"
-                aria-pressed={c === currency}
-                onClick={() => {
-                  choose(c);
-                  fail("");
-                }}
-              >
-                {c}
-              </Button>
-            ))}
-          </div>
+          <p className="text-sm">Live payments are currently available in JMD only.</p>
           {price && (
             <>
               <div className="rounded-xl border border-[#dce5dc] p-4 space-y-4 text-sm tabular-nums">

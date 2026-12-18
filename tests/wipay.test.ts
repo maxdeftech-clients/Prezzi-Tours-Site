@@ -104,7 +104,8 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
     }
     assert.equal(url, "https://jm.wipayfinancial.com/plugins/payments/request");
     assert.equal(body.environment, "live");
-    assert.equal(body.total, body.currency === "JMD" ? "9480.00" : "60.00");
+    assert.equal(body.currency, "JMD");
+    assert.equal(body.total, "9480.00");
     assert.equal(body.order_id, order?.id);
     assert.ok(!String(init.body).includes("server-key"));
     calls++;
@@ -130,15 +131,12 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
   assert.equal((await pay("USD", 60, "a".repeat(64))).status, 403);
   assert.equal((await pay("USD", 1)).status, 409);
   assert.equal((await pay("CAD", 60)).status, 400);
-  for (const [currency, value] of [
-    ["USD", 60],
-    ["JMD", 9480],
-  ] as const) {
-    order = undefined;
-    assert.equal((await pay(currency, value)).status, 200);
-    assert.equal((await pay(currency, value)).status, 200);
-  }
-  assert.equal(calls, 2);
+  assert.equal((await pay("USD",60)).status,409);
+  assert.equal((await pay("JMD",60)).status,409);
+  assert.equal(calls,0);
+  assert.equal((await pay("JMD",9480)).status,200);
+  assert.equal((await pay("JMD",9480)).status,200);
+  assert.equal(calls,1);
   assert.equal(callback.fetch().status, 303);
 });
 

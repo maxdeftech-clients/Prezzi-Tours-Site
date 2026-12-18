@@ -1,3 +1,4 @@
+import { checkoutCurrency } from "../../src/deposit.ts";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { bookings } from "../../api.ts";
@@ -7,7 +8,7 @@ const reply = (body: object, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const input = z
   .object({
-    currency: z.enum(["USD", "JMD"]),
+    currency: z.literal(checkoutCurrency),
     phase: z.enum(["deposit", "balance"]),
     email: z.email().max(50),
     expected: z.number().positive(),
@@ -24,7 +25,7 @@ export function testPrice(minimumCents: number) {
     balance: (units * 7) / 100,
   };
 }
-const prices = { USD: testPrice(74), JMD: testPrice(11470) };
+const prices = { JMD: testPrice(11470) };
 export default {
   async fetch(request: Request) {
     const role = await bookings(

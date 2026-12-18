@@ -218,6 +218,6 @@ test("payment preference preserves USD accounting and rejects unsupported codes"
   const trip = inquiry.parse({ ...request, preferredCurrency: "JMD" });
   assert.equal(trip.amount, 234);
   assert.equal(trip.trip_details.preferredCurrency, "JMD");
-  assert.match(trip.notes, /Preferred payment currency: JMD/);
+  assert.match(trip.notes, /Display currency: JMD/);
   assert.equal(inquiry.safeParse({ ...request, preferredCurrency: "GBP" }).success, false);
 });

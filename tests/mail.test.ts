@@ -84,3 +84,13 @@ test("only claimed jobs send, routing is separate and retries reuse provider key
   assert.deepEqual(sent, ["guest@example.org", "team@example.org"]);
   assert.equal(marked, 2);
 });
+
+test("USD display preference still produces a JMD deposit notice", () => {
+  const receipt = renderMail({
+    ...job,
+    booking: { ...booking, trip_details: { ...booking.trip_details, preferredCurrency: "USD" } },
+  });
+  assert.match(receipt.text, /JMD only/);
+  assert.match(receipt.text, /JMD 9480\.00/);
+  assert.doesNotMatch(receipt.text, /Preferred payment currency/);
+});

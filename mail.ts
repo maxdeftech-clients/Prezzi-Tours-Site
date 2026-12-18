@@ -1,4 +1,4 @@
-import { depositLines, refundTerms } from "./src/deposit.ts";
+import { USD_TO_JMD_RATE, depositLines, refundTerms } from "./src/deposit.ts";
 import { createClerkClient } from "@clerk/backend";
 import { customerTrip } from "./customerTrip.ts";
 import { money, type Booking } from "./src/bookings.ts";
@@ -76,8 +76,11 @@ export function renderMail(job: Job) {
       rows.push(["Deposit received", p.currency + " " + p.deposit.toFixed(2)],
         ["Balance after deposit", p.currency + " " + p.balance.toFixed(2)],
         ["WiPay transaction", p.transaction]);
-    } else if (b.trip_details?.preferredCurrency) rows.push(["Preferred payment currency", b.trip_details.preferredCurrency]);
-    if (!b.payment) for (const line of depositLines(b.amount, money)) rows.push([line.label, line.amount]);
+    } else if (!b.payment) {
+      rows.push(["Payment currency", "JMD only"]);
+      for (const line of depositLines(b.amount, usd => "JMD " + (usd * USD_TO_JMD_RATE).toFixed(2)))
+        rows.push([line.label, line.amount]);
+    }
     if (!admin) rows.push(["Cancellations", refundTerms]);
     if (admin && b.destination) rows.push(["Hotel or ship", b.destination]);
   }

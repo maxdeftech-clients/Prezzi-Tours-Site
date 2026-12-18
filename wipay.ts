@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { today } from "./src/bookings.ts";
-import { splitDeposit, USD_TO_JMD_RATE } from "./src/deposit.ts";
+import { checkoutCurrency, splitDeposit, USD_TO_JMD_RATE } from "./src/deposit.ts";
 
 const site = "https://prezzitours.maxdef.site";
 const gateway = "https://jm.wipayfinancial.com";
@@ -75,6 +75,8 @@ export async function checkout(request: Request) {
   )
     return answer({}, 403);
   const problem = (error: string) => answer({ error }, 409);
+  if (action === "pay" && currency !== checkoutCurrency)
+    return problem("Payments are currently in JMD only. Refresh My Bookings to review the JMD amount.");
   try {
     const [b] = await db(
       "prezzi_bookings?id=eq." +
@@ -196,6 +198,7 @@ export async function hostedCheckout(
   email: string,
   admin: boolean,
 ) {
+  if (currency !== checkoutCurrency) throw new Error("JMD checkout only");
   const res = await fetch(gateway + "/plugins/payments/request", {
     method: "POST",
     redirect: "error",
@@ -227,11 +230,11 @@ export async function hostedCheckout(
 // Never forward arbitrary provider messages, which can contain submitted data.
 export function checkoutError(message: unknown, currency: "USD"|"JMD", admin: boolean) {
   const reason = typeof message === "string" ? message.trim() : "";
-  const alternative = currency === "USD" ? "JMD" : "USD";
+  const alternative = currency === "USD" ? " Select JMD to try again." : "";
   if (new RegExp("^Incomplete " + currency + " banking details[.]?$","i").test(reason)) {
     return admin
-      ? `WiPay reports incomplete ${currency} banking details for the merchant. Complete them in WiPay or select ${alternative} to try again.`
-      : `${currency} checkout is currently unavailable. Select ${alternative} to review the converted amount or contact Prezzi Tours.`;
+      ? `WiPay reports incomplete ${currency} banking details for the merchant. Complete them in WiPay.${alternative}`
+      : `${currency} checkout is currently unavailable. Contact Prezzi Tours for help.${alternative}`;
   }
   if (/\be-?mail\b/i.test(reason)) {
     return "WiPay rejected the payer email. Check the address and use one different from the merchant email.";

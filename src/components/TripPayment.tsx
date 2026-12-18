@@ -5,7 +5,7 @@ import type {
   CharterInquiry,
   CurrencyCode,
 } from "../types/tours";
-import { splitDeposit, type Payment, refundTerms } from "../deposit";
+import { checkoutCurrency, USD_TO_JMD_RATE, splitDeposit, type Payment, refundTerms } from "../deposit";
 import { today } from "../bookings";
 import { Button } from "./ui/button";
 import { DepositSummary } from "./DepositSummary";
@@ -60,9 +60,7 @@ export function TripPayment({
 }) {
   const { id, payToken } = trip;
   const [current, setCurrent] = useState<Summary>();
-  const [currency, choose] = useState<CurrencyCode>(
-    trip.preferredCurrency ?? "USD",
-  );
+  const currency = checkoutCurrency;
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -80,7 +78,7 @@ export function TripPayment({
             action: "status",
             id,
             token: payToken,
-            currency: "USD",
+            currency: checkoutCurrency,
           }),
         });
         if (!res.ok) return;
@@ -88,7 +86,7 @@ export function TripPayment({
         if (controller.signal.aborted) return;
         setCurrent(data);
         if (data.status) onSync!(id!, data);
-        if (data.active) choose(data.active);
+
         if (
           data.active &&
           ++checks < 12 &&
@@ -128,6 +126,8 @@ export function TripPayment({
   )
     return null;
   if (!amount || !id || !payToken) return <DepositSummary total={amount} />;
+  if (current?.active && current.active !== currency)
+    return <p>Contact Prezzi Tours to check your previous checkout before paying in JMD.</p>;
   const { deposit, balance } = splitDeposit(amount, currency);
   async function pay() {
     setBusy(true);
@@ -163,27 +163,12 @@ export function TripPayment({
   return (
     <div className="space-y-3 text-sm">
       {payment && !current?.active && <PaymentReceipt payment={payment} />}
-      {current?.active ? (
+      <p className="text-xs leading-relaxed">WiPay charges in JMD only. US$1 = J${USD_TO_JMD_RATE}.</p>
+      {current?.active && (
         <p>
           Checkout started. If you just paid, wait for confirmation before
           continuing.
         </p>
-      ) : (
-        <div className="flex gap-2">
-          {(["USD", "JMD"] as const).map((c) => (
-            <Button
-              key={c}
-              type="button"
-              variant="outline"
-              disabled={busy}
-              aria-pressed={currency === c}
-              className="flex-1 min-h-11 aria-pressed:bg-[#063b21] aria-pressed:text-white"
-              onClick={() => { choose(c); setError(""); }}
-            >
-              {c}
-            </Button>
-          ))}
-        </div>
       )}
       <div className="flex flex-wrap justify-between gap-1">
         <span>30% deposit</span>
@@ -204,7 +189,7 @@ export function TripPayment({
           ? "Opening WiPay…"
           : current?.active
             ? "Resume WiPay checkout"
-            : "Pay deposit with WiPay"}
+            : `Pay ${price(deposit, currency)} with WiPay`}
       </Button>
       {error && (
         <p role="alert" className="text-red-800">

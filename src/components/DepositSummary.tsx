@@ -21,7 +21,7 @@ export function BookingCurrency() {
   const { currency, setCurrency, exchangeRate } = useCurrency();
   return (
     <fieldset className="space-y-2 text-sm text-[#063b21]">
-      <legend className="font-semibold">Preferred payment currency</legend>
+      <legend className="font-semibold">Display currency</legend>
       <div className="flex gap-2">
         {(["USD", "JMD"] as const).map(code => (
           <Button key={code} type="button" aria-pressed={currency === code}
@@ -31,7 +31,7 @@ export function BookingCurrency() {
           </Button>
         ))}
       </div>
-      <p className="text-xs text-[#505b52]">Estimated exchange rate · US$1 = J${exchangeRate}</p>
+      <p className="text-xs text-[#505b52]">WiPay charges in JMD only. US$1 = J${exchangeRate}.</p>
     </fieldset>
   );
 }

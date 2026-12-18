@@ -52,7 +52,7 @@ export const inquiry = z
     const notes = [
       x.reference,
       "Children: " + (x.children + free) + " (under five: " + free + ")",
-      x.preferredCurrency && "Preferred payment currency: " + x.preferredCurrency,
+      x.preferredCurrency && "Display currency: " + x.preferredCurrency,
       x.tierName,
       x.stops?.join(" · "),
       x.notes,
