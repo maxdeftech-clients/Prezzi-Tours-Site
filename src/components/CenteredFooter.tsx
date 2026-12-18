@@ -54,6 +54,15 @@ export function CenteredFooter({
           <p>
             © {new Date().getFullYear()} Prezzi Tours Jamaica. All rights
             reserved.
+            <br />
+            <a
+              className="designer-credit"
+              href="https://maxdeftech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Designed by MaxDef Tech
+            </a>
           </p>
           <nav aria-label="Social links">
             <a

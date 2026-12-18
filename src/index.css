@@ -230,3 +230,11 @@ body { font-optical-sizing:auto; font-kerning:normal }
 :where(h1,h2,h3) { letter-spacing:-.025em }
 :where(.island-site-canvas,.admin-area,.customer,.account-page) :where(p,li) { text-wrap:pretty }
 @media print { #root::before { display:none } }
+
+.centered-footer-bottom .designer-credit {
+  display: inline-flex;
+  padding-block: 6px;
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+.centered-footer-bottom .designer-credit:hover { text-decoration: underline; }
