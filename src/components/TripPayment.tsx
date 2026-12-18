@@ -14,6 +14,7 @@ import {
   USD_TO_JMD_RATE,
   splitDeposit,
   type Payment,
+  customerRefundEstimate,
   refundTerms,
 } from "../deposit";
 import { today } from "../bookings";
@@ -31,7 +32,8 @@ export function paymentLabel(p?: Payment | null) {
     return "Paid in full";
   return "Deposit paid";
 }
-export function PaymentReceipt({ payment: p }: { payment: Payment }) {
+export function PaymentReceipt({ payment: p, completed }: { payment: Payment; completed?: boolean }) {
+  const estimate = !completed && customerRefundEstimate(p);
   return (
     <div className="rounded-xl border border-[#d8e4dc] bg-[#f4f9f5] p-4 text-sm text-[#123f30] space-y-1">
       <div className="flex items-center gap-2 font-semibold">
@@ -73,6 +75,16 @@ export function PaymentReceipt({ payment: p }: { payment: Payment }) {
       <div className="text-xs">
         {new Date(p.settlement?.updated ?? p.updated).toLocaleString()}
       </div>
+      {estimate && (
+        <div className="flex justify-between flex-wrap gap-1 border-t border-[#d8e4dc] mt-3 pt-3">
+          <span>Estimated refund if the customer cancels</span>
+          <strong>{estimate}</strong>
+        </div>
+      )}
+      <details className="text-xs leading-relaxed pt-2">
+        <summary className="cursor-pointer font-semibold">Cancellation policy</summary>
+        <p className="pt-1">{refundTerms}</p>
+      </details>
     </div>
   );
 }
@@ -253,7 +265,7 @@ export function TripPayment({
     <div className="space-y-3 text-sm">
       {q && <QuoteCard q={q} />}
       {payment ? (
-        <PaymentReceipt payment={payment} />
+        <PaymentReceipt payment={payment} completed={status === "Completed"} />
       ) : (
         <p className="font-semibold">Payment · Unpaid</p>
       )}

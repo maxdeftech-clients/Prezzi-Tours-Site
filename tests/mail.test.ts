@@ -177,3 +177,13 @@ test("upfront receipt states full payment without a deposit or second charge", (
   assert.match(paid.text, /Outstanding: JMD 0.00/);
   assert.doesNotMatch(paid.text, /Deposit received|Balance after deposit/);
 });
+
+test("customer and admin booking emails include all cancellation rates", () => {
+  for (const kind of ["receipt", "confirmed", "booking"] as const) {
+    const message = renderMail({ ...job, kind });
+    for (const rate of ["50%", "85%", "100%"]) {
+      assert.ok(message.html.includes(rate));
+      assert.ok(message.text.includes(rate));
+    }
+  }
+});

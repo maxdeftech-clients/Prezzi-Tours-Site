@@ -18,8 +18,16 @@ export const TOUR_POLICIES: PolicyDocument[] = [
         body: 'We refund 100% of everything you paid to Prezzi Tours for the cancelled booking, including your deposit.',
       },
       {
-        heading: 'If you cancel',
-        body: 'We refund 50% of your deposit. For example, if you paid a $60 deposit, your refund is $30. Please contact us with your booking reference to cancel.',
+        heading: 'If you cancel after paying only the deposit',
+        body: 'If you paid only the 30% deposit, we refund 50% of that deposit. For a $200 trip, you receive $30 back from a $60 deposit.',
+      },
+      {
+        heading: 'If you cancel after paying in full',
+        body: 'We refund 85% of the trip total whether you paid upfront or paid the deposit and then the balance. For a $200 trip, you receive $170 back.',
+      },
+      {
+        heading: 'How to cancel',
+        body: 'Contact Prezzi Tours with your booking reference. Removing a trip from your browser does not cancel your reservation or request a refund.',
       },
     ],
   },
@@ -27,7 +35,7 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     id: 'terms',
     title: 'Terms of Service',
     shortLabel: 'Terms of Service',
-    summary: `Booking terms for excursions, custom trips and transfers. ${depositTerms} ${refundTerms}`,
+    summary: `Booking terms for excursions, custom trips and transfers. ${depositTerms}`,
     lastUpdated: 'December 2026',
     clauses: [
       {
@@ -36,7 +44,11 @@ export const TOUR_POLICIES: PolicyDocument[] = [
       },
       {
         heading: '2. Fixed Rate Excursions vs. Inquiry Only Quotes',
-        body: 'Published fixed rates (e.g., Dunn’s River Falls USD $100 adult / $17 child 4–12 entry, ATV USD $150 pp, Bamboo River Rafting USD $100 pp, Blue Hole USD $100 pp, Bird Sanctuary USD $100 pp, Mystic Luminous Lagoon USD $75 pp) apply to standard departures. Activities labeled "Inquire About Price" are quoted individually based on pickup hub, group size, and selected pass tier. In the Combos & Charters Calculator, inquiry-only stops are explicitly excluded from the instant estimated total until quoted by dispatch.',
+        body: 'Review the price and inclusions at checkout. Combo estimates exclude activities marked for inquiry. For custom bookings, review and accept your final quote in My Bookings before it expires. Accepting a quote does not charge your card.',
+      },
+      {
+        heading: 'Payment and cancellation',
+        body: `${depositTerms} WiPay shows the payment currency before you pay. We confirm your booking once we verify the deposit or full payment. ${refundTerms}`,
       },
       {
         heading: '3. Pickup Punctuality & Itinerary Adjustments',
@@ -58,7 +70,7 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     shortLabel: 'Safety Policy',
     summary:
       'Mandatory visitor safety standards, water/trail precautions, licensed ground transport compliance, and cruise port return guarantees.',
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
     clauses: [
       {
         heading: '1. Licensed Ground Transportation & Driver Standards',
@@ -80,6 +92,10 @@ export const TOUR_POLICIES: PolicyDocument[] = [
         heading: '5. Back to Ship On Time Return Guarantee',
         body: 'Every daytime cruise port itinerary incorporates a minimum 60-to-90-minute buffer prior to your ship’s all aboard time. Guests must adhere to agreed return departure times from each attraction.',
       },
+      {
+        heading: 'Weather and safety cancellations',
+        body: `Our standard cancellation policy also applies to weather and safety cancellations. ${refundTerms}`,
+      },
     ],
   },
   {
@@ -87,8 +103,8 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     title: 'Privacy & Data Protection Policy',
     shortLabel: 'Privacy Policy',
     summary:
-      'How traveler booking details, WhatsApp inquiries, and local itinerary records are handled in alignment with the Jamaica Data Protection Act.',
-    lastUpdated: 'November 2026',
+      'How we handle your account, inquiries, bookings and payment records.',
+    lastUpdated: 'December 2026',
     clauses: [
       {
         heading: '1. Information We Collect',
@@ -96,11 +112,15 @@ export const TOUR_POLICIES: PolicyDocument[] = [
       },
       {
         heading: '2. Purpose & Use of Traveler Data',
-        body: 'Your contact details are used solely to dispatch your driver, confirm resort/port gate clearance, prepare custom excursion quotes, and notify you of weather or schedule updates. Prezzi Tours never sells, rents, or trades traveler personal data to third party marketers.',
+        body: 'We use your details to arrange pickup, prepare quotes, manage bookings, send updates and handle cancellations or refunds. Prezzi Tours never sells, rents, or trades traveler personal data to third party marketers.',
       },
       {
         heading: '3. My Bookings & Direct WhatsApp Messaging',
-        body: 'Prezzi Tours stores submitted bookings and contact messages to manage reservations and respond to inquiries. My Bookings shows account bookings and guest bookings linked to your verified primary email. Guest checkout also keeps a copy in your browser. Sending a reservation or inquiry via WhatsApp opens a direct encrypted chat with Prezzi Tours (+1 876-216-5284).',
+        body: 'Prezzi Tours stores submitted bookings and contact messages to manage reservations and respond to inquiries. My Bookings shows account bookings and guest bookings linked to your verified primary email. Guest checkout also keeps a copy in your browser. If you contact us through WhatsApp, we receive the details you send there.',
+      },
+      {
+        heading: 'Booking and payment services',
+        body: 'Clerk manages sign-in. We use Supabase for booking records, WiPay for payments and Resend for email. We use payment amounts, statuses and transaction references to verify payments and handle refund requests.',
       },
       {
         heading: '4. Data Retention & Deletion Requests',
@@ -114,7 +134,7 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     shortLabel: 'Child & Accessibility',
     summary:
       'Official age based pricing, minor supervision rules, and advance vehicle accommodations for families and accessible travel in Jamaica.',
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
     clauses: [
       {
         heading: '1. Published Child & Infant Rates',
@@ -127,6 +147,10 @@ export const TOUR_POLICIES: PolicyDocument[] = [
       {
         heading: '3. Strollers, Car Seats & Mobility Support',
         body: 'Please mention foldable strollers, infant/toddler car seats, or wheelchair/walker storage requirements in your booking notes or WhatsApp inquiry so Prezzi Tours dispatches an appropriately sized van and guides you toward accessible boardwalk attractions (such as Dunn’s River viewing deck, Bamboo Rafting, Bird Sanctuary, and Rose Hall grounds).',
+      },
+      {
+        heading: 'Family bookings',
+        body: `Include all children and any accessibility needs when requesting a quote. The same cancellation terms apply to family bookings. ${refundTerms}`,
       },
     ],
   },

@@ -1,5 +1,5 @@
 import { TripPayment, paymentLabel, type Summary } from "./TripPayment";
-import { depositLines } from "../deposit";
+import { depositLines, refundTerms } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from './ui/card';
 import { Calendar } from './ui/calendar-icon';
@@ -185,6 +185,10 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
           Browse all activities
         </Button>
       </header>
+      <details className="rounded-xl border border-[#d8e4dc] bg-white/80 p-4 text-sm leading-relaxed">
+        <summary className="cursor-pointer font-semibold">Cancellations and refunds</summary>
+        <p className="mt-2">{refundTerms} To cancel, contact Prezzi Tours with your booking reference. Removing a browser copy does not cancel a trip.</p>
+      </details>
       {error && (
         <Card role="alert">
           <CardContent className="flex flex-wrap gap-4 items-center">

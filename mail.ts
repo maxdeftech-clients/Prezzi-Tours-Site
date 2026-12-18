@@ -2,6 +2,7 @@ import {
   paymentPrice,
   USD_TO_JMD_RATE,
   depositLines,
+  customerRefundEstimate,
   refundTerms,
 } from "./src/deposit.ts";
 import { createClerkClient } from "@clerk/backend";
@@ -153,7 +154,10 @@ export function renderMail(job: Job) {
       ))
         rows.push([line.label, line.amount]);
     }
-    if (!admin) rows.push(["Cancellations", refundTerms]);
+    const estimate = b.payment && customerRefundEstimate(b.payment);
+    if (estimate && b.status !== "Completed")
+      rows.push(["Estimated refund if the customer cancels", estimate]);
+    rows.push(["Cancellations", refundTerms]);
     if (admin && b.destination) rows.push(["Hotel or ship", b.destination]);
   }
   const url = admin ? site + "/admin" : site + "/?view=bookings";

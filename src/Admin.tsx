@@ -2,6 +2,7 @@ import { QuoteEditor, QuoteCard } from "./components/Quote";
 import { quoteLabel } from "./quotes";
 import { received } from "./deposit";
 import { AdminPaymentTest } from "./AdminPaymentTest";
+import { refundTerms } from "./deposit";
 import { PaymentReceipt, paymentLabel } from "./components/TripPayment";
 
 import { Input, Select, Textarea } from "./components/ui/input";
@@ -734,7 +735,11 @@ function Editor({
     >
       <SheetContent className="admin-area !w-full sm:!max-w-lg overflow-auto space-y-4 break-words">
         <SheetTitle>{x.name}</SheetTitle>
-        {x.payment && <PaymentReceipt payment={x.payment} />}
+        {x.payment ? (
+          <PaymentReceipt payment={x.payment} completed={x.status === "Completed"} />
+        ) : (
+          <p className="text-sm leading-relaxed">{refundTerms}</p>
+        )}
         {x.merchant_credits && (
           <section className="rounded-xl border border-[#dce5dc] p-4 space-y-2">
             <h3 className="font-semibold">Credited by WiPay</h3>
