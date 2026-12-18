@@ -1,5 +1,5 @@
-import { depositTerms, refundTerms } from "../deposit";
-import {
+import { depositTerms, refundTerms } from "../deposit.ts";
+import type {
   CategoryId,
   CharterTier,
   FaqItem,
