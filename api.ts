@@ -1,3 +1,4 @@
+import { paymentToken } from "./wipay.ts";
 import { z } from "zod";
 const contact = z.object({
   id: z.uuid(),
@@ -96,7 +97,7 @@ export async function bookings(req: Request, env: Env) {
             ? primary.emailAddress.trim().toLowerCase()
             : undefined;
         const select =
-          "id,created_at,service,date,name,email,phone,pickup,destination,adults,notes,status,amount,trip_details,clerk_user_id";
+          "id,created_at,service,date,name,email,phone,pickup,destination,adults,notes,status,amount,payment,trip_details,clerk_user_id";
         const trips = [];
         const filters: Record<string, string>[] = [
           { clerk_user_id: "eq." + owner },
@@ -127,7 +128,7 @@ export async function bookings(req: Request, env: Env) {
                   email &&
                   row.email.trim().toLowerCase() === email)
               )
-                trips.push(customerTrip(row));
+                trips.push({...customerTrip(row), payToken:paymentToken(row.id,key)});
             }
             offset += page.length;
           }
@@ -175,7 +176,7 @@ export async function bookings(req: Request, env: Env) {
         method,
         headers: {
           ...headers,
-          Prefer: "resolution=ignore-duplicates,return=minimal",
+          Prefer: messages ? "resolution=ignore-duplicates,return=minimal" : "resolution=ignore-duplicates,return=representation",
         },
         body: JSON.stringify(
           messages
@@ -183,7 +184,10 @@ export async function bookings(req: Request, env: Env) {
             : { ...x, clerk_user_id: owner },
         ),
       });
-      return r.ok ? reply({ id: x.id }, 201) : reply({}, 502);
+      if (!r.ok) return reply({},502);
+      // An ignored duplicate must never grant a caller access to an existing trip.
+      const inserted = !messages && (await r.json().catch(()=>[]))[0]?.id === x.id;
+      return reply({ id: x.id, payToken: inserted ? paymentToken(x.id,key) : undefined },201);
     }
     if (messages) {
       const result = updateMessage.safeParse(body);

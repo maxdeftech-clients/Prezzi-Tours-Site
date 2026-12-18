@@ -12,6 +12,8 @@ export function customerTrip(
   const free = details?.free ?? Number(match?.[2] ?? 0);
   const common = {
     id: row.id,
+    payment: row.payment,
+    preferredCurrency: details?.preferredCurrency,
     reference: details?.reference ?? ref,
     date: row.date,
     guestName: row.name,

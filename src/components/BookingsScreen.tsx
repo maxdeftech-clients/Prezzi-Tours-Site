@@ -1,4 +1,4 @@
-import { DepositSummary } from "./DepositSummary";
+import { TripPayment, type Summary } from "./TripPayment";
 import { depositLines } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from './ui/card';
@@ -138,11 +138,23 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
     setTimeout(() => setCopiedRef(null), 1800);
   };
 
+  const [updates, setUpdates] = useState<Record<string,Summary>>({});
+  const sync = React.useCallback((id:string,data:Summary) => {
+    setUpdates(old => ({...old,[id]:data}));
+  }, []);
+  function synced<T extends BookingRecord | CharterInquiry>(trip:T):T {
+    const last = trip.id && updates[trip.id];
+    if (!last || trip.payment?.captured || (account && !last.payment?.captured)) return trip;
+    const revised = last.amount === null ? {} : "tourId" in trip
+      ? { totalPrice:last.amount, pricingType:"fixed" }
+      : { estimatedTotal:last.amount, quoted:last.status !== "New" };
+    return {...trip,...revised,status:last.status,payment:last.payment};
+  }
   const [view, setView] = useState('all');
   const [removing, askRemove] = useState<string>();
   const records = [
-    ...bookings.map((b) => ({ kind: 'tour' as const, item: b })),
-    ...charters.map((c) => ({ kind: 'combo' as const, item: c })),
+    ...bookings.map((b) => ({ kind: 'tour' as const, item: synced(b) })),
+    ...charters.map((c) => ({ kind: 'combo' as const, item: synced(c) })),
   ].sort((a, b) => a.item.date.localeCompare(b.item.date));
   const shown = records.filter((row) => view === 'all' || row.kind === view);
   return (
@@ -272,7 +284,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                             })}
                       </strong>
                     </div>
-                    <DepositSummary total={t?.pricingType === 'fixed' ? t.totalPrice : c?.quoted ? c.estimatedTotal : null} />
+                    <TripPayment trip={row.item} onSync={sync} />
                     <div className="flex flex-wrap gap-2">
                       <Button
                         size="sm"

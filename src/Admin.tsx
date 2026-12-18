@@ -1,3 +1,4 @@
+import { PaymentReceipt, paymentLabel } from "./components/TripPayment";
 import { depositLines } from "./deposit";
 import { Input, Select, Textarea } from "./components/ui/input";
 import { Button } from "./components/ui/button";
@@ -346,6 +347,19 @@ export function Dashboard({
                   </select>
                   <span>USD · Jamaica</span>
                 </div>
+                {tab !== "Inbox" && range.some(x => x.payment) && (
+                  <section className="paper mb-4 p-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+                    <h2>WiPay deposits received</h2>
+                    {(["USD","JMD"] as const).map(code => {
+                      const paid = range.filter(x => x.payment?.state==="paid" && x.payment.currency===code);
+                      const cents = paid.reduce((sum,x)=> sum+Math.round(x.payment!.deposit*100),0);
+                      return <div key={code} className="tabular-nums">
+                        <strong>{code} {(cents/100).toLocaleString("en-US",{minimumFractionDigits:2})}</strong>
+                        <span className="ml-2 text-xs">{paid.length} paid</span>
+                      </div>;
+                    })}
+                  </section>
+                )}
                 {tab !== "Bookings" && (
                   <Analytics
                     metrics={metrics}
@@ -513,6 +527,7 @@ export function Dashboard({
                               </TableCell>
                               <TableCell>
                                 <b>{money(x.amount)}</b>
+                                {x.payment && <div className="text-xs mt-1">{paymentLabel(x.payment)} · {x.payment.currency} {x.payment.deposit.toLocaleString()}</div>}
                               </TableCell>
                               <TableCell>
                                 <span className="open-booking">View</span>
@@ -601,6 +616,7 @@ function Editor({
     >
       <SheetContent className="admin-area !w-full sm:!max-w-lg overflow-auto space-y-4 break-words">
         <SheetTitle>{x.name}</SheetTitle>
+        {x.payment && <PaymentReceipt payment={x.payment} />}
         <SheetDescription>
           {services[x.service]?.title ?? x.service} · {x.date}
         </SheetDescription>
@@ -670,7 +686,7 @@ function Editor({
               min="0"
               max="9999999"
               step=".01"
-              name="amount"
+              name="amount" readOnly={!!x.payment?.captured}
               required={["Quoted", "Confirmed", "Completed"].includes(status)}
               defaultValue={x.amount ?? ""}
               onChange={e => setQuote(e.target.validity.valid && e.target.value ? e.target.valueAsNumber : null)}

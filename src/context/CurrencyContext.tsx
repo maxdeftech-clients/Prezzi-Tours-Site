@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { CurrencyCode } from '../types/tours';
 
-export const USD_TO_JMD_RATE = 158;
+import { USD_TO_JMD_RATE } from "../deposit";
 const CURRENCY_STORAGE_KEY = 'prezzi_tours_currency_v1';
 
 interface FormatPriceOptions {

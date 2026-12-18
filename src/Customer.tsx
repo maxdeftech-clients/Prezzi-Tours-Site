@@ -1,3 +1,4 @@
+import { PaymentReceipt } from "./components/TripPayment";
 import { PortalHeader } from "./components/PortalHeader";
 import { useAuth, useUser, useClerk, UserButton } from "@clerk/react";
 import { useEffect, useState } from "react";
@@ -184,6 +185,7 @@ function Portal({ session }: { session: Session }) {
                     {next ? "Next confirmed trip" : "Explore Jamaica"}
                   </span>
                   <h2>{title}</h2>
+                  {next?.payment && <PaymentReceipt payment={next.payment} />}
                   {next ? (
                     <>
                       <div className="flex gap-4 flex-wrap">

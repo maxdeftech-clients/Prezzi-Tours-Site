@@ -77,10 +77,11 @@ export function useTrips(session: Session, visible: boolean) {
       body: JSON.stringify(saved),
       signal: AbortSignal.timeout(20000),
     });
-    if (!res.ok || (await res.json()).id !== saved.id) throw new Error();
+    const result = await res.json();
+    if (!res.ok || result.id !== saved.id) throw new Error();
     pending.current.delete(fingerprint);
     if (userId) refresh();
-    return identity;
+    return { ...identity, payToken: result.payToken as string | undefined };
   }
 
   return {

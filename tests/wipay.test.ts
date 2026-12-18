@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHmac, randomUUID } from "node:crypto";
 import webhook from "../api/wipay/webhook.ts";
 
-test("WiPay authenticates original bytes and only acknowledges signed test events", async t => {
+test("WiPay authenticates original bytes and persists signed payment events before acknowledgement", async (t) => {
   const original = process.env.WIPAY_WEBHOOK_SECRET;
   t.after(() => {
     if (original === undefined) delete process.env.WIPAY_WEBHOOK_SECRET;
@@ -12,17 +12,37 @@ test("WiPay authenticates original bytes and only acknowledges signed test event
   const secret = randomUUID();
   const id = randomUUID();
   const send = async (event = "webhook.test", age = 0, suffix = "") => {
-    const timestamp = String(Math.floor(Date.now()/1000) - age);
-    const body = JSON.stringify({ id, event, api_family: "payments_api" }, null, 2);
-    const digest = createHmac("sha256", secret).update(timestamp + "." + body).digest("hex");
-    const response = await webhook.fetch(new Request("https://example.org/api/wipay/webhook", {
-      method: "POST", body: body + suffix, headers: {
-        "X-WiPay-Webhook-Timestamp": timestamp,
-        "X-WiPay-Webhook-Id": id,
-        "X-WiPay-Webhook-Event": event,
-        "X-WiPay-Webhook-Signature": "sha256=" + digest,
+    const timestamp = String(Math.floor(Date.now() / 1000) - age);
+    const body = JSON.stringify(
+      {
+        id,
+        event,
+        data: {
+          transaction_id: "TX",
+          order_id: "abc",
+          total: "60.00",
+          currency: "USD",
+        },
+        api_family: "payments_api",
       },
-    }));
+      null,
+      2,
+    );
+    const digest = createHmac("sha256", secret)
+      .update(timestamp + "." + body)
+      .digest("hex");
+    const response = await webhook.fetch(
+      new Request("https://example.org/api/wipay/webhook", {
+        method: "POST",
+        body: body + suffix,
+        headers: {
+          "X-WiPay-Webhook-Timestamp": timestamp,
+          "X-WiPay-Webhook-Id": id,
+          "X-WiPay-Webhook-Event": event,
+          "X-WiPay-Webhook-Signature": "sha256=" + digest,
+        },
+      }),
+    );
     return response.status;
   };
   delete process.env.WIPAY_WEBHOOK_SECRET;
@@ -31,5 +51,93 @@ test("WiPay authenticates original bytes and only acknowledges signed test event
   assert.equal(await send(), 200);
   assert.equal(await send(undefined, 0, " "), 401);
   assert.equal(await send(undefined, 360), 401);
-  assert.equal(await send("payment.success"), 503);
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body));
+      assert.equal(body.paid, 60);
+      assert.equal(body.txn, "TX");
+      assert.equal(body.code, "USD");
+      return Response.json("duplicate");
+    },
+  );
+  assert.equal(await send("payment.success"), 200);
+});
+
+import { checkout, paymentToken } from "../wipay.ts";
+import callback from "../api/wipay/return.ts";
+
+test("live checkout uses the stored amount, rejects tampering and resumes the same session", async (t) => {
+  const original = process.env;
+  t.after(() => {
+    process.env = original;
+  });
+  process.env = {
+    ...original,
+    VERCEL_ENV: "production",
+    WIPAY_ENVIRONMENT: "live",
+    WIPAY_ACCOUNT_NUMBER: "8719354791",
+    WIPAY_API_KEY: "test-only",
+    WIPAY_WEBHOOK_SECRET: "mock",
+    SUPABASE_URL: "https://example.org",
+    SUPABASE_SECRET_KEY: "server-key",
+  };
+  const id = randomUUID();
+  const token = paymentToken(id, "server-key");
+  let order: Record<string, unknown> | undefined;
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+    const body = init.body && JSON.parse(String(init.body));
+    if (url.includes("prezzi_bookings?"))
+      return Response.json([
+        {
+          amount: 200,
+          status: "New",
+          date: "2099-12-01",
+          email: "guest@example.org",
+        },
+      ]);
+    if (url.includes("prezzi_orders")) {
+      if (body) order = { ...order, ...body };
+      return Response.json(order ? [order] : []);
+    }
+    assert.equal(url, "https://jm.wipayfinancial.com/plugins/payments/request");
+    assert.equal(body.environment, "live");
+    assert.equal(body.total, body.currency === "JMD" ? 9480 : 60);
+    assert.equal(body.order_id, order?.id);
+    assert.ok(!String(init.body).includes("server-key"));
+    calls++;
+    return Response.json({
+      url: "https://jm.wipayfinancial.com/checkout/payment?example",
+      transaction_id: "TX-1",
+    });
+  });
+  const pay = (currency: string, expected: number, key = token) =>
+    checkout(
+      new Request("https://example.org", {
+        method: "POST",
+        body: JSON.stringify({
+          id,
+          token: key,
+          currency,
+          expected,
+          action: "pay",
+          amount: 1,
+        }),
+      }),
+    );
+  assert.equal((await pay("USD", 60, "a".repeat(64))).status, 403);
+  assert.equal((await pay("USD", 1)).status, 409);
+  assert.equal((await pay("CAD", 60)).status, 400);
+  for (const [currency, value] of [
+    ["USD", 60],
+    ["JMD", 9480],
+  ] as const) {
+    order = undefined;
+    assert.equal((await pay(currency, value)).status, 200);
+    assert.equal((await pay(currency, value)).status, 200);
+  }
+  assert.equal(calls, 2);
+  assert.equal(callback.fetch().status, 303);
 });

@@ -1,0 +1,203 @@
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { z } from "zod";
+import { today } from "./src/bookings.ts";
+import { splitDeposit, USD_TO_JMD_RATE } from "./src/deposit.ts";
+
+const site = "https://prezzitours.maxdef.site";
+const gateway = "https://jm.wipayfinancial.com";
+const answer = (body: object, status = 200) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+export function paymentToken(id: string, secret: string) {
+  return createHmac("sha256", secret)
+    .update("prezzi:deposit:" + id)
+    .digest("hex");
+}
+
+async function db(path: string, method = "GET", body?: object) {
+  const r = await fetch(process.env.SUPABASE_URL + "/rest/v1/" + path, {
+    method,
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+    headers: {
+      apikey: process.env.SUPABASE_SECRET_KEY!,
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+    },
+    body: body && JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error("Payment database unavailable");
+  return r.json();
+}
+
+const input = z.object({
+  id: z.uuid(),
+  token: z.string().regex(/^[a-f0-9]{64}$/),
+  currency: z.enum(["USD", "JMD"]),
+  action: z.enum(["status", "pay"]),
+  expected: z.number().positive().optional(),
+});
+
+export function ready() {
+  const e = process.env;
+  return (
+    e.VERCEL_ENV === "production" &&
+    e.WIPAY_ENVIRONMENT === "live" &&
+    e.WIPAY_ACCOUNT_NUMBER?.trim() === "8719354791" &&
+    !!e.WIPAY_API_KEY?.trim() &&
+    !!e.WIPAY_WEBHOOK_SECRET?.trim() &&
+    !!e.SUPABASE_SECRET_KEY &&
+    (e.WIPAY_FEE_STRUCTURE || "merchant_absorb") === "merchant_absorb" &&
+    Number(e.USD_TO_JMD_RATE || USD_TO_JMD_RATE) === USD_TO_JMD_RATE &&
+    Number(e.BOOKING_DEPOSIT_PERCENT || 30) === 30
+  );
+}
+
+export async function checkout(request: Request) {
+  if (request.method === "GET") return answer({ available: ready() });
+  if (request.method !== "POST") return answer({}, 405);
+  if (!ready())
+    return answer(
+      {
+        error:
+          "Online deposits are currently unavailable. Please contact Prezzi Tours.",
+      },
+      503,
+    );
+  const parsed = input.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return answer({}, 400);
+  const { id, token, currency, action, expected } = parsed.data;
+  if (
+    !timingSafeEqual(
+      Buffer.from(token),
+      Buffer.from(paymentToken(id, process.env.SUPABASE_SECRET_KEY!)),
+    )
+  )
+    return answer({}, 403);
+  const problem = (error: string) => answer({ error }, 409);
+  try {
+    const [b] = await db(
+      "prezzi_bookings?id=eq." +
+        id +
+        "&select=status,amount,date,email,payment",
+    );
+    if (!b) return answer({}, 404);
+    const [active] = await db(
+      "prezzi_orders?booking_id=eq." + id + "&state=neq.failed",
+    );
+    const summary = {
+      payment: b.payment,
+      status: b.status,
+      amount: b.amount,
+      active: active?.currency,
+    };
+    if (action === "status") return answer(summary);
+    if (
+      !["New", "Contacted", "Quoted"].includes(b.status) ||
+      b.date < today() ||
+      !b.amount ||
+      (b.payment && b.payment.state !== "failed")
+    )
+      return problem(
+        "This trip is no longer available for a deposit. Check My Bookings.",
+      );
+    const { deposit, balance } = splitDeposit(b.amount, currency);
+    if (expected !== deposit)
+      return problem(
+        "Your quote changed. Refresh My Bookings to review the new amount.",
+      );
+    if (active) {
+      if (
+        active.state === "pending" &&
+        active.currency === currency &&
+        active.deposit === deposit &&
+        active.total_usd === b.amount &&
+        active.checkout_url
+      )
+        return answer({ url: active.checkout_url });
+      return problem(
+        "A checkout is already in progress. Check your booking before trying again.",
+      );
+    }
+    const oid = randomBytes(8).toString("hex");
+    await db("prezzi_orders", "POST", {
+      id: oid,
+      booking_id: id,
+      deposit,
+      balance,
+      currency,
+      total_usd: b.amount,
+    });
+    const update = (changes: object) =>
+      db("prezzi_orders?id=eq." + oid + "&state=eq.starting", "PATCH", changes);
+    const res = await fetch(gateway + "/plugins/payments/request", {
+      method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(12000),
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        account_number: Number(process.env.WIPAY_ACCOUNT_NUMBER),
+        country_code: "JM",
+        currency,
+        environment: "live",
+        fee_structure: "merchant_absorb",
+        method: "credit_card_co",
+        order_id: oid,
+        origin: "PrezziTours",
+        response_url: site + "/api/wipay/return",
+        total: deposit,
+        email: b.email,
+      }),
+    }).catch(() => null);
+    const data = await res?.json().catch(() => null);
+    const url = URL.canParse(data?.url) ? new URL(data.url) : null;
+    if (!res?.ok || !url || url.origin !== gateway || !data.transaction_id) {
+      // No checkout link has been shared with the customer.
+      await update({ state: "failed" });
+      return problem(
+        "WiPay could not start checkout. Please check your email address or contact Prezzi Tours.",
+      );
+    }
+    const rows = await update({
+      state: "pending",
+      transaction_id: data.transaction_id,
+      checkout_url: url.href,
+    });
+    if (rows.length !== 1)
+      return problem("Check My Bookings before continuing.");
+    return answer({ url: url.href });
+  } catch {
+    return answer(
+      {
+        error:
+          "Could not verify the checkout. Refresh My Bookings before trying again.",
+      },
+      503,
+    );
+  }
+}
+
+export async function recordEvent(event: {
+  id: string;
+  event: string;
+  data: Record<string, unknown>;
+}) {
+  const d = event.data;
+  if (
+    !event.event.startsWith("payment.") ||
+    !d ||
+    !z.uuid().safeParse(event.id).success
+  )
+    return "retry";
+  return db("rpc/prezzi_payment_event", "POST", {
+    eid: event.id,
+    kind: event.event,
+    oid: d.order_id ?? null,
+    txn: d.transaction_id ?? null,
+    code: d.currency ?? null,
+    paid: /^\d+(\.\d{1,2})?$/.test(String(d.total)) ? Number(d.total) : null,
+  });
+}

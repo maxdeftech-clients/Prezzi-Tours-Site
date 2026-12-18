@@ -1,12 +1,37 @@
 export const depositTerms = "A 30% deposit is required to secure your booking.";
-export const refundTerms = "If Prezzi Tours cancels, we refund 100% of what you paid. If you cancel, we refund 50% of your deposit.";
+export const refundTerms =
+  "If Prezzi Tours cancels, we refund 100% of what you paid. If you cancel, we refund 50% of your deposit.";
 
-export function depositLines(total: number | null, format: (usd: number) => string) {
-  if (total === null) return [{ label: "30% deposit", amount: "After final quote" }];
-  const cents = Math.round(total * 100);
-  const deposit = Math.round(cents * 30 / 100);
+export function depositLines(
+  total: number | null,
+  format: (usd: number) => string,
+) {
+  if (total === null)
+    return [{ label: "30% deposit", amount: "After final quote" }];
+  const { deposit, balance } = splitDeposit(total, "USD");
   return [
-    { label: "Required deposit (30%)", amount: format(deposit / 100) },
-    { label: "Balance after deposit", amount: format((cents - deposit) / 100) },
+    { label: "Required deposit (30%)", amount: format(deposit) },
+    { label: "Balance after deposit", amount: format(balance) },
   ];
 }
+
+export const USD_TO_JMD_RATE = 158;
+export function splitDeposit(total: number, currency: "USD" | "JMD") {
+  const cents = Math.round(total * 100);
+  const part = Math.round((cents * 30) / 100);
+  const rate = currency === "USD" ? 1 : USD_TO_JMD_RATE;
+  return {
+    deposit: (part * rate) / 100,
+    balance: ((cents - part) * rate) / 100,
+  };
+}
+export type Payment = {
+  state: "paid" | "failed" | "review" | "refunded";
+  deposit: number;
+  balance: number;
+  currency: "USD" | "JMD";
+  transaction: string;
+  updated: string;
+  event: string;
+  captured: boolean;
+};

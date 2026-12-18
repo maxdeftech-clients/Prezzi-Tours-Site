@@ -1,3 +1,4 @@
+import { TripPayment } from "./TripPayment";
 import { BookingCurrency } from "./DepositSummary";
 import { depositTerms, refundTerms } from "../deposit";
 import { Checkbox } from './ui/checkbox';
@@ -431,6 +432,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
                 {formatPrice(confirmedRef.estimatedTotal, { includeCode: true })}
               </span>
             </div>
+            <TripPayment trip={confirmedRef} />
             {confirmedRef.inquiryStops && confirmedRef.inquiryStops.length > 0 && (
               <p className="text-xs text-[#695200] bg-[#f5efd9] px-3 py-2 rounded-lg">
                 Not included in estimated total (require price inquiry):{' '}
