@@ -1,3 +1,8 @@
+export const paymentPrice = (amount: number, currency: "USD" | "JMD") =>
+  currency + " " + amount.toLocaleString("en-US", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2,
+  });
+
 export const checkoutCurrency = "JMD" as const;
 export const depositTerms = "A 30% deposit is required to secure your booking.";
 export const refundTerms =

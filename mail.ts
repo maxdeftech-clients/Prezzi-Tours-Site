@@ -1,4 +1,4 @@
-import { USD_TO_JMD_RATE, depositLines, refundTerms } from "./src/deposit.ts";
+import { paymentPrice, USD_TO_JMD_RATE, depositLines, refundTerms } from "./src/deposit.ts";
 import { createClerkClient } from "@clerk/backend";
 import { customerTrip } from "./customerTrip.ts";
 import { money, type Booking } from "./src/bookings.ts";
@@ -92,6 +92,10 @@ export function renderMail(job: Job) {
         money(b.amount),
       ],
     );
+    if (b.amount !== null) {
+      const total = b.payment?.currency === "JMD" ? b.payment.deposit + b.payment.balance : b.amount * USD_TO_JMD_RATE;
+      rows.push(["Trip total (JMD)", paymentPrice(total, "JMD")]);
+    }
     if (quote && (kind === "quote" || kind === "response")) {
       for (const item of quote.items)
         rows.push(["Item", item.label + " · USD " + item.amount.toFixed(2)]);

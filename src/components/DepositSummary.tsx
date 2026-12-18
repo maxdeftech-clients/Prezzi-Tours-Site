@@ -1,11 +1,17 @@
 import { Button } from "./ui/button";
-import { depositLines, depositTerms, refundTerms } from "../deposit";
+import { paymentPrice, depositLines, depositTerms, refundTerms } from "../deposit";
 import { useCurrency } from "../context/CurrencyContext";
 
 export function DepositSummary({total}: {total: number | null}) {
-  const { formatPrice } = useCurrency();
+  const { formatPrice, currency, exchangeRate } = useCurrency();
   return (
     <div className="space-y-2 text-sm text-[#063b21]">
+      {currency === "USD" && total !== null && (
+        <div className="flex flex-wrap justify-between gap-x-2">
+          <span>Trip total in JMD</span>
+          <strong className="tabular-nums">{paymentPrice(total * exchangeRate, "JMD")}</strong>
+        </div>
+      )}
       {depositLines(total, value => formatPrice(value, {includeCode: true})).map(line => (
         <div key={line.label} className="flex flex-wrap justify-between gap-x-2">
           <span>{line.label}</span>

@@ -121,6 +121,7 @@ test("quote and final receipt include the approved terms and both payment refere
   });
   assert.match(offer.html, /Private &lt;trip&gt;/);
   assert.match(offer.text, /Review quote/);
+  assert.match(offer.text, /JMD 31,600\.00/);
   assert.doesNotMatch(offer.text, /sensitive memo/);
   const final = renderMail({
     ...job,

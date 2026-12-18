@@ -8,7 +8,7 @@ import {
   proposal,
 } from "../quotes";
 import { money, services, childCount, today, type Booking } from "../bookings";
-import { splitDeposit } from "../deposit";
+import { paymentPrice, splitDeposit } from "../deposit";
 import { Button } from "./ui/button";
 import { Input, Textarea } from "./ui/input";
 import { Label } from "./ui/label";
@@ -44,7 +44,11 @@ export function QuoteCard({ q }: { q: Proposal | Quote }) {
           </div>
         )}
         <div className="flex flex-wrap justify-between font-semibold py-2">
-          <span>Total</span>USD {money(total)}
+          <span>Total</span>
+          <span className="ml-auto text-right tabular-nums">
+            USD {money(total)}
+            <span className="block">{paymentPrice(parts.deposit + parts.balance, "JMD")}</span>
+          </span>
         </div>
       </div>
       {(["included", "excluded"] as const).map(
@@ -56,8 +60,8 @@ export function QuoteCard({ q }: { q: Proposal | Quote }) {
           ),
       )}
       <div className="text-xs space-y-1">
-        <p>30% deposit · JMD {parts.deposit.toFixed(2)}</p>
-        <p>Remaining 70% · JMD {parts.balance.toFixed(2)}</p>
+        <p>30% deposit · {paymentPrice(parts.deposit, "JMD")}</p>
+        <p>Remaining 70% · {paymentPrice(parts.balance, "JMD")}</p>
       </div>
       {"expires" in q && q.state === "sent" && (
         <p className="text-xs">

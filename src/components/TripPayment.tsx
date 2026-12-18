@@ -1,6 +1,6 @@
 import { QuoteCard } from "./Quote";
 import { quoteLabel, type Quote } from "../quotes";
-import { received } from "../deposit";
+import { paymentPrice as price, received } from "../deposit";
 import { Textarea } from "./ui/input";
 import { useEffect, useState } from "react";
 import { CreditCard, ReceiptText } from "lucide-react";
@@ -30,9 +30,6 @@ export function paymentLabel(p?: Payment | null) {
   if (p.settlement?.state === "paid") return "Paid in full";
   return "Deposit paid";
 }
-const price = (amount: number, currency: CurrencyCode) =>
-  currency + " " + amount.toLocaleString("en-US", { minimumFractionDigits: 2 });
-
 export function PaymentReceipt({ payment: p }: { payment: Payment }) {
   return (
     <div className="rounded-xl border border-[#d8e4dc] bg-[#f4f9f5] p-4 text-sm text-[#123f30] space-y-1">
@@ -43,6 +40,10 @@ export function PaymentReceipt({ payment: p }: { payment: Payment }) {
       {p.state === "paid" &&
         (!p.settlement || ["paid", "failed"].includes(p.settlement.state)) && (
           <>
+            <div className="flex justify-between flex-wrap gap-1">
+              <span>Trip total</span>
+              <strong>{price(p.deposit + p.balance, p.currency)}</strong>
+            </div>
             <div className="flex justify-between flex-wrap gap-1">
               <span>Received</span>
               <strong>{price(received(p), p.currency)}</strong>
@@ -317,6 +318,10 @@ export function TripPayment({
             {!balancePhase && (
               <>
                 <div className="flex justify-between flex-wrap">
+                  <span>Trip total</span>
+                  <strong>{price(deposit + balance, currency)}</strong>
+                </div>
+                <div className="flex justify-between flex-wrap border-t border-[#dce6de] pt-3">
                   <span>30% deposit</span>
                   <strong>{price(deposit, currency)}</strong>
                 </div>
