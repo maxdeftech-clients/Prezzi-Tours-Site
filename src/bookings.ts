@@ -17,6 +17,7 @@ export const inquiry = z
     reference: z.string().regex(/^PT-(CB-)?[0-9]{4}$/),
     date: z.iso.date(),
     guestName: field,
+    preferredCurrency: z.enum(["USD", "JMD"]).optional(),
     guestPhone: field.min(7),
     guestEmail: z.email().max(254),
     pickupHub: field,
@@ -51,6 +52,7 @@ export const inquiry = z
     const notes = [
       x.reference,
       "Children: " + (x.children + free) + " (under five: " + free + ")",
+      x.preferredCurrency && "Preferred payment currency: " + x.preferredCurrency,
       x.tierName,
       x.stops?.join(" · "),
       x.notes,
@@ -61,6 +63,7 @@ export const inquiry = z
       id: x.id,
       trip_details: {
         reference: x.reference,
+        ...(x.preferredCurrency ? { preferredCurrency: x.preferredCurrency } : {}),
         children: x.children,
         free,
         tier: x.stops ? (x.tierName ?? "Custom combo") : "",

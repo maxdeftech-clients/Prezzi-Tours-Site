@@ -110,6 +110,7 @@ export interface BookingRecord {
   totalPrice: number;
   guestName: string;
   guestEmail: string;
+  preferredCurrency?: CurrencyCode;
   guestPhone: string;
   notes: string;
   createdAt: string;
@@ -133,6 +134,7 @@ export interface CharterInquiry {
   inquiryStops?: string[];
   guestName: string;
   guestEmail: string;
+  preferredCurrency?: CurrencyCode;
   guestPhone: string;
   estimatedTotal: number;
   isCustomCombo?: boolean;

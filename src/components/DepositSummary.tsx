@@ -1,3 +1,4 @@
+import { Button } from "./ui/button";
 import { depositLines, depositTerms, refundTerms } from "../deposit";
 import { useCurrency } from "../context/CurrencyContext";
 
@@ -13,5 +14,24 @@ export function DepositSummary({total}: {total: number | null}) {
       ))}
       <p className="text-xs leading-relaxed text-[#505b52]">{depositTerms} {refundTerms}</p>
     </div>
+  );
+}
+
+export function BookingCurrency() {
+  const { currency, setCurrency, exchangeRate } = useCurrency();
+  return (
+    <fieldset className="space-y-2 text-sm text-[#063b21]">
+      <legend className="font-semibold">Preferred payment currency</legend>
+      <div className="flex gap-2">
+        {(["USD", "JMD"] as const).map(code => (
+          <Button key={code} type="button" aria-pressed={currency === code}
+            variant="outline" className="min-h-11 flex-1 aria-pressed:bg-[#063b21] aria-pressed:text-white"
+            onClick={() => setCurrency(code)}>
+            {code}
+          </Button>
+        ))}
+      </div>
+      <p className="text-xs text-[#505b52]">Estimated exchange rate · US$1 = J${exchangeRate}</p>
+    </fieldset>
   );
 }

@@ -1,3 +1,4 @@
+import { BookingCurrency } from "./DepositSummary";
 import { depositTerms, refundTerms } from "../deposit";
 import { Checkbox } from './ui/checkbox';
 import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number';
@@ -167,6 +168,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
       inquiryStops: billCalculation.inquiryTours.map((t) => t.title),
       guestName: guestName.trim(),
       guestEmail: guestEmail.trim(),
+      preferredCurrency: currency,
       guestPhone: guestPhone.trim(),
       estimatedTotal: billCalculation.estimatedTotal,
       isCustomCombo: true,
@@ -777,6 +779,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               </CardContent>
             </Card>
 
+            <BookingCurrency />
             <p className="text-sm leading-relaxed text-[#3f5445]">{depositTerms} We calculate the deposit on your final quote. {refundTerms}</p>
             {/* Contact Form */}
             <Card>

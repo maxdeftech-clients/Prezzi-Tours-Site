@@ -1,4 +1,4 @@
-import { DepositSummary } from "./DepositSummary";
+import { BookingCurrency, DepositSummary } from "./DepositSummary";
 import { depositLines } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
@@ -40,7 +40,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
   onConfirmBooking,
   onViewBookings,
 }) => {
-  const { formatPrice } = useCurrency();
+  const { currency, formatPrice } = useCurrency();
   const [guestName, setGuestName] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
   const [guestPhone, setGuestPhone] = useState('');
@@ -156,6 +156,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
       totalPrice: selection.totalPrice,
       guestName: guestName.trim(),
       guestEmail: guestEmail.trim(),
+      preferredCurrency: currency,
       guestPhone: guestPhone.trim(),
       notes: notes.trim(),
       createdAt: new Date().toLocaleDateString(),
@@ -472,6 +473,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                 </Card>
                 <Card className="checkout-cost">
                   <CardContent className="space-y-3 text-sm">
+                    <BookingCurrency />
                     <div className="space-y-2">
                       <div className="flex justify-between items-baseline font-extrabold text-[#151a16] pt-1 border-t border-[#00843d]/10 tabular-nums">
                         <span>{isInquire ? 'Pricing' : 'Trip total'}</span>

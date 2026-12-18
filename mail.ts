@@ -71,6 +71,7 @@ export function renderMail(job: Job) {
         money(b.amount),
       ],
     );
+    if (b.trip_details?.preferredCurrency) rows.push(["Preferred payment currency", b.trip_details.preferredCurrency]);
     for (const line of depositLines(b.amount, money)) rows.push([line.label, line.amount]);
     if (!admin) rows.push(["Cancellations", refundTerms]);
     if (admin && b.destination) rows.push(["Hotel or ship", b.destination]);
