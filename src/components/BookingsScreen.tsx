@@ -1,3 +1,5 @@
+import { DepositSummary } from "./DepositSummary";
+import { depositLines } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from './ui/card';
 import { Calendar } from './ui/calendar-icon';
@@ -60,17 +62,9 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
         { label: 'Traveler Party', value: partySummary },
       ],
       pricing: {
-        label: isInquire ? 'Pricing Status' : 'Total Due at Pickup',
+        label: isInquire ? 'Pricing Status' : 'Trip total',
         totalLabel: isInquire ? 'Quote Pending' : formatPrice(b.totalPrice, { includeCode: true }),
-        breakdownLines: isInquire
-          ? [{ label: 'Reservation Hold Online', amount: formatPrice(0) }]
-          : [
-              { label: 'Online Hold Deposit', amount: formatPrice(0) },
-              {
-                label: 'Balance at Pickup',
-                amount: formatPrice(b.totalPrice, { includeCode: true }),
-              },
-            ],
+        breakdownLines: depositLines(isInquire ? null : b.totalPrice, value => formatPrice(value, {includeCode: true})),
         note: b.notes ? `Notes: ${b.notes}` : undefined,
       },
       sections: matchedTour
@@ -278,6 +272,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
                             })}
                       </strong>
                     </div>
+                    <DepositSummary total={t?.pricingType === 'fixed' ? t.totalPrice : c?.quoted ? c.estimatedTotal : null} />
                     <div className="flex flex-wrap gap-2">
                       <Button
                         size="sm"

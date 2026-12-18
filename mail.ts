@@ -1,3 +1,4 @@
+import { depositLines, refundTerms } from "./src/deposit.ts";
 import { createClerkClient } from "@clerk/backend";
 import { customerTrip } from "./customerTrip.ts";
 import { money, type Booking } from "./src/bookings.ts";
@@ -70,6 +71,8 @@ export function renderMail(job: Job) {
         money(b.amount),
       ],
     );
+    for (const line of depositLines(b.amount, money)) rows.push([line.label, line.amount]);
+    if (!admin) rows.push(["Cancellations", refundTerms]);
     if (admin && b.destination) rows.push(["Hotel or ship", b.destination]);
   }
   const url = admin ? site + "/admin" : site + "/?view=bookings";

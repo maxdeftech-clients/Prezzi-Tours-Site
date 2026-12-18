@@ -1,3 +1,4 @@
+import { depositTerms } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs';
@@ -744,6 +745,7 @@ export const ExcursionDetailScreen: React.FC<ExcursionDetailScreenProps> = ({
                   </div>
                 )}
 
+                <p className="text-sm text-[#3f5445]">{depositTerms}</p>
                 {/* CTAs */}
                 <div className="space-y-2.5 pt-1">
                   <Button

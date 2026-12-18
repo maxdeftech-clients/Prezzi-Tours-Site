@@ -44,9 +44,9 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const convertPrice = useCallback(
     (usdAmount: number) => {
       if (currency === 'JMD') {
-        return Math.round(usdAmount * USD_TO_JMD_RATE);
+        return Math.round(usdAmount * USD_TO_JMD_RATE * 100) / 100;
       }
-      return Math.round(usdAmount);
+      return Math.round(usdAmount * 100) / 100;
     },
     [currency]
   );

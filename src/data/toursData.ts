@@ -1,3 +1,4 @@
+import { depositTerms, refundTerms } from "../deposit";
 import {
   CategoryId,
   CharterTier,
@@ -1069,7 +1070,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Payments & Pricing',
     question: 'How do payments work, and does the Combo Calculator include inquiry items?',
     answer:
-      'When you build a combo in Combos & Charters, the Estimated Combo Bill calculates published fixed price activities automatically and clearly lists any selected inquiry only activities separately as excluded from the estimated total. After submitting your booking or combo request, our Montego Bay dispatch team sends your finalized quote and payment/deposit confirmation directly on WhatsApp.',
+      `${depositTerms} For combos, the estimate covers fixed prices only. We calculate your deposit on the final quote once all activities are priced. ${refundTerms}`,
   },
   {
     id: 'faq-child-policies',

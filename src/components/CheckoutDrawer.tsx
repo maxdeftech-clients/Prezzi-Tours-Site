@@ -1,3 +1,5 @@
+import { DepositSummary } from "./DepositSummary";
+import { depositLines } from "../deposit";
 import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Calendar } from './ui/calendar-icon';
@@ -86,19 +88,11 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
         { label: 'Duration', value: selection.tour.durationLabel },
       ],
       pricing: {
-        label: isInquireConfirmed ? 'Pricing Status' : 'Total Due at Pickup',
+        label: isInquireConfirmed ? 'Pricing Status' : 'Trip total',
         totalLabel: isInquireConfirmed
           ? 'Custom Quote Requested'
           : formatPrice(confirmed.totalPrice, { includeCode: true }),
-        breakdownLines: isInquireConfirmed
-          ? [{ label: 'Reservation Hold Online', amount: formatPrice(0) }]
-          : [
-              { label: 'Reservation Hold Due Online', amount: formatPrice(0) },
-              {
-                label: 'Balance Payable at Check In',
-                amount: formatPrice(confirmed.totalPrice, { includeCode: true }),
-              },
-            ],
+        breakdownLines: depositLines(isInquireConfirmed ? null : confirmed.totalPrice, value => formatPrice(value, {includeCode: true})),
         note: confirmed.notes ? `Guest notes: ${confirmed.notes}` : undefined,
       },
       sections: [
@@ -277,7 +271,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                   </div>
                   <div className="pt-3 border-t border-[#00843d]/10 flex justify-between items-baseline">
                     <span className="font-bold text-[#151a16]">
-                      {isInquire ? 'Rate Status' : 'Total Due at Pickup'}
+                      {isInquire ? 'Rate Status' : 'Trip total'}
                     </span>
                     <span className="text-lg font-extrabold font-mono text-[#00843d] tabular-nums">
                       {isInquire
@@ -285,6 +279,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                         : formatPrice(confirmed.totalPrice, { includeCode: true })}
                     </span>
                   </div>
+                  <DepositSummary total={isInquire ? null : confirmed.totalPrice} />
                 </CardContent>
               </Card>
 
@@ -478,14 +473,8 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                 <Card className="checkout-cost">
                   <CardContent className="space-y-3 text-sm">
                     <div className="space-y-2">
-                      <div className="flex justify-between text-[#505b52]">
-                        <span>Due online</span>
-                        <span className="font-semibold text-[#00843d] tabular-nums">
-                          {formatPrice(0)}
-                        </span>
-                      </div>
                       <div className="flex justify-between items-baseline font-extrabold text-[#151a16] pt-1 border-t border-[#00843d]/10 tabular-nums">
-                        <span>{isInquire ? 'Pricing' : 'Due at check-in'}</span>
+                        <span>{isInquire ? 'Pricing' : 'Trip total'}</span>
                         <span className="text-lg font-mono text-[#00843d]">
                           {isInquire
                             ? 'Custom Quote'
@@ -494,6 +483,8 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                       </div>
                     </div>
 
+                    <DepositSummary total={isInquire ? null : selection.totalPrice} />
+                    <p className="text-xs text-[#505b52]">Submitting this request does not charge you. We’ll follow up with payment instructions.</p>
                     <div className="flex items-start gap-2.5 text-xs text-[#505b52]">
                       <ShieldCheck className="w-4 h-4 text-[#00843d] shrink-0 mt-0.5" />
                       <span>
@@ -517,9 +508,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     >
                       {saving ? 'Saving…' : isInquire
                         ? 'Submit Price Inquiry'
-                        : `Confirm Reservation · ${formatPrice(selection.totalPrice, {
-                            includeCode: true,
-                          })}`}
+                        : 'Request reservation'}
                     </Button>
                   </CardContent>
                 </Card>

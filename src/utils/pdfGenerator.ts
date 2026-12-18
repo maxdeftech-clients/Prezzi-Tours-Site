@@ -1,3 +1,4 @@
+import { depositTerms, refundTerms } from "../deposit";
 import { jsPDF } from 'jspdf';
 import { WHATSAPP_NUMBER_DISPLAY } from '../data/toursData';
 
@@ -192,9 +193,12 @@ export const generatePrezziPdfBlob = (
   // Pricing Summary Card
   {
     const breakdownCount = data.pricing.breakdownLines.length;
-    const noteLines = data.pricing.note
-      ? doc.splitTextToSize(sanitizePdfText(data.pricing.note), contentWidth - 10)
-      : [];
+    doc.setFont('helvetica', 'italic');
+    doc.setFontSize(8.5);
+    const noteLines = doc.splitTextToSize(
+      sanitizePdfText([depositTerms, refundTerms, data.pricing.note].filter(Boolean).join(' ')),
+      contentWidth - 10
+    );
     const pricingHeight = 18 + breakdownCount * 5.5 + (noteLines.length > 0 ? noteLines.length * 4.5 + 3 : 0);
 
     ensureSpace(pricingHeight + 4);

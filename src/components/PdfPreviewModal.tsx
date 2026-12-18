@@ -1,3 +1,4 @@
+import { depositTerms, refundTerms } from "../deposit";
 import { OverlayPanel, PanelClose } from "./ui/overlay-panel";
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -260,6 +261,7 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ isOpen, data, 
                       <span className="font-semibold">{line.amount}</span>
                     </div>
                   ))}
+                  <p className="text-xs leading-relaxed pt-1">{depositTerms} {refundTerms}</p>
                   {data.pricing.note && (
                     <p className="text-[11px] italic text-[#695200] pt-1">
                       {data.pricing.note}

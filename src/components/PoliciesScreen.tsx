@@ -37,7 +37,7 @@ export const PoliciesScreen: React.FC<PoliciesScreenProps> = ({
             Policies, Safety & Terms of Service
           </h1>
           <p className="text-base text-[#505b52] leading-relaxed">
-            Clear standards covering cruise-port & resort refunds, excursion safety, Jamaican
+            Clear standards covering deposits and refunds, excursion safety, Jamaican
             data privacy, child rates, and booking terms for Montego Bay, Ocho Rios, Falmouth,
             and Negril departures.
           </p>
@@ -76,7 +76,7 @@ export const PoliciesScreen: React.FC<PoliciesScreenProps> = ({
               <span className="text-sm font-bold">Montego Bay Dispatch Support</span>
             </div>
             <p className="text-xs text-[#3f5445] leading-relaxed">
-              Need an immediate schedule change, missed-port refund check, or accessibility
+              Need an immediate schedule change, refund request, or accessibility
               accommodation? Message Prezzi Tours directly.
             </p>
             <a

@@ -1,3 +1,4 @@
+import { depositTerms, refundTerms } from "../deposit";
 import { Checkbox } from './ui/checkbox';
 import { SlidingNumber } from '@animate-ui/react/primitives/texts/sliding-number';
 import { useReducedMotion } from 'motion/react';
@@ -776,6 +777,7 @@ export const PrivateChartersScreen: React.FC<PrivateChartersScreenProps> = ({
               </CardContent>
             </Card>
 
+            <p className="text-sm leading-relaxed text-[#3f5445]">{depositTerms} We calculate the deposit on your final quote. {refundTerms}</p>
             {/* Contact Form */}
             <Card>
               <CardContent className="space-y-3">

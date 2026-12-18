@@ -1,3 +1,4 @@
+import { depositLines } from "./deposit";
 import { Input, Select, Textarea } from "./components/ui/input";
 import { Button } from "./components/ui/button";
 import { Label } from "./components/ui/label";
@@ -589,6 +590,7 @@ function Editor({
 }) {
   const [error, fail] = useState(""),
     [busy, set] = useState(false),
+    [quote, setQuote] = useState(x.amount),
     [status, choose] = useState<string>(x.status);
   return (
     <Sheet
@@ -671,8 +673,16 @@ function Editor({
               name="amount"
               required={["Quoted", "Confirmed", "Completed"].includes(status)}
               defaultValue={x.amount ?? ""}
+              onChange={e => setQuote(e.target.validity.valid && e.target.value ? e.target.valueAsNumber : null)}
             />
           </Label>
+          <div className="text-sm space-y-1">
+            {depositLines(quote, money).map(line => (
+              <div key={line.label} className="flex justify-between flex-wrap gap-x-2">
+                <span>{line.label}</span><strong>{line.amount}</strong>
+              </div>
+            ))}
+          </div>
           <Label>
             Internal notes
             <Textarea

@@ -1,3 +1,4 @@
+import { depositTerms, refundTerms } from "../deposit";
 import { PolicyDocument } from '../types/tours';
 
 export const TOUR_POLICIES: PolicyDocument[] = [
@@ -5,29 +6,20 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     id: 'refund',
     title: 'Refund & Cancellation Policy',
     shortLabel: 'Refund Policy',
-    summary:
-      'Transparent cancellation windows, 100% cruise missed port protection, and weather rescheduling for Prezzi Tours excursions across Jamaica.',
-    lastUpdated: 'November 2026',
+    summary: depositTerms,
+    lastUpdated: 'December 2026',
     clauses: [
       {
-        heading: '1. Cruise Ship Missed Port & Late Docking Guarantee (100% Refund)',
-        body: 'If your cruise ship skips Montego Bay, Ocho Rios, or Falmouth, alters its port of call due to sea conditions, or docks too late to complete your scheduled excursion, you receive a 100% refund of any prepaid booking amount or deposit upon notifying Prezzi Tours via WhatsApp (+1 876-216-5284).',
+        heading: 'Your deposit',
+        body: 'The deposit is 30% of your trip total. For custom trips, we calculate it once you have a final quote. For example, a $200 trip requires a $60 deposit, leaving $140 to pay.',
       },
       {
-        heading: '2. Standard Advance Cancellation Windows',
-        body: 'Cancellations received 48 hours or more prior to scheduled pickup qualify for a full refund or free date change (less non refundable third party park tickets already issued). Cancellations between 24 and 48 hours prior receive a 50% refund or complimentary rescheduling within the same trip.',
+        heading: 'If Prezzi Tours cancels',
+        body: 'We refund 100% of everything you paid to Prezzi Tours for the cancelled booking, including your deposit.',
       },
       {
-        heading: '3. Less Than 24 Hours & No Show Policy',
-        body: 'Cancellations made under 24 hours before pickup or missed pickups after the 20-minute driver grace period without prior notice are non refundable for reserved private transport and guide allocation.',
-      },
-      {
-        heading: '4. Severe Weather & Park Closures',
-        body: 'If heavy rain, rough surf, or river swells close an attraction (such as Martha Brae Bamboo Rafting, Catamaran Reef Sails, or Luminous Lagoon), Prezzi Tours will offer a free reschedule, an alternate inland excursion, or a full refund of the affected segment.',
-      },
-      {
-        heading: '5. Pre Purchased Attraction & Special Event Passes',
-        body: 'Certain partner venues (including Dolphin Cove encounter slots, Mystic Mountain passes, and Bob Marley Museum admissions) enforce their own non refundable ticketing windows once issued. Any prepaid admission fees will be disclosed clearly before confirmation.',
+        heading: 'If you cancel',
+        body: 'We refund 50% of your deposit. For example, if you paid a $60 deposit, your refund is $30. Please contact us with your booking reference to cancel.',
       },
     ],
   },
@@ -35,9 +27,8 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     id: 'terms',
     title: 'Terms of Service',
     shortLabel: 'Terms of Service',
-    summary:
-      'Governing terms for booking excursions, requesting custom combo quotes, ground transportation, and guided tours with Prezzi Tours in Jamaica.',
-    lastUpdated: 'November 2026',
+    summary: `Booking terms for excursions, custom trips and transfers. ${depositTerms} ${refundTerms}`,
+    lastUpdated: 'December 2026',
     clauses: [
       {
         heading: '1. Scope of Services & Tour Operator Relationship',
