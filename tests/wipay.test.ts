@@ -21,6 +21,8 @@ test("WiPay authenticates original bytes and persists signed payment events befo
           transaction_id: "TX",
           order_id: "abc",
           total: "60.00",
+          currency_credited: "JMD",
+          total_credited: "9000.50",
           currency: "USD",
         },
         api_family: "payments_api",
@@ -59,6 +61,8 @@ test("WiPay authenticates original bytes and persists signed payment events befo
       assert.equal(body.paid, 60);
       assert.equal(body.txn, "TX");
       assert.equal(body.code, "USD");
+      assert.equal(body.credited, 9000.5);
+      assert.equal(body.credited_code, "JMD");
       return Response.json("duplicate");
     },
   );
@@ -77,6 +81,7 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
     ...original,
     VERCEL_ENV: "production",
     WIPAY_ENVIRONMENT: "live",
+    WIPAY_USD_ENABLED: "false",
     WIPAY_ACCOUNT_NUMBER: "8719354791",
     WIPAY_API_KEY: "test-only",
     WIPAY_WEBHOOK_SECRET: "mock",
@@ -104,8 +109,11 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
     }
     assert.equal(url, "https://jm.wipayfinancial.com/plugins/payments/request");
     assert.equal(body.environment, "live");
-    assert.equal(body.currency, "JMD");
-    assert.equal(body.total, "9480.00");
+    assert.equal(body.currency, order?.currency);
+    assert.equal(
+      body.total,
+      calls === 0 ? "9480.00" : calls === 1 ? "31600.00" : "200.00",
+    );
     assert.equal(body.order_id, order?.id);
     assert.ok(!String(init.body).includes("server-key"));
     calls++;
@@ -114,7 +122,12 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
       transaction_id: "TX-1",
     });
   });
-  const pay = (currency: string, expected: number, key = token) =>
+  const pay = (
+    currency: string,
+    expected: number,
+    key = token,
+    phase = "deposit",
+  ) =>
     checkout(
       new Request("https://example.org", {
         method: "POST",
@@ -125,18 +138,30 @@ test("live checkout uses the stored amount, rejects tampering and resumes the sa
           expected,
           action: "pay",
           amount: 1,
+          phase,
         }),
       }),
     );
   assert.equal((await pay("USD", 60, "a".repeat(64))).status, 403);
   assert.equal((await pay("USD", 1)).status, 409);
   assert.equal((await pay("CAD", 60)).status, 400);
-  assert.equal((await pay("USD",60)).status,409);
-  assert.equal((await pay("JMD",60)).status,409);
-  assert.equal(calls,0);
-  assert.equal((await pay("JMD",9480)).status,200);
-  assert.equal((await pay("JMD",9480)).status,200);
-  assert.equal(calls,1);
+  assert.equal((await pay("USD", 60)).status, 409);
+  assert.equal((await pay("JMD", 60)).status, 409);
+  assert.equal(calls, 0);
+  assert.equal((await pay("JMD", 9480)).status, 200);
+  assert.equal((await pay("JMD", 9480)).status, 200);
+  assert.equal(calls, 1);
+  assert.equal((await pay("JMD", 31600, token, "full")).status, 409);
+  order = undefined;
+  assert.equal((await pay("JMD", 9480, token, "full")).status, 409);
+  assert.equal((await pay("JMD", 31600, token, "full")).status, 200);
+  assert.equal((await pay("JMD", 31600, token, "full")).status, 200);
+  assert.equal((await pay("JMD", 9480)).status, 409);
+  assert.equal(calls, 2);
+  order = undefined;
+  process.env.WIPAY_USD_ENABLED = "true";
+  assert.equal((await pay("USD", 200, token, "full")).status, 200);
+  assert.equal(calls, 3);
   assert.equal(callback.fetch().status, 303);
 });
 
@@ -161,10 +186,16 @@ test("unauthenticated requests cannot access test payments", async () => {
 import { checkoutError } from "../wipay.ts";
 test("checkout distinguishes merchant banking errors from payer email errors", () => {
   const reason = "Incomplete USD Banking details.";
-  assert.match(checkoutError(reason,"USD",true), /USD banking details.*JMD/);
-  const customer=checkoutError(reason,"USD",false);
-  assert.match(customer,/USD checkout.*JMD/);
-  assert.doesNotMatch(customer,/banking|email/i);
-  assert.match(checkoutError("Invalid email address","JMD",true), /payer email/);
-  assert.doesNotMatch(checkoutError("unexpected internal information","USD",true), /internal|email/);
+  assert.match(checkoutError(reason, "USD", true), /USD banking details.*JMD/);
+  const customer = checkoutError(reason, "USD", false);
+  assert.match(customer, /USD checkout.*JMD/);
+  assert.doesNotMatch(customer, /banking|email/i);
+  assert.match(
+    checkoutError("Invalid email address", "JMD", true),
+    /payer email/,
+  );
+  assert.doesNotMatch(
+    checkoutError("unexpected internal information", "USD", true),
+    /internal|email/,
+  );
 });

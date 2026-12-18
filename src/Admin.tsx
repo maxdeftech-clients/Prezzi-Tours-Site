@@ -401,7 +401,7 @@ export function Dashboard({
                 {tab === "Overview" && <AdminPaymentTest />}
                 {tab !== "Inbox" && range.some((x) => x.payment) && (
                   <section className="paper mb-4 p-5 flex flex-wrap items-center gap-x-8 gap-y-3">
-                    <h2>WiPay payments received</h2>
+                    <h2>Customer payments</h2>
                     {(["USD", "JMD"] as const).map((code) => {
                       const paid = range.filter(
                         (x) =>
@@ -427,6 +427,32 @@ export function Dashboard({
                         </div>
                       );
                     })}
+                    <div className="basis-full flex flex-wrap gap-2 border-t border-[#dce5dc] pt-3">
+                      <span>WiPay credits in JMD</span>
+                      <strong>
+                        {(() => {
+                          const credits = range
+                            .flatMap((r) =>
+                              Object.values(r.merchant_credits ?? {}),
+                            )
+                            .filter((c) => c.currency === "JMD");
+                          return credits.length
+                            ? (
+                                credits.reduce(
+                                  (sum, c) => sum + Math.round(c.amount * 100),
+                                  0,
+                                ) / 100
+                              ).toLocaleString("en-US", {
+                                minimumFractionDigits: 2,
+                              })
+                            : "Not reported";
+                        })()}
+                      </strong>
+                      <span className="text-xs self-center">
+                        As reported at payment, before later refunds or
+                        adjustments
+                      </span>
+                    </div>
                   </section>
                 )}
                 {tab !== "Bookings" && (
@@ -709,6 +735,28 @@ function Editor({
       <SheetContent className="admin-area !w-full sm:!max-w-lg overflow-auto space-y-4 break-words">
         <SheetTitle>{x.name}</SheetTitle>
         {x.payment && <PaymentReceipt payment={x.payment} />}
+        {x.merchant_credits && (
+          <section className="rounded-xl border border-[#dce5dc] p-4 space-y-2">
+            <h3 className="font-semibold">Credited by WiPay</h3>
+            {Object.entries(x.merchant_credits).map(([phase, credit]) => (
+              <div key={phase} className="flex flex-wrap justify-between gap-2">
+                <span>
+                  {phase === "full"
+                    ? "Full payment"
+                    : phase === "balance"
+                      ? "Balance"
+                      : "Deposit"}
+                </span>
+                <strong>
+                  {credit.currency}{" "}
+                  {credit.amount.toLocaleString("en-US", {
+                    minimumFractionDigits: 2,
+                  })}
+                </strong>
+              </div>
+            ))}
+          </section>
+        )}
         <SheetDescription>
           {services[x.service]?.title ?? x.service} · {x.date}
         </SheetDescription>

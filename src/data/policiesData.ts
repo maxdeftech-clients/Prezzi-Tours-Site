@@ -10,8 +10,8 @@ export const TOUR_POLICIES: PolicyDocument[] = [
     lastUpdated: 'December 2026',
     clauses: [
       {
-        heading: 'Your deposit',
-        body: 'The deposit is 30% of your trip total. For custom trips, we calculate it once you have a final quote. For example, a $200 trip requires a $60 deposit, leaving $140 to pay.',
+        heading: 'Payment options',
+        body: 'You can pay the entire trip total upfront or choose a 30% deposit and pay the rest through My Bookings. For custom trips, we calculate it once you have a final quote. For example, a $200 trip requires a $60 deposit, leaving $140 to pay.',
       },
       {
         heading: 'If Prezzi Tours cancels',

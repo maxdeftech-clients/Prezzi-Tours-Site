@@ -152,3 +152,28 @@ test("quote and final receipt include the approved terms and both payment refere
   assert.match(final.text, /balance-ref/);
   assert.match(final.text, /Outstanding: JMD 0.00/);
 });
+
+test("upfront receipt states full payment without a deposit or second charge", () => {
+  const paid = renderMail({
+    ...job,
+    kind: "confirmed",
+    booking: {
+      ...booking,
+      status: "Confirmed",
+      payment: {
+        phase: "full",
+        state: "paid",
+        captured: true,
+        currency: "JMD",
+        deposit: 31600,
+        balance: 0,
+        transaction: "full-ref",
+        updated: "",
+        event: "payment.success",
+      },
+    },
+  });
+  assert.match(paid.text, /Full payment received: JMD 31600.00/);
+  assert.match(paid.text, /Outstanding: JMD 0.00/);
+  assert.doesNotMatch(paid.text, /Deposit received|Balance after deposit/);
+});

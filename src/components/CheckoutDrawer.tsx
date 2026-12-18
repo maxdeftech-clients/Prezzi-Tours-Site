@@ -230,7 +230,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     <p className="text-sm text-[#3f5445] mt-1">
                       {isInquire
                         ? `Use WhatsApp to share your request directly with Prezzi Tours (${WHATSAPP_NUMBER_DISPLAY}) for a quote.`
-                        : `Pay your deposit to confirm your trip. Your reference is `}
+                        : `Choose how to pay to confirm your trip. Your reference is `}
                       {!isInquire && (
                         <span className="font-mono font-bold text-[#151a16]">
                           {confirmed.reference}
@@ -487,7 +487,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                     </div>
 
                     <DepositSummary total={isInquire ? null : selection.totalPrice} />
-                    <p className="text-xs text-[#505b52]">{isInquire ? 'We’ll send your quote before you pay.' : 'Submit your request, then pay the deposit securely through WiPay.'}</p>
+                    <p className="text-xs text-[#505b52]">{isInquire ? 'We’ll send your quote before you pay.' : 'Submit your request, then choose full payment or a 30% deposit through WiPay.'}</p>
                     <div className="flex items-start gap-2.5 text-xs text-[#505b52]">
                       <ShieldCheck className="w-4 h-4 text-[#00843d] shrink-0 mt-0.5" />
                       <span>

@@ -37,7 +37,7 @@ export function BookingCurrency() {
           </Button>
         ))}
       </div>
-      <p className="text-xs text-[#505b52]">WiPay charges in JMD only. US$1 = J${exchangeRate}.</p>
+      <p className="text-xs text-[#505b52]">Review the charge currency before paying. US$1 = J${exchangeRate}.</p>
     </fieldset>
   );
 }

@@ -107,7 +107,7 @@ export const change = z
       !["Quoted", "Confirmed", "Completed"].includes(x.status),
   );
 export type Booking = z.infer<typeof inquiry> &
-  z.infer<typeof change> & { created_at: string; quote?: import("./quotes").Quote | null; payment?: import("./deposit").Payment | null };
+  z.infer<typeof change> & { created_at: string; merchant_credits?: Record<string,{amount:number;currency:string}>; quote?: import("./quotes").Quote | null; payment?: import("./deposit").Payment | null };
 export function childCount(x: Booking) {
   if(x.quote) return x.quote.children;
   return (

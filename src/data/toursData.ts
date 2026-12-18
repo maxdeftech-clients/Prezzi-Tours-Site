@@ -1070,7 +1070,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: 'Payments & Pricing',
     question: 'How do payments work, and does the Combo Calculator include inquiry items?',
     answer:
-      `You can view prices in USD or JMD. WiPay processes payments in Jamaican dollars only. ${depositTerms} For combos, the estimate covers fixed prices only. We calculate your deposit on the final quote once all activities are priced. ${refundTerms}`,
+      `You can view prices in USD or JMD. ${depositTerms} For combos, the estimate covers fixed prices only. We calculate your deposit on the final quote once all activities are priced. ${refundTerms}`,
   },
   {
     id: 'faq-child-policies',

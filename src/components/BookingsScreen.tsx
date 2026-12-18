@@ -41,7 +41,7 @@ export const BookingsScreen: React.FC<BookingsScreenProps> = ({
     const p=row.payment;
     const lines=[{label:"Payment status",amount:paymentLabel(p)}];
     if(p?.state==="paid"){
-      lines.push({label:"Deposit received",amount:p.currency+" "+p.deposit.toFixed(2)});
+      lines.push({label:p.phase==="full"?"Full payment received":"Deposit received",amount:p.currency+" "+p.deposit.toFixed(2)});
       if(p.settlement?.state==="paid")lines.push({label:"Final payment received",amount:p.currency+" "+p.settlement.amount.toFixed(2)});
       lines.push({label:"Outstanding balance",amount:p.currency+" "+(p.settlement?.state==="paid"?0:p.balance).toFixed(2)});
     }

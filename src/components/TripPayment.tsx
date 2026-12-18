@@ -27,7 +27,8 @@ export function paymentLabel(p?: Payment | null) {
   if (p.state === "refunded" || p.settlement?.state === "refunded")
     return "Refund processed";
   if (p.state === "failed") return "Payment declined";
-  if (p.settlement?.state === "paid") return "Paid in full";
+  if (p.phase === "full" || p.settlement?.state === "paid")
+    return "Paid in full";
   return "Deposit paid";
 }
 export function PaymentReceipt({ payment: p }: { payment: Payment }) {
@@ -60,7 +61,8 @@ export function PaymentReceipt({ payment: p }: { payment: Payment }) {
           </>
         )}
       <div className="text-xs break-all">
-        Deposit · {price(p.deposit, p.currency)} · {p.transaction}
+        {p.phase === "full" ? "Full payment" : "Deposit"} ·{" "}
+        {price(p.deposit, p.currency)} · {p.transaction}
       </div>
       {p.settlement && (
         <div className="text-xs break-all">
@@ -82,6 +84,8 @@ export type Summary = {
   status: BookingRecord["status"];
   amount: number | null;
   active?: CurrencyCode;
+  activePhase?: "full" | "deposit" | "balance";
+  usdEnabled?: boolean;
 };
 export function TripPayment({
   trip,
@@ -92,7 +96,19 @@ export function TripPayment({
 }) {
   const { id, payToken } = trip;
   const [current, setCurrent] = useState<Summary>();
-  const currency = checkoutCurrency;
+  const [plan, selectPlan] = useState<"full" | "deposit">("deposit");
+  const [chosenCurrency, selectCurrency] =
+    useState<CurrencyCode>(checkoutCurrency);
+  const [allowUSD, enableUSD] = useState(false);
+  useEffect(() => {
+    if (onSync || !payToken) return;
+    const c = new AbortController();
+    fetch("/api/wipay/checkout", { signal: c.signal, cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => enableUSD(data.usdEnabled === true))
+      .catch(() => {});
+    return () => c.abort();
+  }, [onSync, payToken]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [decision, decide] = useState<"changes" | "decline" | null>(null);
@@ -152,6 +168,7 @@ export function TripPayment({
   const active = latest?.active;
   const due =
     payment?.state === "paid" &&
+    payment.balance > 0 &&
     (!payment.settlement || payment.settlement.state === "failed");
   const amount = latest
     ? latest.amount
@@ -163,8 +180,22 @@ export function TripPayment({
         ? trip.estimatedTotal
         : null;
   const balancePhase = !!due;
+  const usd = latest?.usdEnabled ?? allowUSD;
+  const currency =
+    active ??
+    (balancePhase
+      ? payment!.currency
+      : usd
+        ? chosenCurrency
+        : checkoutCurrency);
+  const phase = balancePhase ? "balance" : (latest?.activePhase ?? plan);
   const { deposit, balance } = splitDeposit(amount ?? 0, currency);
-  const charge = balancePhase ? payment!.balance : deposit;
+  const total = Math.round((deposit + balance) * 100) / 100;
+  const charge = balancePhase
+    ? payment!.balance
+    : phase === "full"
+      ? total
+      : deposit;
   const canPay =
     !!id &&
     !!payToken &&
@@ -188,7 +219,7 @@ export function TripPayment({
           id,
           token: payToken,
           currency,
-          phase: balancePhase ? "balance" : "deposit",
+          phase,
           quoteId: q?.id,
           note: action === "changes" ? note : undefined,
           expected: charge,
@@ -302,12 +333,34 @@ export function TripPayment({
       )}
       {!q && !payment && !amount && <DepositSummary total={null} />}
       {canPay &&
-        (active && active !== currency ? (
-          <p>Contact us to check the previous payment.</p>
+        (currency === "USD" && !usd ? (
+          <p>Contact us to check your USD payment before continuing.</p>
         ) : (
           <>
+            {usd && !active && !balancePhase && (
+              <div className="flex gap-2">
+                {(["JMD", "USD"] as const).map((code) => (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="flex-1 aria-pressed:bg-[#063b21] aria-pressed:text-white"
+                    aria-pressed={currency === code}
+                    key={code}
+                    onClick={() => {
+                      selectCurrency(code);
+                      setError("");
+                    }}
+                  >
+                    {code}
+                  </Button>
+                ))}
+              </div>
+            )}
             <p className="text-xs">
-              WiPay charges in JMD only. US$1 = J${USD_TO_JMD_RATE}.
+              WiPay will charge {currency}.
+              {currency === "JMD" && !balancePhase && (
+                <> US$1 = J${USD_TO_JMD_RATE}.</>
+              )}
             </p>
             {active && (
               <p>
@@ -317,18 +370,59 @@ export function TripPayment({
             )}
             {!balancePhase && (
               <>
-                <div className="flex justify-between flex-wrap">
+                <div className="flex justify-between flex-wrap gap-1">
                   <span>Trip total</span>
-                  <strong>{price(deposit + balance, currency)}</strong>
+                  <strong>{price(total, currency)}</strong>
                 </div>
-                <div className="flex justify-between flex-wrap border-t border-[#dce6de] pt-3">
-                  <span>30% deposit</span>
-                  <strong>{price(deposit, currency)}</strong>
-                </div>
-                <div className="flex justify-between flex-wrap">
-                  <span>Balance after deposit</span>
-                  <strong>{price(balance, currency)}</strong>
-                </div>
+                {active ? (
+                  <p>
+                    {phase === "full" ? "Full payment" : "30% deposit"} ·{" "}
+                    {price(charge, currency)}
+                  </p>
+                ) : (
+                  <fieldset className="space-y-2 min-w-0">
+                    <legend className="font-semibold mb-2">
+                      How would you like to pay?
+                    </legend>
+                    {(["full", "deposit"] as const).map((option) => (
+                      <label
+                        key={option}
+                        className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#cbdacf] p-3 has-[:checked]:border-[#116047] has-[:checked]:bg-[#ecf5ee]"
+                      >
+                        <input
+                          className="mt-1 size-4 shrink-0 accent-[#124636]"
+                          type="radio"
+                          name={"payment-" + id}
+                          checked={phase === option}
+                          onChange={() => {
+                            selectPlan(option);
+                            setError("");
+                          }}
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex flex-wrap justify-between gap-x-2 font-semibold">
+                            <span>
+                              {option === "full"
+                                ? "Pay in full"
+                                : "Pay 30% now"}
+                            </span>
+                            <span className="tabular-nums">
+                              {price(
+                                option === "full" ? total : deposit,
+                                currency,
+                              )}
+                            </span>
+                          </span>
+                          <span className="block mt-1 text-xs leading-relaxed text-[#465c52]">
+                            {option === "full"
+                              ? "No remaining balance."
+                              : `Pay the remaining ${price(balance, currency)} later in My Bookings.`}
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
               </>
             )}
             <Button

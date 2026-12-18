@@ -47,7 +47,9 @@ export function QuoteCard({ q }: { q: Proposal | Quote }) {
           <span>Total</span>
           <span className="ml-auto text-right tabular-nums">
             USD {money(total)}
-            <span className="block">{paymentPrice(parts.deposit + parts.balance, "JMD")}</span>
+            <span className="block">
+              {paymentPrice(parts.deposit + parts.balance, "JMD")}
+            </span>
           </span>
         </div>
       </div>
@@ -59,10 +61,13 @@ export function QuoteCard({ q }: { q: Proposal | Quote }) {
             </p>
           ),
       )}
-      <div className="text-xs space-y-1">
-        <p>30% deposit · {paymentPrice(parts.deposit, "JMD")}</p>
-        <p>Remaining 70% · {paymentPrice(parts.balance, "JMD")}</p>
-      </div>
+      {(!("state" in q) || q.state === "sent") && (
+        <div className="text-xs space-y-1">
+          <p>Pay in full or split the payment</p>
+          <p>30% deposit · {paymentPrice(parts.deposit, "JMD")}</p>
+          <p>Remaining 70% · {paymentPrice(parts.balance, "JMD")}</p>
+        </div>
+      )}
       {"expires" in q && q.state === "sent" && (
         <p className="text-xs">
           Valid until {new Date(q.expires).toLocaleString()}

@@ -1,10 +1,14 @@
 export const paymentPrice = (amount: number, currency: "USD" | "JMD") =>
-  currency + " " + amount.toLocaleString("en-US", {
-    minimumFractionDigits: 2, maximumFractionDigits: 2,
+  currency +
+  " " +
+  amount.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   });
 
 export const checkoutCurrency = "JMD" as const;
-export const depositTerms = "A 30% deposit is required to secure your booking.";
+export const depositTerms =
+  "Pay in full or pay a 30% deposit now and the remaining 70% later in My Bookings.";
 export const refundTerms =
   "If Prezzi Tours cancels, we refund 100% of what you paid. If you cancel, we refund 50% of your deposit.";
 
@@ -16,7 +20,7 @@ export function depositLines(
     return [{ label: "30% deposit", amount: "After final quote" }];
   const { deposit, balance } = splitDeposit(total, "USD");
   return [
-    { label: "Required deposit (30%)", amount: format(deposit) },
+    { label: "Deposit option (30%)", amount: format(deposit) },
     { label: "Balance after deposit", amount: format(balance) },
   ];
 }
@@ -38,6 +42,7 @@ export function received(p: Payment) {
   );
 }
 export type Payment = {
+  phase?: "deposit" | "full";
   state: "paid" | "failed" | "review" | "refunded";
   deposit: number;
   balance: number;

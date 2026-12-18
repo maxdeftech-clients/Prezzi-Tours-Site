@@ -121,7 +121,7 @@ function Portal({ session }: { session: Session }) {
   );
   const balances = records.filter(
     (r) =>
-      r.payment?.state === "paid" &&
+      r.payment?.state === "paid" && r.payment.balance>0 &&
       (!r.payment.settlement || r.payment.settlement.state === "failed") &&
       r.status !== "Cancelled",
   );

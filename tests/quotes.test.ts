@@ -138,5 +138,15 @@ test("customer quote decisions and the two independent payments", async (t) => {
   Object.assign(booking, { payment: full });
   assert.equal(await act({ phase: "balance", expected: 22120 }), 409);
   assert.equal(received(full), 31600);
+  const upfront = {
+    ...payment,
+    phase: "full" as const,
+    deposit: 31600,
+    balance: 0,
+  };
+  Object.assign(booking, { payment: upfront });
+  assert.equal(received(upfront), 31600);
+  assert.equal(await act({ phase: "balance", expected: 22120 }), 409);
+  assert.equal(await act({ phase: "full", expected: 31600 }), 409);
   assert.deepEqual(calls, ["9480.00", "22120.00"]);
 });

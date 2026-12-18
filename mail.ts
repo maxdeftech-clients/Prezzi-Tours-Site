@@ -1,4 +1,9 @@
-import { paymentPrice, USD_TO_JMD_RATE, depositLines, refundTerms } from "./src/deposit.ts";
+import {
+  paymentPrice,
+  USD_TO_JMD_RATE,
+  depositLines,
+  refundTerms,
+} from "./src/deposit.ts";
 import { createClerkClient } from "@clerk/backend";
 import { customerTrip } from "./customerTrip.ts";
 import { money, type Booking } from "./src/bookings.ts";
@@ -52,7 +57,7 @@ export function renderMail(job: Job) {
   const subject = "Prezzi Tours | " + title + (ref ? " · " + ref : "");
   const intro =
     kind === "quote"
-      ? "Review your quote in My Bookings. On another device, sign in with the email used for your booking. Accept and pay the 30% deposit to confirm."
+      ? "Review your quote in My Bookings. On another device, sign in with the email used for your booking. Accept and pay in full or pay a 30% deposit to confirm."
       : kind === "balance"
         ? "Thank you. We received the remaining balance for your trip."
         : admin
@@ -93,7 +98,10 @@ export function renderMail(job: Job) {
       ],
     );
     if (b.amount !== null) {
-      const total = b.payment?.currency === "JMD" ? b.payment.deposit + b.payment.balance : b.amount * USD_TO_JMD_RATE;
+      const total =
+        b.payment?.currency === "JMD"
+          ? b.payment.deposit + b.payment.balance
+          : b.amount * USD_TO_JMD_RATE;
       rows.push(["Trip total (JMD)", paymentPrice(total, "JMD")]);
     }
     if (quote && (kind === "quote" || kind === "response")) {
@@ -112,18 +120,33 @@ export function renderMail(job: Job) {
     if (b.payment?.state === "paid") {
       const p = b.payment;
       rows.push(
-        ["Deposit received", p.currency + " " + p.deposit.toFixed(2)],
-        ["Balance after deposit", p.currency + " " + p.balance.toFixed(2)],
+        [
+          p.phase === "full" ? "Full payment received" : "Deposit received",
+          p.currency + " " + p.deposit.toFixed(2),
+        ],
+        [
+          p.phase === "full" ? "Outstanding" : "Balance after deposit",
+          p.currency + " " + p.balance.toFixed(2),
+        ],
         ["WiPay transaction", p.transaction],
       );
       if (p.settlement?.state === "paid")
         rows.push(
           ["Final payment", p.currency + " " + p.settlement.amount.toFixed(2)],
           ["Balance transaction", p.settlement.transaction],
-          ["Outstanding", "JMD 0.00"],
+          ["Outstanding", p.currency + " 0.00"],
         );
     } else if (!b.payment) {
-      rows.push(["Payment currency", "JMD only"]);
+      rows.push(
+        [
+          "Payment currency",
+          process.env.WIPAY_USD_ENABLED === "true" ? "USD or JMD" : "JMD only",
+        ],
+        [
+          "Payment options",
+          "Pay in full or pay 30% now and 70% later in My Bookings.",
+        ],
+      );
       for (const line of depositLines(
         b.amount,
         (usd) => "JMD " + (usd * USD_TO_JMD_RATE).toFixed(2),

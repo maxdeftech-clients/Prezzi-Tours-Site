@@ -39,12 +39,14 @@ const input = z.object({
   token: z.string().regex(/^[a-f0-9]{64}$/),
   currency: z.enum(["USD", "JMD"]),
   action: z.enum(["status", "pay", "accept", "changes", "decline"]),
-  phase: z.enum(["deposit", "balance"]).default("deposit"),
+  phase: z.enum(["deposit", "full", "balance"]).default("deposit"),
   quoteId: z.uuid().optional(),
   note: z.string().trim().max(500).optional(),
   expected: z.number().positive().optional(),
 });
 
+// Enable only after the merchant account accepts USD checkout requests.
+export const usdEnabled = () => process.env.WIPAY_USD_ENABLED === "true";
 export function ready() {
   const e = process.env;
   return (
@@ -61,7 +63,8 @@ export function ready() {
 }
 
 export async function checkout(request: Request) {
-  if (request.method === "GET") return answer({ available: ready() });
+  if (request.method === "GET")
+    return answer({ available: ready(), usdEnabled: usdEnabled() });
   if (request.method !== "POST") return answer({}, 405);
   if (!ready())
     return answer(
@@ -83,7 +86,7 @@ export async function checkout(request: Request) {
   )
     return answer({}, 403);
   const problem = (error: string) => answer({ error }, 409);
-  if (action === "pay" && currency !== checkoutCurrency)
+  if (action === "pay" && currency !== checkoutCurrency && !usdEnabled())
     return problem(
       "Payments are currently in JMD only. Refresh My Bookings to review the JMD amount.",
     );
@@ -97,14 +100,11 @@ export async function checkout(request: Request) {
     const p = b.payment;
     const q = b.quote;
     const balanceDue =
-      p?.state === "paid" && (!p.settlement || p.settlement.state === "failed");
-    const currentPhase = balanceDue ? "balance" : "deposit";
+      p?.state === "paid" &&
+      p.balance > 0 &&
+      (!p.settlement || p.settlement.state === "failed");
     const [active] = await db(
-      "prezzi_orders?booking_id=eq." +
-        id +
-        "&phase=eq." +
-        currentPhase +
-        "&state=in.(starting,pending)",
+      "prezzi_orders?booking_id=eq." + id + "&state=in.(starting,pending)",
     );
     const summary = {
       payment: p,
@@ -113,6 +113,8 @@ export async function checkout(request: Request) {
       status: b.status,
       amount: b.amount,
       active: active?.currency,
+      activePhase: active?.phase,
+      usdEnabled: usdEnabled(),
     };
     if (action === "status") return answer(summary);
     if ((q?.id ?? undefined) !== quoteId)
@@ -163,7 +165,11 @@ export async function checkout(request: Request) {
       result.headers.set("X-Quote-Response", "saved");
       return result;
     }
-    if (!b.amount || phase !== currentPhase || (q && q.state !== "accepted"))
+    if (
+      !b.amount ||
+      (phase === "balance") !== balanceDue ||
+      (q && q.state !== "accepted")
+    )
       return problem(
         "Review the latest quote and payment status before paying.",
       );
@@ -181,12 +187,20 @@ export async function checkout(request: Request) {
       (p && p.state !== "failed")
     )
       return problem(
-        "This trip is no longer available for a deposit. Check My Bookings.",
+        "This trip is no longer available for payment. Check My Bookings.",
       );
     const { deposit, balance } =
       phase === "balance"
         ? { deposit: p.balance, balance: 0 }
-        : splitDeposit(b.amount, currency);
+        : phase === "full"
+          ? {
+              deposit:
+                (Math.round(b.amount * 100) *
+                  (currency === "USD" ? 1 : USD_TO_JMD_RATE)) /
+                100,
+              balance: 0,
+            }
+          : splitDeposit(b.amount, currency);
     if (expected !== deposit)
       return problem(
         "Your quote changed. Refresh My Bookings to review the new amount.",
@@ -194,6 +208,7 @@ export async function checkout(request: Request) {
     if (active) {
       if (
         active.state === "pending" &&
+        active.phase === phase &&
         active.currency === currency &&
         active.deposit === deposit &&
         active.total_usd === b.amount &&
@@ -263,9 +278,16 @@ export async function recordEvent(event: {
   const test =
     typeof d.order_id === "string" && /^T[0-9a-f]{14}$/.test(d.order_id);
   return db(
-    test ? "rpc/prezzi_test_event" : "rpc/prezzi_payment_event",
+    test ? "rpc/prezzi_test_event" : "rpc/prezzi_capture_event",
     "POST",
     {
+      ...(!test && {
+        credited: /^\d+(\.\d{1,2})?$/.test(String(d.total_credited))
+          ? Number(d.total_credited)
+          : null,
+        credited_code:
+          typeof d.currency_credited === "string" ? d.currency_credited : null,
+      }),
       eid: event.id,
       kind: event.event,
       oid: d.order_id ?? null,
@@ -283,7 +305,8 @@ export async function hostedCheckout(
   email: string,
   admin: boolean,
 ) {
-  if (currency !== checkoutCurrency) throw new Error("JMD checkout only");
+  if (currency !== checkoutCurrency && !usdEnabled())
+    throw new Error("JMD checkout only");
   const res = await fetch(gateway + "/plugins/payments/request", {
     method: "POST",
     redirect: "error",
